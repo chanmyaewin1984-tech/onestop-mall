@@ -408,8 +408,7 @@
       flex-direction: column;
     }
 
-    /* ပုံအမြင့်နှင့် အချိုးညှိရန် ဤနေရာတွင် ပြင်နိုင်သည် */
-  .prod-thumb {
+    .prod-thumb {
       height: 210px;
       background: #fff3f7;
       display: grid;
@@ -434,6 +433,7 @@
       border-radius: 8px;
       transition: transform 0.2s ease;
     }
+
     .prod-thumb:hover img {
       transform: scale(1.04);
     }
@@ -871,6 +871,7 @@
       padding: 14px;
       font-size: 13.5px;
       white-space: pre-line;
+      line-height: 1.75;
     }
 
     .analysis-box {
@@ -1072,7 +1073,7 @@
         </div>
         <button type="button" class="close-btn" id="closeReaderBtn">✕</button>
       </div>
-      <div id="readerBody"></div>
+      <div id="readerBody" style="display:flex; flex-direction:column; gap:12px;"></div>
     </div>
   </div>
 
@@ -1135,7 +1136,7 @@
           </div>
         </div>
       </div>
-    <div class="header-actions">
+      <div class="header-actions">
         <button type="button" class="pill-btn" id="refreshSheetBtn" title="Google Sheet မှ ပစ္စည်းစာရင်း ပြန်ဆွဲယူရန်">🔄 Refresh</button>
         <button type="button" class="pill-btn" id="headerLoginBtn">🔐 ဝင်ရောက်ရန်</button>
         <button type="button" class="pill-btn" id="cartBtn">🛒 ခြင်းတောင်း (<span id="cartCount">0</span>)</button>
@@ -1425,18 +1426,6 @@
         body: `1. いらっしゃいませ。何か お探しですか。(ကြွပါခင်ဗျာ။ တစ်ခုခု ရှာနေပါသလား။)\n2. これは いくらですか。(ဒါ ဘယ်လောက်လဲခင်ဗျာ။)\n3. これを ください。(ဒါလေး ပေးပါခင်ဗျာ။)`,
         rubricNote: "N5 အခြေခံ စကားပြော ဝါကျများ ဖြစ်ပါသည်။",
         appealNote: "ဂျပန်စာ စတင်လေ့လာသူများ ချက်ချင်း လေ့ကျင့်ပြောဆိုနိုင်ပါသည်။"
-      },
-      {
-        id: "biz-coffee",
-        track: "business",
-        sub: "cottage-ind",
-        badge: "စီးပွားရေးလမ်းညွှန် • အိမ်တွင်းစက်မှု",
-        free: false,
-        title: "☕ အိမ်တွင်း အသေးစား စက်မှုလုပ်ငန်း — ကော်ဖီမှုန့် ထုတ်လုပ်ဖြန့်ဖြူးခြင်း ကုန်ကျစရိတ် တွက်ချက်မှု",
-        summary: "စက်ပစ္စည်း၊ ကုန်ကြမ်း၊ ထုပ်ပိုးမှု အရင်းတွက်နည်း Formula နှင့် လက်ကား/လက်လီ အမြတ်တင်ပုံ။",
-        body: `• လက်ကားဈေး (ဆိုင်များသို့ ပို့ဈေး): အရင်းဈေးပေါ်တွင် ၂၀% – ၂၅% အမြတ်တင်ပါ။\n• လက်လီဈေး (စားသုံးသူသို့ တိုက်ရိုက်): အရင်းဈေးပေါ်တွင် ၃၅% – ၄၅% အမြတ်တင်ပါ။`,
-        rubricNote: "စက်ပစ္စည်း ရွေးချယ်ပုံ၊ အလေအလွင့် % တွက်နည်းနှင့် တစ်ထုပ်ချင်း အရင်း Formula ကို လက်တွေ့ကျကျ ရှင်းပြထားပါသည်။",
-        appealNote: "အရင်းအနှီး အများကြီး မရှိဘဲ အိမ်တွင်းစက်မှုလုပ်ငန်း စတင်လိုသူများ ချက်ချင်း တွက်ချက်စတင်နိုင်ပါသည်။"
       }
     ];
 
@@ -1515,7 +1504,6 @@
             const currentTitle = document.getElementById("productViewTitle").textContent;
             renderProducts(PRODUCTS, currentTitle);
           }
-          renderCategories();
           if (statusEl) statusEl.textContent = `✅ Sheet နှင့် ချိတ်ဆက်ပြီး (${PRODUCTS.length} မျိုး)`;
         } else {
           if (statusEl) statusEl.textContent = `ℹ️ Sheet ထဲတွင် ပစ္စည်းထည့်နိုင်ပါသည်`;
@@ -1524,58 +1512,77 @@
         if (statusEl) statusEl.textContent = `⚠️ Offline / Demo စာရင်း ပြသနေသည်`;
       }
     }
-async function loadArticlesFromSheet() {
-  try {
-    const res = await fetch(`${WEB_APP_URL}?action=articles`);
-    const json = await res.json();
-    if (json && json.ok && Array.isArray(json.articles) && json.articles.length > 0) {
-      const sheetArticles = json.articles.map((a, idx) => {
-        const cat = String(a.category || "").trim();
-        let track = "general";
-        let badge = cat || "ဆောင်းပါး";
 
-        if (cat.includes("၁၀") || cat.includes("10") || cat.includes("တန်း")) {
-          track = "grade10";
-          badge = "၁၀ တန်းဘာသာစုံ";
-        } else if (cat.includes("ဘာသာစကား") || cat.includes("ဂျပန်") || cat.includes("အင်္ဂလိပ်")) {
-          track = "language";
-          badge = "ဘာသာစကား";
-        } else if (cat.includes("စီးပွားရေး")) {
-          track = "business";
-          badge = "စီးပွားရေးလမ်းညွှန်";
-        }
+    async function loadArticlesFromSheet() {
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=articles`);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.articles) && json.articles.length > 0) {
+          const sheetArticles = json.articles.map((a, idx) => {
+            const cat = String(a.category || "").trim();
+            let track = "business";
+            let badge = cat || "ဆောင်းပါး";
+            let isFree = false;
 
-        return {
-          id: String(a.id || `sheet-art-${idx + 1}`),
-          track: track,
-          badge: badge,
-          title: String(a.title || "").trim(),
-          summary: String(a.summary || "").trim(),
-          content: String(a.content || "").trim(),
-          icon: String(a.icon || "📘").trim(),
-          date: String(a.date || "").trim()
-        };
-      });
+            if (cat.includes("Free") || cat.includes("စာအုပ်") || cat.includes("ဗဟုသုတ")) {
+              track = "free-books";
+              badge = cat || "Free စာအုပ်စဉ်";
+              isFree = true;
+            } else if (cat.includes("၁၀") || cat.includes("10") || cat.includes("တန်း")) {
+              track = "grade10";
+              badge = cat || "၁၀ တန်းဘာသာစုံ";
+            } else if (cat.includes("အင်္ဂလိပ်") || cat.toLowerCase().includes("english")) {
+              track = "english";
+              badge = cat || "အင်္ဂလိပ်စကားပြော";
+            } else if (cat.includes("ဂျပန်") || cat.toLowerCase().includes("japanese") || cat.includes("N5") || cat.includes("N4") || cat.includes("N3") || cat.includes("N2") || cat.includes("N1")) {
+              track = "japanese";
+              badge = cat || "ဂျပန်စကားပြော";
+            } else if (cat.includes("စီးပွားရေး")) {
+              track = "business";
+              badge = cat || "စီးပွားရေးလမ်းညွှန်";
+            }
 
-      if (typeof STUDY_ITEMS !== "undefined" && Array.isArray(STUDY_ITEMS)) {
-        const existingIds = new Set(STUDY_ITEMS.map(item => String(item.id)));
-        sheetArticles.forEach(item => {
-          if (!existingIds.has(item.id)) {
-            STUDY_ITEMS.push(item);
+            const rawTitle = String(a.title || "").trim();
+            const rawIcon = String(a.icon || "").trim();
+            const displayTitle = rawIcon && !rawTitle.startsWith(rawIcon) ? `${rawIcon} ${rawTitle}` : rawTitle;
+
+            return {
+              id: String(a.id || `sheet-art-${idx + 1}`),
+              track: track,
+              sub: "all",
+              badge: badge,
+              free: isFree,
+              title: displayTitle,
+              summary: String(a.summary || "").trim(),
+              content: String(a.content || "").trim(),
+              date: String(a.date || "").trim()
+            };
+          });
+
+          if (typeof STUDY_ITEMS !== "undefined" && Array.isArray(STUDY_ITEMS)) {
+            const existingIds = new Set(STUDY_ITEMS.map(item => String(item.id)));
+            sheetArticles.forEach(item => {
+              if (!existingIds.has(item.id)) {
+                STUDY_ITEMS.push(item);
+              } else {
+                const idx = STUDY_ITEMS.findIndex(x => String(x.id) === item.id);
+                if (idx !== -1) STUDY_ITEMS[idx] = item;
+              }
+            });
           }
-        });
-      }
 
-      if (typeof renderHomeFeaturedBooks === "function") {
-        renderHomeFeaturedBooks();
+          if (typeof renderHomeFeaturedBooks === "function") {
+            renderHomeFeaturedBooks();
+          }
+          if (!studyView.classList.contains("hidden")) {
+            renderTopicCards();
+          }
+        }
+      } catch (err) {
+        console.error("Articles load error:", err);
       }
     }
-  } catch (err) {
-    console.error("Articles load error:", err);
-  }
-}
 
-loadArticlesFromSheet();
     function renderHomeFeaturedBooks() {
       const wrap = document.getElementById("homeFeaturedBooks");
       const list = STUDY_ITEMS.filter(x => x.track === "free-books");
@@ -1644,7 +1651,7 @@ loadArticlesFromSheet();
 
       productGrid.innerHTML = list.map(p => {
         const inStock = Number(p.stock) >= 1;
-       const safeIcon = p.icon || "🛍️";
+        const safeIcon = p.icon || "🛍️";
         const thumbHtml = p.image_url
           ? `<img src="${p.image_url}" alt="${p.name}" style="background:#fff3f7;" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" /><span style="display:none;">${safeIcon}</span>`
           : `<span>${safeIcon}</span>`;
@@ -1753,9 +1760,14 @@ loadArticlesFromSheet();
       const grid = document.getElementById("topicGrid");
       const filtered = STUDY_ITEMS.filter(item => {
         if (item.track !== currentTrack) return false;
-        if (currentSub !== "all" && item.sub !== currentSub) return false;
+        if (currentSub !== "all" && item.sub && item.sub !== "all" && item.sub !== currentSub) return false;
         return true;
       });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px;">ဤကဏ္ဍအတွက် လေ့လာစာများ မကြာမီ ထပ်မံထည့်သွင်းပါမည်။</p>`;
+        return;
+      }
 
       grid.innerHTML = filtered.map(item => {
         const canRead = (item.track === "free-books" && item.free) || item.sample || isMemberUnlocked;
@@ -1774,7 +1786,7 @@ loadArticlesFromSheet();
     }
 
     window.openStudyItem = function(id) {
-      const item = STUDY_ITEMS.find(x => x.id === id);
+      const item = STUDY_ITEMS.find(x => String(x.id) === String(id));
       if (!item) return;
 
       document.getElementById("readerBadge").textContent = item.badge;
@@ -1797,6 +1809,14 @@ loadArticlesFromSheet();
           </div>
         `;
       } else {
+        const mainText = item.content || item.body || item.summary || "";
+        const analysisHtml = (item.rubricNote || item.appealNote) ? `
+          <div class="analysis-box">
+            ${item.rubricNote ? `<div><b>🎯 အမှတ်ပေးစည်းမျဉ်း / အချက်အလက် ကိုက်ညီမှု:</b> ${item.rubricNote}</div>` : ""}
+            ${item.appealNote ? `<div><b>✨ စာဖတ်သူကို ဆွဲဆောင်စေမည့် အချက်:</b> ${item.appealNote}</div>` : ""}
+          </div>
+        ` : "";
+
         const sampleCtaHtml = (!isFreeBook && !isMemberUnlocked) ? `
           <div class="continue-cta-box">
             <div><b>📌 ဆက်လက်လေ့လာလိုပါက:</b> ဤအပိုင်းသည် အစမ်းနမူနာ ဖြစ်ပါသည်။ <b>၅,၀၀၀ ကျပ် သွင်းရုံဖြင့် အားလုံး အကြုံးဝင်ပါသည်</b>။</div>
@@ -1809,13 +1829,11 @@ loadArticlesFromSheet();
         ` : "";
 
         bodyEl.innerHTML = `
-          <div class="reader-text">${item.body}</div>
-          <div class="analysis-box">
-            <div><b>🎯 အမှတ်ပေးစည်းမျဉ်း / အချက်အလက် ကိုက်ညီမှု:</b> ${item.rubricNote}</div>
-            <div><b>✨ စာဖတ်သူကို ဆွဲဆောင်စေမည့် အချက်:</b> ${item.appealNote}</div>
-          </div>
+          <div class="reader-text"></div>
+          ${analysisHtml}
           ${sampleCtaHtml}
         `;
+        bodyEl.querySelector(".reader-text").textContent = mainText;
       }
 
       readerBackdrop.classList.add("open");
@@ -1908,144 +1926,144 @@ loadArticlesFromSheet();
       renderTopicCards();
     }
 
- const MEMBER_SESSION_KEY = "onestop_member_session_v1";
+    const MEMBER_SESSION_KEY = "onestop_member_session_v1";
 
-function saveMemberSessionData(memberData) {
-  try {
-    if (!memberData || !memberData.phone || !memberData.token) return;
-    localStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify({
-      name: memberData.name || "",
-      phone: String(memberData.phone).trim(),
-      plan: memberData.plan || "",
-      expire_date: memberData.expire_date || "",
-      token: String(memberData.token).trim()
-    }));
-  } catch (e) {}
-}
+    function saveMemberSessionData(memberData) {
+      try {
+        if (!memberData || !memberData.phone || !memberData.token) return;
+        localStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify({
+          name: memberData.name || "",
+          phone: String(memberData.phone).trim(),
+          plan: memberData.plan || "",
+          expire_date: memberData.expire_date || "",
+          token: String(memberData.token).trim()
+        }));
+      } catch (e) {}
+    }
 
-function getMemberSessionData() {
-  try {
-    const raw = localStorage.getItem(MEMBER_SESSION_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    return null;
-  }
-}
+    function getMemberSessionData() {
+      try {
+        const raw = localStorage.getItem(MEMBER_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
 
-function clearMemberSessionData() {
-  try {
-    localStorage.removeItem(MEMBER_SESSION_KEY);
-  } catch (e) {}
-}
+    function clearMemberSessionData() {
+      try {
+        localStorage.removeItem(MEMBER_SESSION_KEY);
+      } catch (e) {}
+    }
 
-function resetMemberLoggedOutUI(reasonMsg) {
-  clearMemberSessionData();
-  if (typeof isMemberUnlocked !== "undefined") {
-    isMemberUnlocked = false;
-  }
-  const statusEl = document.getElementById("memberStatusText");
-  if (statusEl && reasonMsg) {
-    statusEl.textContent = "🔒 " + reasonMsg;
-  }
-  const loginFormEl = document.getElementById("memberLoginForm");
-  if (loginFormEl) {
-    loginFormEl.classList.remove("hidden");
-  }
-  if (typeof renderTopicCards === "function") {
-    renderTopicCards();
-  }
-}
+    function resetMemberLoggedOutUI(reasonMsg) {
+      clearMemberSessionData();
+      if (typeof isMemberUnlocked !== "undefined") {
+        isMemberUnlocked = false;
+      }
+      const headerBtn = document.getElementById("headerLoginBtn");
+      if (headerBtn) {
+        headerBtn.textContent = "🔐 ဝင်ရောက်ရန်";
+        headerBtn.classList.remove("logged-in");
+      }
+      const statusEl = document.getElementById("memberStatusText");
+      if (statusEl && reasonMsg) {
+        statusEl.textContent = "🔒 " + reasonMsg;
+      }
+      const loginFormEl = document.getElementById("memberLoginForm");
+      if (loginFormEl) {
+        loginFormEl.classList.remove("hidden");
+      }
+      if (typeof renderTopicCards === "function") {
+        renderTopicCards();
+      }
+    }
 
-async function unlockMemberSession(mName, mPhone, code) {
-  if (!mName || !mPhone) {
-    alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။");
-    return false;
-  }
-  if (!code) {
-    alert("Member Password ထည့်သွင်းပါ။");
-    return false;
-  }
-
-  try {
-    const res = await fetch(WEB_APP_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "login", name: mName, phone: mPhone, password: code })
-    });
-    const json = await res.json();
-    if (json && json.ok) {
-      const m = json.member || {};
-      const finalName = m.name || mName;
-      const finalPhone = m.phone || mPhone;
-      const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
-
-      if (m.token) {
-        saveMemberSessionData({
-          name: finalName,
-          phone: finalPhone,
-          plan: m.plan || "",
-          expire_date: m.expire_date || "",
-          token: m.token
-        });
+    async function unlockMemberSession(mName, mPhone, code) {
+      if (!mName || !mPhone) {
+        alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။");
+        return false;
+      }
+      if (!code) {
+        alert("Member Password ထည့်သွင်းပါ။");
+        return false;
       }
 
-      applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
-      return true;
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", name: mName, phone: mPhone, password: code })
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          const m = json.member || {};
+          const finalName = m.name || mName;
+          const finalPhone = m.phone || mPhone;
+          const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
+
+          if (m.token) {
+            saveMemberSessionData({
+              name: finalName,
+              phone: finalPhone,
+              plan: m.plan || "",
+              expire_date: m.expire_date || "",
+              token: m.token
+            });
+          }
+
+          applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
+          return true;
+        }
+
+        if (code === "VIP5000") {
+          applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
+          return true;
+        }
+
+        alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
+        return false;
+      } catch (err) {
+        if (code === "VIP5000") {
+          applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
+          return true;
+        }
+        alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိနေပါသည်။ ခဏအကြာ ပြန်ကြိုးစားပါ။");
+        return false;
+      }
     }
 
-    if (code === "VIP5000") {
-      applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
-      return true;
+    async function autoVerifyMemberSession() {
+      const saved = getMemberSessionData();
+      if (!saved || !saved.phone || !saved.token) return;
+
+      try {
+        const url = `${WEB_APP_URL}?action=verifySession&phone=${encodeURIComponent(saved.phone)}&token=${encodeURIComponent(saved.token)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (json && json.ok && json.member) {
+          const m = json.member;
+          const finalName = m.name || saved.name || saved.phone;
+          const finalPhone = m.phone || saved.phone;
+          const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
+          saveMemberSessionData({
+            name: finalName,
+            phone: finalPhone,
+            plan: m.plan || saved.plan || "",
+            expire_date: m.expire_date || saved.expire_date || "",
+            token: m.token || saved.token
+          });
+          applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
+        } else if (json && (json.code === "SESSION_CHANGED" || json.code === "EXPIRED" || json.code === "NOT_FOUND")) {
+          resetMemberLoggedOutUI(json.error || "Session ပြောင်းလဲသွားပါသဖြင့် ပြန်လည်ဝင်ရောက်ပါ။");
+        }
+      } catch (err) {
+        const finalName = saved.name || saved.phone;
+        const expInfo = saved.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${saved.expire_date}` : "";
+        applyLoggedInUI(finalName, `${finalName} (${saved.phone})${expInfo}`);
+      }
     }
-
-    alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
-    return false;
-  } catch (err) {
-    if (code === "VIP5000") {
-      applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
-      return true;
-    }
-    alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိနေပါသည်။ ခဏအကြာ ပြန်ကြိုးစားပါ။");
-    return false;
-  }
-}
-
-async function autoVerifyMemberSession() {
-  const saved = getMemberSessionData();
-  if (!saved || !saved.phone || !saved.token) return;
-
-  try {
-    const url = `${WEB_APP_URL}?action=verifySession&phone=${encodeURIComponent(saved.phone)}&token=${encodeURIComponent(saved.token)}`;
-    const res = await fetch(url);
-    const json = await res.json();
-
-    if (json && json.ok && json.member) {
-      const m = json.member;
-      const finalName = m.name || saved.name || saved.phone;
-      const finalPhone = m.phone || saved.phone;
-      const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
-      saveMemberSessionData({
-        name: finalName,
-        phone: finalPhone,
-        plan: m.plan || saved.plan || "",
-        expire_date: m.expire_date || saved.expire_date || "",
-        token: m.token || saved.token
-      });
-      applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
-    } else if (json && (json.code === "SESSION_CHANGED" || json.code === "EXPIRED" || json.code === "NOT_FOUND")) {
-      resetMemberLoggedOutUI(json.error || "Session ပြောင်းလဲသွားပါသဖြင့် ပြန်လည်ဝင်ရောက်ပါ။");
-    }
-  } catch (err) {
-    // Network ခဏပြတ်နေချိန်မှာ ရှိပြီးသား session UI ကို မဖျက်ဘဲ ထားမည်
-    const finalName = saved.name || saved.phone;
-    const expInfo = saved.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${saved.expire_date}` : "";
-    applyLoggedInUI(finalName, `${finalName} (${saved.phone})${expInfo}`);
-  }
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  autoVerifyMemberSession();
-});
 
     // Event Listeners
     document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawer(true));
@@ -2063,8 +2081,9 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightboxBackdrop.classList.contains("open")) {
-        closeProductLightbox();
+      if (e.key === "Escape") {
+        if (lightboxBackdrop.classList.contains("open")) closeProductLightbox();
+        if (readerBackdrop.classList.contains("open")) readerBackdrop.classList.remove("open");
       }
     });
 
@@ -2199,20 +2218,13 @@ window.addEventListener("DOMContentLoaded", () => {
       renderProducts(matched, `ရှာဖွေမှုရလဒ်: "${e.target.value}"`);
     });
 
-    renderCategories();
-    renderHomeFeaturedBooks();
-    loadProductsFromSheet();
-    renderCategories();
-    renderHomeFeaturedBooks();
-    loadProductsFromSheet();
-
     const refreshSheetBtn = document.getElementById("refreshSheetBtn");
     refreshSheetBtn.addEventListener("click", async () => {
       const oldText = refreshSheetBtn.textContent;
       refreshSheetBtn.textContent = "⏳...";
       refreshSheetBtn.disabled = true;
 
-      await loadProductsFromSheet();
+      await Promise.all([loadProductsFromSheet(), loadArticlesFromSheet()]);
 
       if (!productView.classList.contains("hidden")) {
         const currentTitle = document.getElementById("productViewTitle").textContent;
@@ -2222,6 +2234,13 @@ window.addEventListener("DOMContentLoaded", () => {
       refreshSheetBtn.textContent = oldText;
       refreshSheetBtn.disabled = false;
     });
+
+    // Initial Load
+    renderCategories();
+    renderHomeFeaturedBooks();
+    loadProductsFromSheet();
+    loadArticlesFromSheet();
+    autoVerifyMemberSession();
   </script>
 </body>
 </html>
