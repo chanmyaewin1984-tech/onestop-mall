@@ -1511,6 +1511,11 @@
         if (json && json.ok && Array.isArray(json.products) && json.products.length > 0) {
           PRODUCTS = json.products;
           renderCategories();
+          if (!productView.classList.contains("hidden")) {
+            const currentTitle = document.getElementById("productViewTitle").textContent;
+            renderProducts(PRODUCTS, currentTitle);
+          }
+          renderCategories();
           if (statusEl) statusEl.textContent = `✅ Sheet နှင့် ချိတ်ဆက်ပြီး (${PRODUCTS.length} မျိုး)`;
         } else {
           if (statusEl) statusEl.textContent = `ℹ️ Sheet ထဲတွင် ပစ္စည်းထည့်နိုင်ပါသည်`;
@@ -1588,11 +1593,10 @@
 
       productGrid.innerHTML = list.map(p => {
         const inStock = Number(p.stock) >= 1;
-        const safeIcon = p.icon || "🛍️";
+       const safeIcon = p.icon || "🛍️";
         const thumbHtml = p.image_url
-          ? `<img src="${p.image_url}" alt="${p.name}" loading="lazy" style="background:#fff3f7;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" /><span style="display:none;">${safeIcon}</span>`
+          ? `<img src="${p.image_url}" alt="${p.name}" style="background:#fff3f7;" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" /><span style="display:none;">${safeIcon}</span>`
           : `<span>${safeIcon}</span>`;
-
         const shortDescHtml = p.description && String(p.description).trim()
           ? `<div class="prod-desc-short">${p.description}</div>`
           : "";
