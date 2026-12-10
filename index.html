@@ -1908,43 +1908,144 @@ loadArticlesFromSheet();
       renderTopicCards();
     }
 
-    async function unlockMemberSession(mName, mPhone, code) {
-      if (!mName || !mPhone) {
-        alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။");
-        return false;
-      }
-      if (!code) {
-        alert("Member Password ထည့်သွင်းပါ။");
-        return false;
+ const MEMBER_SESSION_KEY = "onestop_member_session_v1";
+
+function saveMemberSessionData(memberData) {
+  try {
+    if (!memberData || !memberData.phone || !memberData.token) return;
+    localStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify({
+      name: memberData.name || "",
+      phone: String(memberData.phone).trim(),
+      plan: memberData.plan || "",
+      expire_date: memberData.expire_date || "",
+      token: String(memberData.token).trim()
+    }));
+  } catch (e) {}
+}
+
+function getMemberSessionData() {
+  try {
+    const raw = localStorage.getItem(MEMBER_SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function clearMemberSessionData() {
+  try {
+    localStorage.removeItem(MEMBER_SESSION_KEY);
+  } catch (e) {}
+}
+
+function resetMemberLoggedOutUI(reasonMsg) {
+  clearMemberSessionData();
+  if (typeof isMemberUnlocked !== "undefined") {
+    isMemberUnlocked = false;
+  }
+  const statusEl = document.getElementById("memberStatusText");
+  if (statusEl && reasonMsg) {
+    statusEl.textContent = "🔒 " + reasonMsg;
+  }
+  const loginFormEl = document.getElementById("memberLoginForm");
+  if (loginFormEl) {
+    loginFormEl.classList.remove("hidden");
+  }
+  if (typeof renderTopicCards === "function") {
+    renderTopicCards();
+  }
+}
+
+async function unlockMemberSession(mName, mPhone, code) {
+  if (!mName || !mPhone) {
+    alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။");
+    return false;
+  }
+  if (!code) {
+    alert("Member Password ထည့်သွင်းပါ။");
+    return false;
+  }
+
+  try {
+    const res = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "login", name: mName, phone: mPhone, password: code })
+    });
+    const json = await res.json();
+    if (json && json.ok) {
+      const m = json.member || {};
+      const finalName = m.name || mName;
+      const finalPhone = m.phone || mPhone;
+      const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
+
+      if (m.token) {
+        saveMemberSessionData({
+          name: finalName,
+          phone: finalPhone,
+          plan: m.plan || "",
+          expire_date: m.expire_date || "",
+          token: m.token
+        });
       }
 
-      try {
-        const res = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "login", name: mName, phone: mPhone, password: code })
-        });
-        const json = await res.json();
-        if (json && json.ok) {
-          const expInfo = json.member && json.member.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${json.member.expire_date}` : "";
-          applyLoggedInUI(mName, `${mName} (${mPhone})${expInfo}`);
-          return true;
-        }
-        if (code === "VIP5000") {
-          applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
-          return true;
-        }
-        alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
-        return false;
-      } catch (err) {
-        if (code === "VIP5000") {
-          applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
-          return true;
-        }
-        alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိပါသည်။ ထပ်မံကြိုးစားကြည့်ပါ။");
-        return false;
-      }
+      applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
+      return true;
     }
+
+    if (code === "VIP5000") {
+      applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
+      return true;
+    }
+
+    alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
+    return false;
+  } catch (err) {
+    if (code === "VIP5000") {
+      applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
+      return true;
+    }
+    alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိနေပါသည်။ ခဏအကြာ ပြန်ကြိုးစားပါ။");
+    return false;
+  }
+}
+
+async function autoVerifyMemberSession() {
+  const saved = getMemberSessionData();
+  if (!saved || !saved.phone || !saved.token) return;
+
+  try {
+    const url = `${WEB_APP_URL}?action=verifySession&phone=${encodeURIComponent(saved.phone)}&token=${encodeURIComponent(saved.token)}`;
+    const res = await fetch(url);
+    const json = await res.json();
+
+    if (json && json.ok && json.member) {
+      const m = json.member;
+      const finalName = m.name || saved.name || saved.phone;
+      const finalPhone = m.phone || saved.phone;
+      const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
+      saveMemberSessionData({
+        name: finalName,
+        phone: finalPhone,
+        plan: m.plan || saved.plan || "",
+        expire_date: m.expire_date || saved.expire_date || "",
+        token: m.token || saved.token
+      });
+      applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
+    } else if (json && (json.code === "SESSION_CHANGED" || json.code === "EXPIRED" || json.code === "NOT_FOUND")) {
+      resetMemberLoggedOutUI(json.error || "Session ပြောင်းလဲသွားပါသဖြင့် ပြန်လည်ဝင်ရောက်ပါ။");
+    }
+  } catch (err) {
+    // Network ခဏပြတ်နေချိန်မှာ ရှိပြီးသား session UI ကို မဖျက်ဘဲ ထားမည်
+    const finalName = saved.name || saved.phone;
+    const expInfo = saved.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${saved.expire_date}` : "";
+    applyLoggedInUI(finalName, `${finalName} (${saved.phone})${expInfo}`);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  autoVerifyMemberSession();
+});
 
     // Event Listeners
     document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawer(true));
