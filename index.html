@@ -1136,7 +1136,8 @@
           </div>
         </div>
       </div>
-      <div class="header-actions">
+    <div class="header-actions">
+        <button type="button" class="pill-btn" id="refreshSheetBtn" title="Google Sheet မှ ပစ္စည်းစာရင်း ပြန်ဆွဲယူရန်">🔄 Refresh</button>
         <button type="button" class="pill-btn" id="headerLoginBtn">🔐 ဝင်ရောက်ရန်</button>
         <button type="button" class="pill-btn" id="cartBtn">🛒 ခြင်းတောင်း (<span id="cartCount">0</span>)</button>
       </div>
@@ -1588,9 +1589,10 @@
 
       productGrid.innerHTML = list.map(p => {
         const inStock = Number(p.stock) >= 1;
+        const safeIcon = p.icon || "🛍️";
         const thumbHtml = p.image_url
-          ? `<img src="${p.image_url}" alt="${p.name}" onerror="this.parentElement.innerHTML='${p.icon || "🛍️"}'" />`
-          : (p.icon || "🛍️");
+          ? `<img src="${p.image_url}" alt="${p.name}" loading="lazy" style="background:#fff3f7;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" /><span style="display:none;">${safeIcon}</span>`
+          : `<span>${safeIcon}</span>`;
 
         const shortDescHtml = p.description && String(p.description).trim()
           ? `<div class="prod-desc-short">${p.description}</div>`
@@ -2045,6 +2047,26 @@
     renderCategories();
     renderHomeFeaturedBooks();
     loadProductsFromSheet();
+    renderCategories();
+    renderHomeFeaturedBooks();
+    loadProductsFromSheet();
+
+    const refreshSheetBtn = document.getElementById("refreshSheetBtn");
+    refreshSheetBtn.addEventListener("click", async () => {
+      const oldText = refreshSheetBtn.textContent;
+      refreshSheetBtn.textContent = "⏳...";
+      refreshSheetBtn.disabled = true;
+
+      await loadProductsFromSheet();
+
+      if (!productView.classList.contains("hidden")) {
+        const currentTitle = document.getElementById("productViewTitle").textContent;
+        renderProducts(PRODUCTS, currentTitle);
+      }
+
+      refreshSheetBtn.textContent = oldText;
+      refreshSheetBtn.disabled = false;
+    });
   </script>
 </body>
 </html>
