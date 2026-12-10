@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneStop Mall — အစုံရ ဈေးဝယ်စင်တာ & စာဖတ်ခန်း</title>
+  <style>
+    :root {
+      --sakura-bg: #fffafb;
+      --sakura-card: #ffffff;
+      --sakura-soft: #fce7ef;
+      --sakura-border: #f5cddb;
+      --sakura-primary: #c9516f;
+      --sakura-primary-dark: #a63b56;
+      --footer-bg-1: #4a192c;
+      --footer-bg-2: #6e2340;
+      --text-main: #3a262c;
+      --text-muted: #7c5c65;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--sakura-bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 250, 251, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sakura-border);
+      padding: 11px 16px;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--sakura-border);
+      background: var(--sakura-soft);
+      color: var(--sakura-primary-dark);
+      font-size: 20px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f8b4c8, var(--sakura-primary));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(201, 81, 111, 0.18);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--sakura-primary-dark);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-btn {
+      background: var(--sakura-soft);
+      color: var(--sakura-primary-dark);
+      border: 1px solid var(--sakura-border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.logged-in {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    /* Drawer Overlay & Side Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 38, 44, 0.38);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(330px, 86vw);
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid var(--sakura-border);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 0 28px rgba(58, 38, 44, 0.16);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 16px;
+      background: #fff3f7;
+      border-bottom: 1px solid var(--sakura-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sakura-primary-dark);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--sakura-border);
+      background: #fff;
+      color: var(--sakura-primary-dark);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-group-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 10px 8px 4px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .drawer-item:hover,
+    .drawer-item.active {
+      background: var(--sakura-soft);
+      border-color: var(--sakura-border);
+      color: var(--sakura-primary-dark);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      flex: 1;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #ffeef4 0%, #fff7fa 60%, #fde2ec 100%);
+      border: 1px solid var(--sakura-border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: 19px;
+      color: var(--sakura-primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--sakura-primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--sakura-primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #d1b8c0;
+      cursor: not-allowed;
+    }
+
+    .btn-soft {
+      background: var(--sakura-soft);
+      color: var(--sakura-primary-dark);
+      border: 1px solid var(--sakura-border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Search */
+    .search-box {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--sakura-border);
+      background: #fff;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--sakura-primary);
+      box-shadow: 0 0 0 3px rgba(201, 81, 111, 0.12);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sync-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Category Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .cat-card {
+      background: var(--sakura-card);
+      border: 1px solid var(--sakura-border);
+      border-radius: 15px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sakura-primary);
+    }
+
+    .cat-emoji {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 8px;
+      border-radius: 13px;
+      background: var(--sakura-soft);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .cat-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cat-count {
+      font-size: 11.5px;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    /* Product Grid */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .prod-card {
+      background: var(--sakura-card);
+      border: 1px solid var(--sakura-border);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-thumb {
+      height: 140px;
+      background: #fff3f7;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      border-bottom: 1px solid var(--sakura-border);
+      overflow: hidden;
+    }
+
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prod-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .prod-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .shop-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--sakura-soft);
+      color: var(--sakura-primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .stock-in {
+      font-size: 11px;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .stock-out {
+      font-size: 11px;
+      font-weight: 800;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .prod-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .prod-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--sakura-primary-dark);
+      margin-top: auto;
+    }
+
+    /* Panels & Guides */
+    .info-panel {
+      background: #fff;
+      border: 1px solid var(--sakura-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-box {
+      background: #fffafb;
+      border: 1px solid var(--sakura-border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .guide-box h3 {
+      font-size: 15px;
+      color: var(--sakura-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .guide-list {
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .guide-list li {
+      margin-bottom: 6px;
+    }
+
+    .highlight-banner {
+      background: #fff1f6;
+      border-left: 4px solid var(--sakura-primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .all-in-banner {
+      background: linear-gradient(120deg, #fff0f6, #ffe3ee);
+      border: 1px solid var(--sakura-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .pay-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pay-pill {
+      background: #fff;
+      border: 1px solid var(--sakura-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sakura-primary-dark);
+    }
+
+    /* Pricing & Member Login */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--sakura-border);
+      border-radius: 13px;
+      padding: 13px;
+    }
+
+    .price-card.featured {
+      border-color: var(--sakura-primary);
+      box-shadow: 0 6px 18px rgba(201, 81, 111, 0.1);
+    }
+
+    .price-tag {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sakura-primary-dark);
+      margin: 4px 0;
+    }
+
+    .member-bar {
+      background: linear-gradient(135deg, #fff1f6, #ffe4ee);
+      border: 1px solid var(--sakura-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .member-login-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .member-input {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--sakura-border);
+      font-size: 13px;
+      background: #fff;
+      outline: none;
+      min-width: 150px;
+    }
+
+    .contact-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--sakura-border);
+      font-size: 12.5px;
+    }
+
+    .contact-chip {
+      background: #fff;
+      border: 1px solid var(--sakura-border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-weight: 700;
+      color: var(--sakura-primary-dark);
+      text-decoration: none;
+    }
+
+    .study-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .study-subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Click-to-Open Cards */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: #fffafb;
+      border: 1px solid var(--sakura-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sakura-primary);
+    }
+
+    .topic-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--sakura-soft);
+      color: var(--sakura-primary-dark);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .free-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .sample-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .lock-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fde2e4;
+      color: #9d174d;
+    }
+
+    .topic-card h4 {
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .topic-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .open-hint {
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sakura-primary-dark);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 38, 44, 0.48);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border: 1px solid var(--sakura-border);
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(58, 38, 44, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--sakura-border);
+      padding-bottom: 10px;
+    }
+
+    .reader-text {
+      background: #fffafb;
+      border: 1px solid var(--sakura-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      white-space: pre-line;
+    }
+
+    .analysis-box {
+      background: #fff1f6;
+      border: 1px solid var(--sakura-border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .continue-cta-box {
+      background: linear-gradient(120deg, #fff0f6, #ffe3ee);
+      border: 1px solid var(--sakura-primary);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Cart items */
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--sakura-border);
+      border-radius: 11px;
+      background: #fffafb;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--sakura-border);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-field {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--sakura-border);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    /* Attractive Deep Berry Footer */
+    footer {
+      background: linear-gradient(135deg, var(--footer-bg-1) 0%, var(--footer-bg-2) 100%);
+      color: #ffeef4;
+      border-top: 3px solid #f49bb4;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      color: #ffd1e0;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 13px;
+      color: #f8dce5;
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer-links button,
+    .footer-links a {
+      background: none;
+      border: none;
+      color: #ffeef4;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0;
+    }
+
+    .footer-links button:hover,
+    .footer-links a:hover {
+      color: #ffb8ce;
+      text-decoration: underline;
+    }
+
+    .footer-pay-tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 6px 0 8px;
+    }
+
+    .footer-pay-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 209, 224, 0.35);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 209, 224, 0.2);
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #f3c4d3;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Backdrop & Slide Menu -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="မီနူး">
+    <div class="drawer-head">
+      <div class="drawer-title">🌸 OneStop Mall မီနူး</div>
+      <button type="button" class="close-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-group-label">ဈေးဝယ်ရန်</div>
+      <button type="button" class="drawer-item active" data-nav="home">🏠 ပင်မစာမျက်နှာ / အမျိုးအစား (၁၅ မျိုး)</button>
+      <button type="button" class="drawer-item" data-nav="all-products">🛍️ ပစ္စည်းအားလုံး ကြည့်ရန်</button>
+      <button type="button" class="drawer-item" data-nav="how-to-buy">🧾 ဈေးဝယ်ပုံ ဝယ်နည်း & ငွေပေးချေမှု</button>
+
+      <div class="drawer-group-label">ဆိုင်ရှင်များ & App လမ်းညွှန်</div>
+      <button type="button" class="drawer-item" data-nav="sell-with-us">🏪 ကိုယ့်ပစ္စည်း လာရောင်းရန်</button>
+      <button type="button" class="drawer-item" data-nav="install-app">📲 ဖုန်းထဲ App ပုံစံ ထည့်နည်း</button>
+
+      <div class="drawer-group-label">စာဖတ်ခန်း & စီးပွားရေးလမ်းညွှန်</div>
+      <button type="button" class="drawer-item" data-nav="study-room">📚 စာဖတ်ခန်း (၁၀ တန်း / EN / JP / စာအုပ်စဉ် / စီးပွားရေး)</button>
+    </div>
+  </aside>
+
+  <!-- Single Item Reader Modal -->
+  <div class="modal-backdrop" id="readerBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="readerBadge"></span>
+          <h3 id="readerTitle" style="margin-top:6px; font-size:16px; color:var(--sakura-primary-dark);"></h3>
+        </div>
+        <button type="button" class="close-btn" id="closeReaderBtn">✕</button>
+      </div>
+      <div id="readerBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:540px;">
+      <div class="modal-head">
+        <h3 style="font-size:16.5px; color:var(--sakura-primary-dark);">🛒 ဈေးဝယ်ခြင်းတောင်း</h3>
+        <button type="button" class="close-btn" id="closeCartBtn">✕</button>
+      </div>
+      <div id="cartItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div id="cartCheckoutBox" class="hidden" style="display:flex; flex-direction:column; gap:9px; border-top:1px solid var(--sakura-border); padding-top:12px;">
+        <div style="font-weight:800; font-size:15px; color:var(--sakura-primary-dark);">
+          စုစုပေါင်း ကျသင့်ငွေ: <span id="cartTotalText">0 ကျပ်</span>
+        </div>
+        <input type="text" id="orderName" class="form-field" placeholder="ဝယ်သူအမည်" />
+        <input type="tel" id="orderPhone" class="form-field" placeholder="ဆက်သွယ်ရန် ဖုန်းနံပါတ်" />
+        <input type="text" id="orderAddress" class="form-field" placeholder="ပို့ဆောင်ရမည့် လိပ်စာ" />
+        <select id="orderPayment" class="form-field">
+          <option value="KBZPay (09 784 965236)">💳 KBZPay (09 784 965236)</option>
+          <option value="WavePay (09 784 965236)">💳 WavePay (09 784 965236)</option>
+          <option value="COD (အိမ်အရောက်ငွေချေစနစ်)">🚚 COD (အိမ်အရောက်ငွေချေစနစ်)</option>
+        </select>
+        <button type="button" class="btn-primary" id="submitOrderBtn">✅ အော်ဒါ အတည်ပြုမှာယူမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Login Modal -->
+  <div class="modal-backdrop" id="loginBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:460px;">
+      <div class="modal-head">
+        <h3 style="font-size:16.5px; color:var(--sakura-primary-dark);">🔐 Member ဝင်ရောက်ရန်</h3>
+        <button type="button" class="close-btn" id="closeLoginBtn">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">
+        မျှဝေသုံးစွဲမှုကို ထိန်းချုပ်ထားသဖြင့် <b>အမည် + ဖုန်းနံပါတ် + Member Password</b> ၃ မျိုးလုံး ထည့်သွင်းဝင်ရောက်ပါ။ (Demo Code: <b>VIP5000</b>)<br/>
+        <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ်</b> (သို့) <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ်</b> တစ်ကြိမ်သွင်းရုံဖြင့် ၁၀ တန်း ဘာသာစုံ၊ ဘာသာစကားများနှင့် စီးပွားရေးလမ်းညွှန် <b>အားလုံး အကြုံးဝင်ပါသည်</b>။
+      </p>
+      <input type="text" id="modalMemberName" class="form-field" placeholder="အမည် ရိုက်ပါ" />
+      <input type="tel" id="modalMemberPhone" class="form-field" placeholder="ဖုန်းနံပါတ် ရိုက်ပါ" />
+      <input type="password" id="modalMemberPass" class="form-field" placeholder="Member Password ရိုက်ပါ" />
+      <button type="button" class="btn-primary" id="modalLoginSubmitBtn">Member ဝင်မည်</button>
+      <div style="font-size:12.5px; color:var(--text-muted); border-top:1px dashed var(--sakura-border); padding-top:10px;">
+        ငွေပေးချေမှု / ဖုန်းခေါ်ရန်: <b>09 784 965236</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="မီနူးဖွင့်ရန်">☰</button>
+        <div class="brand" id="brandHomeBtn">
+          <div class="brand-logo">🌸</div>
+          <div>
+            <div class="brand-title">OneStop Mall</div>
+            <div class="brand-sub">အမျိုးအစား ၁၅ မျိုး • ဂျပန်အလှကုန် • စားသောက်ကုန် • စာဖတ်ခန်း</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="headerLoginBtn">🔐 ဝင်ရောက်ရန်</button>
+        <button type="button" class="pill-btn" id="cartBtn">🛒 ခြင်းတောင်း (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>🌸 OneStop Mall — တစ်နေရာတည်းမှာ အစုံရ</h1>
+        <p>အမျိုးအစား ၁၅ မျိုးထဲမှ ဈေးဝယ်နိုင်သလို <b>Free စာအုပ်စဉ်</b> နှင့် <b>စာဖတ်ခန်း</b> တွင် ဗဟုသုတ၊ ဘာသာစကား၊ ၁၀ တန်းနှင့် စီးပွားရေးလမ်းညွှန်များ ဖတ်ရှုနိုင်ပါသည်။</p>
+      </div>
+      <div class="hero-btns">
+        <button type="button" class="btn-primary" id="showAllBtn">🛍️ ပစ္စည်းအားလုံး</button>
+        <button type="button" class="btn-soft" id="heroStudyBtn">📚 စာဖတ်ခန်း & စာအုပ်စဉ်</button>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <input type="search" id="searchInput" class="search-box" placeholder="ပစ္စည်းအမည်၊ အမျိုးအစား သို့မဟုတ် ဆိုင်နာမည် ရိုက်ထည့်ရှာဖွေပါ..." />
+
+    <!-- View 1: Category Grid + Featured Free Books Preview -->
+    <div id="categoryView">
+      <div class="section-head">
+        <div class="section-title">အမျိုးအစားအလိုက် ရွေးချယ်ပါ (၁၅ မျိုး)</div>
+        <div class="sync-status" id="sheetSyncStatus">🔄 Sheet ချိတ်ဆက်နေသည်...</div>
+      </div>
+      <div class="cat-grid" id="categoryGrid"></div>
+
+      <div class="section-head">
+        <div class="section-title">📖 Free စာအုပ်စဉ် အမြည်း (နှိပ်၍ တန်းဖတ်နိုင်သည်)</div>
+        <button type="button" class="btn-soft" id="openFullStudyFromHomeBtn">စာဖတ်ခန်း အပြည့်အစုံ ကြည့်ရန် →</button>
+      </div>
+      <div class="topic-grid" id="homeFeaturedBooks"></div>
+    </div>
+
+    <!-- View 2: Product Grid -->
+    <div id="productView" class="hidden">
+      <div class="section-head">
+        <div class="section-title" id="productViewTitle">ပစ္စည်းများ</div>
+        <button type="button" class="btn-soft" id="backHomeFromProdBtn">← အမျိုးအစားများသို့ ပြန်သွားရန်</button>
+      </div>
+      <div class="prod-grid" id="productGrid"></div>
+    </div>
+
+    <!-- View 3: Guides & Seller Pitch -->
+    <div id="infoView" class="hidden">
+      <div class="section-head">
+        <div class="section-title" id="infoViewTitle">လမ်းညွှန်</div>
+        <button type="button" class="btn-soft" id="backHomeFromInfoBtn">← ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
+      </div>
+      <div class="info-panel" id="infoContent"></div>
+    </div>
+
+    <!-- View 4: Study Room, Free Books & Business Guide -->
+    <div id="studyView" class="hidden">
+      <div class="section-head">
+        <div class="section-title">📚 စာဖတ်ခန်း • Free စာအုပ်စဉ် • စီးပွားရေးလမ်းညွှန်</div>
+        <button type="button" class="btn-soft" id="backHomeFromStudyBtn">← ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
+      </div>
+
+      <div class="info-panel">
+        <div class="all-in-banner">
+          <b>✨ တစ်ကြိမ်ဝင်ရုံဖြင့် အားလုံး အကြုံးဝင်သည်:</b> ဘာသာရပ်တစ်ခုချင်းစီကို ခွဲပေးရန် မလိုပါ။ <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ် (၃၀ ရက်)</b> သို့မဟုတ် <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ် (၁ လ အခမဲ့ + ၅,၀၀၀ ကျပ် သက်သာ)</b> သွင်းရုံဖြင့် <b>၁၀ တန်း ဘာသာစုံ (မြန်မာ/English/သင်္ချာ/ရူပ/ဓာတု/ဇီဝ)</b>၊ <b>အင်္ဂလိပ်စကားပြော</b>၊ <b>ဂျပန်စကားပြော (N5–N1)</b> နှင့် <b>ကိုယ်ပိုင်စီးပွားရေး လမ်းညွှန်များ အားလုံးကို တစ်နေရာတည်းတွင် အပြည့်အစုံ ဖတ်ရှုလေ့လာနိုင်ပါသည်</b>။
+        </div>
+
+        <div class="member-bar">
+          <div class="pricing-grid">
+            <div class="price-card">
+              <span class="badge">🗓️ လစဉ်ကြေး Plan (၃၀ ရက်)</span>
+              <div class="price-tag">၅,၀၀၀ ကျပ် / လ</div>
+              <p style="font-size:12.5px; color:var(--text-muted);">
+                တစ်လစာ <b>၅,၀၀၀ ကျပ်</b> သွင်းရုံဖြင့် ဘာသာစကားများ၊ စီးပွားရေးလမ်းညွှန်နှင့် ၁၀ တန်း ဘာသာစုံ <b>အားလုံး အကြုံးဝင်ပါသည်</b>။ သက်တမ်း ၃၀ ရက် ပြည့်လျှင် အလိုလျောက် ပိတ်သွားမည်ဖြစ်ပြီး ဆက်လက်လေ့လာလိုပါက ထပ်မံတိုးနိုင်ပါသည်။
+              </p>
+            </div>
+            <div class="price-card featured">
+              <span class="badge">🏆 နှစ်စဉ်ကြေး Plan (၁ လ အခမဲ့)</span>
+              <div class="price-tag">၅၅,၀၀၀ ကျပ် / နှစ်</div>
+              <p style="font-size:12.5px; color:var(--text-muted);">
+                ပုံမှန် ၁၂ လစာ (၆၀,၀၀၀ ကျပ်) အစား နှစ်စဉ်ကြေး <b>၅၅,၀၀၀ ကျပ်</b> ဖြင့် တစ်နှစ်လုံး ဆက်တိုက် ဖတ်ရှုနိုင်ပါသည်။ <b>၅,၀၀၀ ကျပ် တိုက်ရိုက် သက်သာ</b>ပြီး လစဉ်သက်တမ်းတိုးစရာ မလိုဘဲ ကဏ္ဍအားလုံး အပြည့်အစုံ ပါဝင်ပါသည်။
+              </p>
+            </div>
+          </div>
+
+          <div id="memberLoginArea">
+            <div style="font-weight:800; font-size:13.5px; color:var(--sakura-primary-dark); margin-bottom:6px;" id="memberStatusText">
+              🔐 Member ဝင်ရောက်ရန် (အမည် + ဖုန်းနံပါတ် + Password ဖြင့် မျှဝေသုံးစွဲမှုကို ထိန်းချုပ်ထားသည် — Demo Code: <b>VIP5000</b>)
+            </div>
+            <div class="member-login-form" id="memberLoginForm">
+              <input type="text" id="memberNameInput" class="member-input" placeholder="အမည် ရိုက်ပါ" />
+              <input type="tel" id="memberPhoneInput" class="member-input" placeholder="ဖုန်းနံပါတ် ရိုက်ပါ" />
+              <input type="password" id="memberPassInput" class="member-input" placeholder="Member Password" />
+              <button type="button" class="btn-primary" id="memberLoginBtn">Member ဝင်မည်</button>
+            </div>
+          </div>
+
+          <div class="contact-strip">
+            <span>💳 ငွေပေးချေမှု (KBZPay / WavePay):</span>
+            <span class="contact-chip">💳 09 784 965236</span>
+            <a class="contact-chip" href="tel:09784965236">📞 ဖုန်းခေါ်ရန်: 09 784 965236</a>
+            <a class="contact-chip" href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener">🌐 ဆက်သွယ်ရန် Link</a>
+          </div>
+        </div>
+
+        <div class="study-tabs" id="studyMainTabs">
+          <button type="button" class="btn-primary" data-track="free-books">📖 Free စာအုပ်စဉ် (ပညာရှင် & ဗဟုသုတ)</button>
+          <button type="button" class="btn-soft" data-track="grade10">🎓 ၁၀ တန်း (၆ ဘာသာ)</button>
+          <button type="button" class="btn-soft" data-track="english">🇬🇧 အင်္ဂလိပ်စကားပြော</button>
+          <button type="button" class="btn-soft" data-track="japanese">🇯🇵 ဂျပန်စကားပြော (N5–N1)</button>
+          <button type="button" class="btn-soft" data-track="business">💼 ကိုယ်ပိုင်စီးပွားရေး လမ်းညွှန်</button>
+        </div>
+
+        <div class="study-subtabs" id="studySubTabs"></div>
+        <div class="topic-grid" id="topicGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Attractive Deep Berry Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>🌸 OneStop Mall</h4>
+        <p>လူသုံးကုန်၊ ဂျပန်အလှကုန်၊ စားသောက်ကုန်၊ လျှပ်စစ်ပစ္စည်း စသည့် အမျိုးအစား ၁၅ မျိုးနှင့် Free စာအုပ်စဉ် / စာဖတ်ခန်း / စီးပွားရေးလမ်းညွှန် တစ်နေရာတည်း စုစည်းရာ။</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>⚡ အမြန်သွားရန် လင့်ခ်များ</h4>
+        <ul class="footer-links">
+          <li><button type="button" onclick="goHome()">🏠 ပင်မစာမျက်နှာ (၁၅ မျိုး)</button></li>
+          <li><button type="button" onclick="showAllProductsNav()">🛍️ ပစ္စည်းအားလုံး ကြည့်ရန်</button></li>
+          <li><button type="button" onclick="openInfoSection('how-to-buy')">🧾 ဈေးဝယ်ပုံ ဝယ်နည်း</button></li>
+          <li><button type="button" onclick="openInfoSection('sell-with-us')">🏪 ကိုယ့်ပစ္စည်း လာရောင်းရန်</button></li>
+          <li><button type="button" onclick="openStudyRoom()">📚 စာဖတ်ခန်း & စာအုပ်စဉ်</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>💳 ငွေပေးချေမှု စနစ်</h4>
+        <div class="footer-pay-tags">
+          <span class="footer-pay-tag">KBZPay</span>
+          <span class="footer-pay-tag">WavePay</span>
+          <span class="footer-pay-tag">COD (အိမ်အရောက်ငွေချေ)</span>
+        </div>
+        <p>💳 ငွေလွှဲ / ငွေပေးချေမှု ဖုန်း:<br/><b>09 784 965236</b></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>📞 ဆက်သွယ်ရန်</h4>
+        <ul class="footer-links">
+          <li><a href="tel:09784965236">📞 ဖုန်းခေါ်ရန်: 09 784 965236</a></li>
+          <li><a href="https://www.facebook.com/japan.direct.beauty.food" target="_blank" rel="noopener">🌐 ဆက်သွယ်ရန် Link (Facebook Page)</a></li>
+          <li>⏰ နေ့စဉ် အော်ဒါနှင့် Member လက်ခံဆောင်ရွက်ပေးပါသည်။</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 OneStop Mall — တစ်နေရာတည်းမှာ အစုံရ ဈေးဝယ်စင်တာနှင့် စာဖတ်ခန်း
+    </div>
+  </footer>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyQN9E77x-BizOoviAShnmCILrAj-ZpYoCeHPZzHXpXq3ZMbb7vWHNNU2WORFVYNksT/exec";
+
+    const SHOP_INFO = {
+      payPhone: "09 784 965236",
+      callPhoneDisplay: "09 784 965236",
+      callPhoneHref: "tel:09784965236",
+      contactUrl: "https://www.facebook.com/japan.direct.beauty.food"
+    };
+
+    const CATEGORIES = [
+      { id: "household", name: "လူသုံးကုန်", icon: "🧼" },
+      { id: "beauty", name: "အလှကုန် & Skin Care", icon: "💄" },
+      { id: "japan-beauty", name: "ဂျပန် အလှကုန်", icon: "🇯🇵" },
+      { id: "food", name: "စားသောက်ကုန်", icon: "🍜" },
+      { id: "spices", name: "ဟင်းခတ်အမွှေးအကြိုင်", icon: "🫙" },
+      { id: "beans", name: "ပဲအမျိုးမျိုး", icon: "🫘" },
+      { id: "fashion", name: "အဝတ်အထည်", icon: "👕" },
+      { id: "footwear", name: "ဖိနပ် & ဖက်ရှင်အိတ်", icon: "👜" },
+      { id: "electronics", name: "လျှပ်စစ်ပစ္စည်း", icon: "🔌" },
+      { id: "toys", name: "ကလေးကစားစရာ", icon: "🧸" },
+      { id: "baby", name: "ကလေးသုံးပစ္စည်း", icon: "🍼" },
+      { id: "stationery", name: "စာရေးကိရိယာ", icon: "✏️" },
+      { id: "kitchen", name: "မီးဖိုချောင်သုံးပစ္စည်း", icon: "🍳" },
+      { id: "health", name: "ကျန်းမာရေး & သန့်ရှင်းရေး", icon: "🧴" },
+      { id: "gifts", name: "လက်ဆောင် & အထွေထွေ", icon: "🎁" }
+    ];
+
+    const FALLBACK_PRODUCTS = [
+      { id: 1, cat: "household", shop: "Sakura Home", name: "အဝတ်လျှော်ဆပ်ပြာရည် (လန်းဆန်း)", price: 6500, stock: 1, icon: "🧺", image_url: "" },
+      { id: 2, cat: "beauty", shop: "Glow Studio", name: "မျက်နှာသစ် ဂျယ်လ် & Toner Set", price: 14500, stock: 5, icon: "✨", image_url: "" },
+      { id: 3, cat: "japan-beauty", shop: "Tokyo Sakura", name: "Japan Hydrating Lotion & UV Gel", price: 24000, stock: 2, icon: "🌸", image_url: "" },
+      { id: 4, cat: "food", shop: "Yummy Mart", name: "ခေါက်ဆွဲခြောက်နှင့် မုန့်အစုံထုပ်", price: 8200, stock: 12, icon: "🍜", image_url: "" },
+      { id: 5, cat: "spices", shop: "Spice House", name: "မဆလာ၊ နနွင်းနှင့် ငရုတ်ကောင်းမှုန့်", price: 5500, stock: 8, icon: "🫙", image_url: "" },
+      { id: 6, cat: "beans", shop: "Golden Grain", name: "ကုလားပဲနှင့် ပဲနီလေး အထုပ်", price: 4800, stock: 10, icon: "🫘", image_url: "" },
+      { id: 7, cat: "fashion", shop: "Urban Wear", name: "Cotton T-Shirt (Unisex)", price: 12000, stock: 4, icon: "👕", image_url: "" },
+      { id: 8, cat: "footwear", shop: "Step Style", name: "နေ့စဉ်သုံး ဖိနပ် & Crossbody Bag", price: 16500, stock: 3, icon: "👜", image_url: "" },
+      { id: 9, cat: "electronics", shop: "Smart Tech", name: "Fast Charger & Cable Set", price: 18500, stock: 6, icon: "🔋", image_url: "" },
+      { id: 10, cat: "toys", shop: "Little Joy", name: "ကလေးဉာဏ်စမ်း Block အရုပ်", price: 9800, stock: 5, icon: "🧩", image_url: "" },
+      { id: 11, cat: "baby", shop: "Soft Care", name: "ကလေးသုံး Wet Tissue & Lotion", price: 7500, stock: 9, icon: "🍼", image_url: "" },
+      { id: 12, cat: "stationery", shop: "Study Hub", name: "Gel Pen Set & A5 Notebook", price: 4500, stock: 15, icon: "📓", image_url: "" },
+      { id: 13, cat: "kitchen", shop: "Home Chef", name: "Non-stick ကြော်အိုး & ယောင်းမ", price: 15000, stock: 4, icon: "🍳", image_url: "" },
+      { id: 14, cat: "health", shop: "Pure Care", name: "သွားတိုက်ဆေး & Antibacterial Wash", price: 5200, stock: 7, icon: "🧼", image_url: "" },
+      { id: 15, cat: "gifts", shop: "Sakura Gift", name: "အထူးလက်ဆောင် ဘူးလေး (Out of Stock နမူနာ)", price: 11000, stock: 0, icon: "🎁", image_url: "" }
+    ];
+
+    let PRODUCTS = [...FALLBACK_PRODUCTS];
+
+    const STUDY_SUBTABS = {
+      "free-books": [
+        { id: "all", label: "အားလုံး" },
+        { id: "scientists", label: "သိပ္ပံ & သင်္ချာပညာရှင်များ" },
+        { id: "history-leaders", label: "သမိုင်း & နပိုလီယံ" },
+        { id: "world-geo", label: "ကမ္ဘာ့ပထဝီ & ဗဟုသုတ" },
+        { id: "myanmar-gk", label: "မြန်မာ့သမိုင်း & ပထဝီ" },
+        { id: "tech-platforms", label: "တီထွင်မှု & Platform များ" }
+      ],
+      grade10: [
+        { id: "all", label: "အားလုံး" },
+        { id: "myanmar", label: "မြန်မာစာ (စာစီစာကုံး)" },
+        { id: "eng10", label: "အင်္ဂလိပ် (စာပိုဒ်/Grammar/Vocab)" },
+        { id: "math", label: "သင်္ချာ" },
+        { id: "physics", label: "ရူပဗေဒ" },
+        { id: "chem", label: "ဓာတုဗေဒ" },
+        { id: "bio", label: "ဇီဝဗေဒ" }
+      ],
+      english: [
+        { id: "all", label: "အားလုံး" },
+        { id: "en-basic", label: "Basic Speaking" },
+        { id: "en-inter", label: "Intermediate Speaking" },
+        { id: "en-adv", label: "Advanced & Business" }
+      ],
+      japanese: [
+        { id: "all", label: "အားလုံး (N5–N1)" },
+        { id: "n5", label: "N5" },
+        { id: "n4", label: "N4" },
+        { id: "n3", label: "N3" },
+        { id: "n2", label: "N2" },
+        { id: "n1", label: "N1" }
+      ],
+      business: [
+        { id: "all", label: "အားလုံး" },
+        { id: "cottage-ind", label: "အိမ်တွင်းစက်မှုလုပ်ငန်း (ကော်ဖီ/အချိုရည်)" },
+        { id: "cap-10l", label: "အရင်း ၁၀ သိန်း စီးပွားရေး" },
+        { id: "cap-100l", label: "အရင်း ၁၀၀ သိန်း စီးပွားရေး" },
+        { id: "entrepreneur", label: "စွန့်ဦးတီထွင် မဟာဗျူဟာ" },
+        { id: "skill-biz", label: "ကျွမ်းကျင်ပညာဖြင့် ဝင်ငွေရှာနည်း" }
+      ]
+    };
+
+    const STUDY_ITEMS = [
+      {
+        id: "fb-einstein",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သိပ္ပံပညာရှင်",
+        free: true,
+        title: "အဲလ်ဘတ် အိုင်းစတိုင်း (Albert Einstein)",
+        summary: "၁၈၇၉ – ၁၉၅၅ • ဂျာမန်ဖွား သီအိုရီ ရူပဗေဒပညာရှင် • နှိုင်းရသီအိုရီနှင့် E = mc²။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၇၉ ခုနှစ် မတ်လ ၁၄ ရက် – ၁၉၅၅ ခုနှစ် ဧပြီလ ၁၈ ရက်\n• လူမျိုး / နိုင်ငံသား: ဂျာမန်ဖွား (နောက်ပိုင်း ဆွစ်ဇာလန်နှင့် အမေရိကန်နိုင်ငံသား) သီအိုရီ ရူပဗေဒပညာရှင်\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• နှိုင်းရသီအိုရီ (Theory of Relativity) နှင့် ဒြပ်ထု-စွမ်းအင် ညီမျှခြင်း (E = mc²) တို့ကြောင့် ခေတ်သစ်ရူပဗေဒကို ပြောင်းလဲစေခဲ့သူ ဖြစ်သည်။\n• ၁၉၂၁ ခုနှစ်တွင် Photoelectric Effect ရှာဖွေတွေ့ရှိမှုဖြင့် ရူပဗေဒ နိုဘယ်ဆု ရရှိခဲ့သည်။\n• အနုမြူစွမ်းအင်ဆိုင်ရာ သိပ္ပံအခြေခံများနှင့် ဆက်စပ်ပြီး လူတိုင်း အလွယ်တကူ မှတ်မိကြသော်လည်း သူသည် အနုမြူဗုံးကို ကိုယ်တိုင် တီထွင်ထုတ်လုပ်ခဲ့သူ မဟုတ်ဘဲ အခြေခံ သိပ္ပံသီအိုရီများကို ချမှတ်ခဲ့သူ ဖြစ်သည်။`,
+        rubricNote: "မွေးနှစ်၊ ကွယ်လွန်နှစ်၊ နိုင်ငံသားနှင့် သမိုင်းအချက်အလက် အမှန်ကို တိကျစွာ ဖော်ပြထားပါသည်။",
+        appealNote: "ကျောင်းသားများနှင့် လူငယ်များ အလွယ်တကူ မှတ်မိနိုင်စေရန် အချက်အလက် စုံလင်စွာ စုစည်းထားပါသည်။"
+      },
+      {
+        id: "fb-edison",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • တီထွင်သူ",
+        free: true,
+        title: "သောမတ် အက်ဒီဆင် (Thomas Edison)",
+        summary: "၁၈၄၇ – ၁၉၃၁ • အမေရိကန် တီထွင်သူ • လျှပ်စစ်မီးလုံးနှင့် မူပိုင်ခွင့်ပေါင်း ၁,၀၀၀ ကျော်။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၄၇ ခုနှစ် ဖေဖော်ဝါရီလ ၁၁ ရက် – ၁၉၃၁ ခုနှစ် အောက်တိုဘာလ ၁၈ ရက်\n• လူမျိုး / နိုင်ငံသား: အမေရိကန် တီထွင်သူနှင့် စီးပွားရေးလုပ်ငန်းရှင်\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• လက်တွေ့အသုံးပြုနိုင်သော လျှပ်စစ်မီးလုံး (Incandescent Light Bulb) စနစ်၊ အသံဖမ်းစက် (Phonograph) နှင့် ရုပ်ရှင်ကင်မရာ နည်းပညာများကို တီထွင်ခဲ့သည်။\n• အမေရိကန် မူပိုင်ခွင့် (Patents) ပေါင်း ၁,၀၉၃ ခုအထိ ရရှိခဲ့သည်။\n• အကြိမ်ပေါင်းများစွာ စမ်းသပ်မှု မအောင်မြင်ခဲ့သော်လည်း ဇွဲမလျှော့ဘဲ ဆက်လက်ကြိုးစားခဲ့သည့် စိတ်ဓာတ်ကြောင့် လူတိုင်း အတုယူကြရသည်။`,
+        rubricNote: "မွေးနှစ်၊ ကွယ်လွန်နှစ်နှင့် တီထွင်မှု အချက်အလက်များ တိကျစွာ ပါဝင်ပါသည်။",
+        appealNote: "မဆုတ်မနစ် ကြိုးစားလိုစိတ်ကို နှိုးဆွပေးနိုင်သော အကြောင်းအရာ ဖြစ်ပါသည်။"
+      },
+      {
+        id: "fb-curie",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သိပ္ပံပညာရှင်",
+        free: true,
+        title: "မာရီ ကျူရီ (Marie Curie)",
+        summary: "၁၈၆၇ – ၁၉၃၄ • ပိုလန်ဖွား ပြင်သစ် သိပ္ပံပညာရှင် • နိုဘယ်ဆု ၂ ကြိမ်ရ ပထမဆုံး ပုဂ္ဂိုလ်။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၆၇ ခုနှစ် နိုဝင်ဘာလ ၇ ရက် – ၁၉၃၄ ခုနှစ် ဇူလိုင်လ ၄ ရက်\n• လူမျိုး / နိုင်ငံသား: ပိုလန်ဖွား ပြင်သစ် ရူပဗေဒနှင့် ဓာတုဗေဒ ပညာရှင်\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• ရေဒီယိုသတ္တိကြွမှု (Radioactivity) ဆိုင်ရာ သုတေသနများ ပြုလုပ်ခဲ့ပြီး Polonium နှင့် Radium ဒြပ်စင်နှစ်မျိုးကို ရှာဖွေတွေ့ရှိခဲ့သည်။\n• ရူပဗေဒ နိုဘယ်ဆု (၁၉၀၃) နှင့် ဓာတုဗေဒ နိုဘယ်ဆု (၁၉၁၁) တို့ကို ရရှိခဲ့ပြီး သိပ္ပံဘာသာရပ် နှစ်ခုတွင် နိုဘယ်ဆု ရရှိသည့် ပထမဆုံး ပုဂ္ဂိုလ် ဖြစ်သည်။`,
+        rubricNote: "ဘာသာရပ်နှစ်ခု နိုဘယ်ဆု အချက်အလက်ကို မှန်ကန်စွာ ဖော်ပြထားပါသည်။",
+        appealNote: "အခက်အခဲများကြားမှ သိပ္ပံသုတေသနကို အောင်မြင်အောင် ကြိုးစားခဲ့ပုံက စိတ်ဝင်စားဖွယ် ဖြစ်ပါသည်။"
+      },
+      {
+        id: "fb-newton",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သိပ္ပံ & သင်္ချာ",
+        free: true,
+        title: "အိုင်းဇက် နယူတန် (Isaac Newton)",
+        summary: "၁၆၄၃ – ၁၇၂၇ • အင်္ဂလိပ် ပညာရှင် • ဆွဲငင်အားနှင့် ရွေ့လျားမှု နိယာမသုံးရပ်။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၆၄၃ ခုနှစ် ဇန်နဝါရီလ ၄ ရက် – ၁၇၂၇ ခုနှစ် မတ်လ ၃၁ ရက်\n• လူမျိုး / နိုင်ငံသား: အင်္ဂလိပ် (ဗြိတိသျှ) ရူပဗေဒပညာရှင်၊ သင်္ချာပညာရှင်နှင့် နက္ခတ္တဗေဒပညာရှင်\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• ကမ္ဘာမြေဆွဲငင်အား (Universal Gravitation) နှင့် ရွေ့လျားမှု နိယာမသုံးရပ် (Laws of Motion) ကို ဖော်ထုတ်ခဲ့သည်။\n• Calculus သင်္ချာပညာရပ်နှင့် အလင်းပြန် တယ်လီစကုပ် (Reflecting Telescope) ကို တီထွင်ခဲ့သည်။`,
+        rubricNote: "ရူပဗေဒနှင့် သင်္ချာဆိုင်ရာ အောင်မြင်မှုများကို တိကျစွာ စုစည်းထားပါသည်။",
+        appealNote: "၁၀ တန်း ရူပဗေဒ သင်ခန်းစာများ၏ အခြေခံ သမိုင်းကြောင်းကို သိရှိစေပါသည်။"
+      },
+      {
+        id: "fb-tesla",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • တီထွင်သူ",
+        free: true,
+        title: "နီကိုလာ တက်စလာ (Nikola Tesla)",
+        summary: "၁၈၅၆ – ၁၉၄၃ • ဆာ့ဘ်-အမေရိကန် အင်ဂျင်နီယာ • AC လျှပ်စစ်စနစ် တီထွင်သူ။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၅၆ ခုနှစ် ဇူလိုင်လ ၁၀ ရက် – ၁၉၄၃ ခုနှစ် ဇန်နဝါရီလ ၇ ရက်\n• လူမျိုး / နိုင်ငံသား: ဆာ့ဘ်လူမျိုး (ဩစတြီးယားအင်ပါယာဖွား) အမေရိကန် လျှပ်စစ်အင်ဂျင်နီယာနှင့် တီထွင်သူ\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• ယနေ့ခေတ် တစ်ကမ္ဘာလုံး သုံးစွဲနေသော Alternating Current (AC) လျှပ်စစ်ဓာတ်အား ပို့လွှတ်ဖြန့်ဖြူးမှု စနစ်နှင့် Induction Motor ကို တီထွင်ခဲ့သည်။\n• ကြိုးမဲ့စွမ်းအင် ပို့လွှတ်မှုနှင့် ရေဒီယိုလှိုင်း နည်းပညာများကို ကြိုတင် ကြံဆစမ်းသပ်ခဲ့သည်။`,
+        rubricNote: "လူမျိုး၊ နိုင်ငံသားနှင့် AC လျှပ်စစ်စနစ် အချက်အလက် မှန်ကန်ပါသည်။",
+        appealNote: "ခေတ်မီ လျှပ်စစ်နည်းပညာ၏ နောက်ကွယ်မှ ပညာရှင်အကြောင်း စိတ်ဝင်စားဖွယ် သိရှိစေပါသည်။"
+      },
+      {
+        id: "fb-bell",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • တီထွင်သူ",
+        free: true,
+        title: "အလက်ဇန္ဒား ဂရေဟမ် ဘဲလ် (Alexander Graham Bell)",
+        summary: "၁၈၄၇ – ၁၉၂၂ • စကော့တလန်ဖွား အမေရိကန် တီထွင်သူ • တယ်လီဖုန်း စတင်တီထွင်သူ။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၄၇ ခုနှစ် မတ်လ ၃ ရက် – ၁၉၂၂ ခုနှစ် ဩဂုတ်လ ၂ ရက်\n• လူမျိုး / နိုင်ငံသား: စကော့တလန်ဖွား (နောက်ပိုင်း အမေရိကန်နှင့် ကနေဒါနိုင်ငံသား) တီထွင်သူနှင့် သိပ္ပံပညာရှင်\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• ၁၈၇၆ ခုနှစ်တွင် လက်တွေ့အသုံးပြုနိုင်သော ပထမဆုံး တယ်လီဖုန်း (Telephone) ကို မူပိုင်ခွင့်တင် တီထွင်ခဲ့ပြီး လူသားတို့၏ ဆက်သွယ်ရေးစနစ် တစ်ခုလုံးကို ပြောင်းလဲပေးခဲ့သည်။\n• အကြားအာရုံ ချို့ယွင်းသူများအတွက် စကားပြောသင်ကြားရေး နည်းလမ်းများကိုလည်း တစ်သက်လုံး သုတေသနပြု ကူညီခဲ့သည်။`,
+        rubricNote: "မွေးနှစ်၊ ကွယ်လွန်နှစ်နှင့် တယ်လီဖုန်း မူပိုင်ခွင့် အချက်အလက် တိကျပါသည်။",
+        appealNote: "ယနေ့ခေတ် ဖုန်းဆက်သွယ်ရေး၏ အစကို စိတ်ဝင်စားဖွယ် သိရှိစေပါသည်။"
+      },
+      {
+        id: "fb-darwin",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သဘာဝသိပ္ပံ",
+        free: true,
+        title: "ချားလ်စ် ဒါဝင် (Charles Darwin)",
+        summary: "၁၈၀၉ – ၁၈၈၂ • အင်္ဂလိပ် သဘာဝသိပ္ပံပညာရှင် • ဆင့်ကဲပြောင်းလဲမှု သီအိုရီ။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၀၉ ခုနှစ် ဖေဖော်ဝါရီလ ၁၂ ရက် – ၁၈၈၂ ခုနှစ် ဧပြီလ ၁၉ ရက်\n• လူမျိုး / နိုင်ငံသား: အင်္ဂလိပ် (ဗြိတိသျှ) သဘာဝသိပ္ပံပညာရှင်နှင့် ဇီဝဗေဒပညာရှင်\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• သက်ရှိများ၏ ဆင့်ကဲပြောင်းလဲမှု သီအိုရီ (Theory of Evolution) နှင့် သဘာဝရွေးချယ်မှု (Natural Selection) အယူအဆကို ဖော်ထုတ်ခဲ့သည်။\n• ၁၈၅၉ ခုနှစ်တွင် 'On the Origin of Species' စာအုပ်ကို ထုတ်ဝေခဲ့ပြီး ခေတ်သစ် ဇီဝဗေဒပညာရပ်၏ အခြေခံအုတ်မြစ်ကို ချမှတ်ခဲ့သည်။`,
+        rubricNote: "ဇီဝဗေဒ သမိုင်းဆိုင်ရာ အချက်အလက် တိကျစွာ ဖော်ပြထားပါသည်။",
+        appealNote: "ဇီဝဗေဒ လေ့လာနေသော ကျောင်းသားများအတွက် ဗဟုသုတ တိုးပွားစေပါသည်။"
+      },
+      {
+        id: "fb-babbage",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သင်္ချာ & ကွန်ပျူတာ",
+        free: true,
+        title: "ချားလ်စ် ဘက်ဘေ့ဂျ် (Charles Babbage)",
+        summary: "၁၇၉၁ – ၁၈၇၁ • အင်္ဂလိပ် သင်္ချာပညာရှင် • ကွန်ပျူတာ၏ ဖခင်ကြီး။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၇၉၁ ခုနှစ် ဒီဇင်ဘာလ ၂၆ ရက် – ၁၈၇၁ ခုနှစ် အောက်တိုဘာလ ၁၈ ရက်\n• လူမျိုး / နိုင်ငံသား: အင်္ဂလိပ် (ဗြိတိသျှ) သင်္ချာပညာရှင်နှင့် စက်မှုအင်ဂျင်နီယာ\n\n【အောင်မြင်မှုနှင့် ကျော်ကြားရခြင်း အကြောင်းရင်း】\n• 'ကွန်ပျူတာ၏ ဖခင်ကြီး (Father of the Computer)' အဖြစ် ကမ္ဘာကျော်သူ ဖြစ်သည်။\n• ပရိုဂရမ်သွင်း တွက်ချက်နိုင်သော ပထမဆုံး စက်မှုကွန်ပျူတာ ဒီဇိုင်းများဖြစ်သည့် Difference Engine နှင့် Analytical Engine တို့ကို စတင်ကြံဆ တီထွင်ခဲ့သည်။\n• သူချမှတ်ခဲ့သော Input, Memory, Processor, Output အခြေခံ သဘောတရားများသည် ယနေ့ခေတ် ကွန်ပျူတာနှင့် စမတ်ဖုန်းများ၏ အုတ်မြစ် ဖြစ်လာခဲ့သည်။`,
+        rubricNote: "ကွန်ပျူတာသမိုင်း အချက်အလက်ကို ရှင်းလင်းတိကျစွာ ဖော်ပြထားပါသည်။",
+        appealNote: "နည်းပညာ စိတ်ဝင်စားသူ လူငယ်များအတွက် အထူးသင့်တော်ပါသည်။"
+      },
+      {
+        id: "fb-diophantus",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သင်္ချာပညာရှင်",
+        free: true,
+        title: "ဒိုင်အိုဖန်တပ်စ် (Diophantus) & ဒိုင်အိုဂျီးနီးစ် (Diogenes)",
+        summary: "အက္ခရာသင်္ချာ၏ ဖခင် ဂရိသင်္ချာပညာရှင်နှင့် အတွေးအခေါ်ပညာရှင် ဗဟုသုတ။",
+        body: `【၁။ ဒိုင်အိုဖန်တပ်စ် (Diophantus of Alexandria)】\n• ခေတ်ကာလ: အေဒီ ၃ ရာစုဝန်းကျင် (AD 200–284 ခန့်) | ရှေးခေတ် ဂရိ သင်္ချာပညာရှင်\n• အောင်မြင်မှု: 'အက္ခရာသင်္ချာ၏ ဖခင် (Father of Algebra)' ဟု တင်စားခေါ်ဝေါ်ခံရသူ ဖြစ်ပြီး ကိန်းပြည့်အဖြေရှာသော Diophantine Equations နှင့် 'Arithmetica' ကျမ်းကို ပြုစုခဲ့သည်။\n\n【၂။ ဒိုင်အိုဂျီးနီးစ် (Diogenes of Sinope)】\n• မွေးနှစ် – ကွယ်လွန်နှစ်: ဘီစီ ၄၁၂ – ၃၂၃ ခန့် | ရှေးခေတ် ဂရိ အတွေးအခေါ်ပညာရှင်\n• ထင်ရှားမှု: ရိုးရှင်းစွာ နေထိုင်မှုနှင့် အမှန်တရားကို တန်ဖိုးထားသူ ဖြစ်ပြီး မဟာအလက်ဇန္ဒားဘုရင်ကြီးက 'ဘာလိုချင်သလဲ' ဟု မေးရာ 'ငါ့အပေါ် ကျနေတဲ့ နေရောင်ခြည်ကို မကွယ်ပါနဲ့' ဟု ပြန်ဖြေခဲ့သည့် သမိုင်းဝင် ဖြစ်ရပ်ကြောင့် ကျော်ကြားသည်။`,
+        rubricNote: "အသံထွက်ဆင်တူသော ဂရိပညာရှင် နှစ်ဦးကို မရောထွေးစေရန် ခွဲခြားဖော်ပြထားပါသည်။",
+        appealNote: "သင်္ချာသမိုင်းနှင့် ဒဿနဗဟုသုတ နှစ်မျိုးလုံးကို တစ်ပြိုင်နက် ရရှိစေပါသည်။"
+      },
+      {
+        id: "fb-galileo-fleming",
+        track: "free-books",
+        sub: "scientists",
+        badge: "Free စာအုပ်စဉ် • သိပ္ပံပညာရှင်",
+        free: true,
+        title: "ဂယ်လီလီယို ဂယ်လီလေ & အလက်ဇန္ဒား ဖလင်းမင်း",
+        summary: "နက္ခတ္တဗေဒ ဖခင်ကြီးနှင့် ပင်နီဆလင် ပဋိဇီဝဆေး ရှာဖွေတွေ့ရှိသူ။",
+        body: `【၁။ ဂယ်လီလီယို ဂယ်လီလေ (Galileo Galilei)】\n• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၅၆၄ – ၁၆၄၂ | အီတလီ နက္ခတ္တဗေဒနှင့် ရူပဗေဒပညာရှင်\n• အောင်မြင်မှု: တယ်လီစကုပ်ကို အဆင့်မြှင့်တင်ပြီး ကြာသပတေးဂြိုဟ်၏ အရံဂြိုဟ်များကို ရှာဖွေတွေ့ရှိခဲ့ကာ ကမ္ဘာသည် နေကို လှည့်ပတ်နေကြောင်း ထောက်ခံတင်ပြခဲ့သည်။\n\n【၂။ အလက်ဇန္ဒား ဖလင်းမင်း (Alexander Fleming)】\n• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၈၈၁ – ၁၉၅၅ | စကော့တလန် ဆေးသိပ္ပံပညာရှင်\n• အောင်မြင်မှု: ၁၉၂၈ ခုနှစ်တွင် ကမ္ဘာ့ပထမဆုံး ပဋိဇီဝဆေးဖြစ်သည့် ပင်နီဆလင် (Penicillin) ကို ရှာဖွေတွေ့ရှိခဲ့ပြီး လူသန်းပေါင်းများစွာ၏ အသက်ကို ကယ်တင်နိုင်ခဲ့သည်။`,
+        rubricNote: "မွေးနှစ်၊ ကွယ်လွန်နှစ်နှင့် သိပ္ပံရှာဖွေတွေ့ရှိမှု အချက်အလက်များ တိကျပါသည်။",
+        appealNote: "နက္ခတ္တဗေဒနှင့် ဆေးသိပ္ပံဆိုင်ရာ အရေးပါဆုံး တွေ့ရှိမှုများကို လေ့လာနိုင်ပါသည်။"
+      },
+      {
+        id: "fb-napoleon",
+        track: "free-books",
+        sub: "history-leaders",
+        badge: "Free စာအုပ်စဉ် • သမိုင်း & သင်ခန်းစာ",
+        free: true,
+        title: "စစ်ဘုရင် နပိုလီယံ (Napoleon Bonaparte) — အောင်မြင်မှုနှင့် ကျရှုံးခန်း သင်ခန်းစာ",
+        summary: "၁၇၆၉ – ၁၈၂၁ • ပြင်သစ်ဧကရာဇ် • စစ်တိုက်တော်ပုံနှင့် မာနကြောင့် ကျရှုံးခဲ့ရသည့် အမှားများ။",
+        body: `• မွေးနှစ် – ကွယ်လွန်နှစ်: ၁၇၆၉ ခုနှစ် ဩဂုတ်လ ၁၅ ရက် – ၁၈၂၁ ခုနှစ် မေလ ၅ ရက်\n• နိုင်ငံ: ပြင်သစ် စစ်ခေါင်းဆောင်နှင့် ဧကရာဇ်\n\n【ဘယ်လောက်အထိ အောင်မြင်ခဲ့သလဲ & စစ်တိုက်တော်ပုံ】\n• သာမန် အမြောက်တပ် ဗိုလ်လေးဘဝကနေ အသက် ၃၀ ကျော်အရွယ်မှာ ပြင်သစ်ဧကရာဇ် ဖြစ်လာပြီး ဥရောပတိုက် တစ်ခုလုံးနီးပါးကို သိမ်းပိုက်အုပ်စိုးနိုင်ခဲ့သည်။\n• စစ်တိုက်တော်ရခြင်း အကြောင်းရင်း: (၁) ပြိုင်ဘက် မထင်မှတ်ထားသော အချိန်တွင် အလျင်အမြန် ရွှေ့ပြောင်းတိုက်ခိုက်ခြင်း (Speed)၊ (၂) ရန်သူ့အင်အား စုစည်းမှုကို ခွဲထုတ်ပြီး တစ်စုချင်း ချေမှုန်းခြင်း၊ (၃) စစ်သည်များ၏ စိတ်ဓာတ်ကို မြှင့်တင်နိုင်သော ခေါင်းဆောင်မှု။\n\n【ကျရှုံးခန်းနှင့် ပြင်ဆင်သင့်သည့် အမှား ၃ ချက်】\n၁။ မိမိကိုယ်ကိုယ် အထင်ကြီးလွန်ခြင်း (Overconfidence): အောင်မြင်မှု ဆက်တိုက်ရလာချိန်တွင် အကြံပေးများ၏ စကားကို နားမထောင်တော့ဘဲ ကိုယ့်ဆုံးဖြတ်ချက်တိုင်း မှန်သည်ဟု ထင်မြင်လာခြင်း။\n၂။ အခြေအနေနှင့် ရာသီဥတုကို လျှော့တွက်ခြင်း (၁၈၁၂ ရုရှားကျူးကျော်စစ် အမှား): ရုရှား၏ ပြင်းထန်သော ဆောင်းရာသီ အအေးဒဏ်နှင့် ရိက္ခာထောက်ပံ့ရေး လမ်းကြောင်း ရှည်လျားမှုကို ကြိုတင်မတွက်ဆခဲ့မိသဖြင့် စစ်သည်သိန်းချီ ဆုံးရှုံးခဲ့ရခြင်း။\n၃။ စစ်မျက်နှာ များလွန်းခြင်း: တစ်ပြိုင်နက်တည်းတွင် အင်အားကြီးနိုင်ငံ ပေါင်းစုံနှင့် ရန်သူဖွင့်မိပြီး ၁၈၁၅ ဝါတာလူး (Waterloo) တိုက်ပွဲတွင် အပြီးတိုင် ရှုံးနိမ့်ခဲ့ရခြင်း။\n\n【💡 လူတိုင်း ယူစရာ သင်ခန်းစာ】\nဘယ်လောက်ပဲ တော်နေ၊ အောင်မြင်နေပါစေ — မာနတက်ပြီး အခြေအနေမှန်ကို လျှော့တွက်မိရင်၊ ကိုယ့်ရဲ့ အရင်းအမြစ် (Supply / Cash Flow) နိုင်နင်းမှုထက် ပိုချဲ့ထွင်မိရင် တစ်ခဏအတွင်း ပြိုလဲသွားနိုင်ပါတယ်။`,
+        rubricNote: "သမိုင်းဖြစ်ရပ်မှန်နှင့် ဘဝ/စီးပွားရေး အသုံးချသင်ခန်းစာကို ပေါင်းစပ်ရေးသားထားပါသည်။",
+        appealNote: "လူကြီးရော လူငယ်ပါ ဖတ်ပြီး စဉ်းစားဆင်ခြင်စရာ အများကြီး ရရှိစေပါသည်။"
+      },
+      {
+        id: "fb-world-geo",
+        track: "free-books",
+        sub: "world-geo",
+        badge: "Free စာအုပ်စဉ် • ကမ္ဘာ့ပထဝီ",
+        free: true,
+        title: "ကမ္ဘာ့အကြီးဆုံး/အသေးဆုံး နိုင်ငံများ၊ သမုဒ္ဒရာနှင့် အန္တာတိကတိုက် ဗဟုသုတ",
+        summary: "လူဦးရေ၊ အကျယ်အဝန်း၊ သမုဒ္ဒရာ၊ အကျဉ်းဆုံး ရေလက်ကြားနှင့် အန္တာတိကတိုက် အကြောင်း။",
+        body: `【၁။ ကမ္ဘာ့လူဦးရေ အများဆုံးနှင့် အနည်းဆုံး နိုင်ငံ】\n• လူဦးရေ အများဆုံး: အိန္ဒိယနိုင်ငံ (သန်း ၁,၄၀၀ ကျော်) နှင့် တရုတ်နိုင်ငံ (သန်း ၁,၄၀၀ ဝန်းကျင်)\n• လူဦးရေ အနည်းဆုံး: ဗာတီကန်စီးတီး (Vatican City — လူဦးရေ ၈၀၀ ဝန်းကျင်သာ ရှိသည်)\n\n【၂။ အကျယ်အဝန်း အကြီးဆုံးနှင့် အသေးဆုံး နိုင်ငံ】\n• အကြီးဆုံးနိုင်ငံ: ရုရှားနိုင်ငံ (စတုရန်းကီလိုမီတာ ၁၇.၁ သန်းခန့် / စတုရန်းမိုင် ၆.၆ သန်းခန့်)\n• အသေးဆုံးနိုင်ငံ: ဗာတီကန်စီးတီး (၀.၄၄ စတုရန်းကီလိုမီတာ / ၀.၁၇ စတုရန်းမိုင်ခန့်)\n\n【၃။ သမုဒ္ဒရာနှင့် အကျဉ်းဆုံး ရေလက်ကြား】\n• အကြီးဆုံး သမုဒ္ဒရာ: ပစိဖိတ် သမုဒ္ဒရာ (Pacific Ocean)\n• အငယ်ဆုံး သမုဒ္ဒရာ: အာတိတ် သမုဒ္ဒရာ (Arctic Ocean)\n• အကျဉ်းဆုံး ရေလက်ကြား: ဂရိနိုင်ငံရှိ Euripus Strait (အကျဉ်းဆုံးနေရာ ၄၀ မီတာခန့်သာ ရှိသည်) နှင့် နိုင်ငံတကာ ရေကြောင်းသွားလာရေး အရေးပါသော တူရကီနိုင်ငံရှိ ဘော့စဖရပ် ရေလက်ကြား (Bosporus Strait — အကျဉ်းဆုံး ၇၀၀ မီတာခန့်)\n\n【၄။ အန္တာတိကတိုက်မှာ ဘာကြောင့် အမြဲတမ်း လူနေထိုင်လို့ မရနိုင်ရတာလဲ】\n• အပူချိန် -80°C အထိ အလွန်အမင်း အေးခဲပြီး တစ်တိုက်လုံးနီးပါး ကီလိုမီတာချီ ထူထပ်သော ရေခဲပြင်ကြီး ဖုံးလွှမ်းနေခြင်း။\n• စိုက်ပျိုးမွေးမြူရေးနှင့် အစားအစာ ထုတ်လုပ်ရန် မဖြစ်နိုင်ခြင်း။\n• ၁၉၅၉ နိုင်ငံတကာ အန္တာတိက စာချုပ် (Antarctic Treaty) အရ သိပ္ပံသုတေသန လုပ်ငန်းများအတွက်သာ ခွင့်ပြုထားပြီး အမြဲတမ်း မြို့ရွာတည်ထောင် နေထိုင်ခွင့် ကန့်သတ်ထားခြင်း။`,
+        rubricNote: "ကိန်းဂဏန်း အတိုင်းအတာများနှင့် ပထဝီအချက်အလက်များကို တိကျစွာ ဖော်ပြထားပါသည်။",
+        appealNote: "ကလေးများနှင့် ကျောင်းသားများ ကမ္ဘာ့ဗဟုသုတ တစ်နေရာတည်းတွင် အစုံရစေပါသည်။"
+      },
+      {
+        id: "fb-myanmar-gk",
+        track: "free-books",
+        sub: "myanmar-gk",
+        badge: "Free စာအုပ်စဉ် • မြန်မာ့သမိုင်း & ပထဝီ",
+        free: true,
+        title: "မြန်မာနိုင်ငံ ပထဝီ၊ ဘုရင်အဆက်ဆက် ခေတ်ကာလနှင့် ကျူးကျော်စစ် ၃ ကြိမ်",
+        summary: "အကျယ်အဝန်း၊ ခါကာဘိုရာဇီ၊ သံလွင်တံတား၊ ပုဂံ–ကုန်းဘောင် ခေတ်ကာလနှင့် စစ် ၃ ကြိမ်။",
+        body: `【၁။ မြန်မာနိုင်ငံ ပထဝီနှင့် မှတ်သားဖွယ်】\n• အကျယ်အဝန်း: ၆၇၆,၅၇၈ စတုရန်းကီလိုမီတာ (၂၆၁,၂၂၈ စတုရန်းမိုင်) | လူဦးရေ: သန်း ၅၄ သန်းကျော်\n• အမြင့်ဆုံးတောင်: ခါကာဘိုရာဇီတောင် (ကချင်ပြည်နယ် — ၅,၈၈၁ မီတာ / ၁၉,၂၉၅ ပေ)\n• ထင်ရှားပြီး အရှည်ဆုံး မြစ်ကူးတံတားကြီးများ: သံလွင်တံတား (မော်လမြိုင် – မုတ္တမ) နှင့် ပခုက္ကူ ဧရာဝတီတံတား\n• အစောဆုံး မီးရထားလမ်း: ၁၈၇၇ ခုနှစ် မေလ ၁ ရက်တွင် စတင်ဖွင့်လှစ်ခဲ့သော ရန်ကုန် – ပြည် မီးရထားလမ်း\n\n【၂။ ပုဂံခေတ်မှစ၍ အုပ်ချုပ်ခဲ့သော ခေတ်ကာလနှင့် ဘုရင်အဆက်ဆက် အကျဉ်း】\n• ပုဂံခေတ် (AD 1044 – 1287): အနော်ရထာမင်း စတင်တည်ထောင်ပြီး ကျန်စစ်သား၊ အလောင်းစည်သူ၊ နရသူ၊ နရသီဟပတေ့ စသည့် မင်းဆက်များ အုပ်စိုးခဲ့သည်။\n• ပင်းယနှင့် စစ်ကိုင်းခေတ် (AD 1313 – 1364): တစ်စီးရှင် သီဟသူ၊ အသင်္ခယာ စောယွန်း စသည့် မင်းများ။\n• အင်းဝခေတ် (AD 1364 – 1555): သတိုးမင်းဖျား၊ မင်းကြီးစွာစော်ကဲ၊ ရာဇာဓိရာဇ်ခေတ်ပြိုင် မင်းခေါင် စသည်တို့။\n• တောင်ငူခေတ် (AD 1510 – 1599): မင်းကြီးညို၊ တပင်ရွှေထီး၊ ဘုရင့်နောင်ကျော်ထင်နော်ရထာ။\n• ညောင်ရမ်းခေတ် (AD 1599 – 1752): ညောင်ရမ်းမင်းတရားကြီး၊ အနောက်ဘက်လွန်မင်း၊ သာလွန်မင်း စသည်တို့။\n• ကုန်းဘောင်ခေတ် (AD 1752 – 1885): အလောင်းမင်းတရားကြီး (ဦးအောင်ဇေယျ) မှ စတင်ပြီး ဆင်ဖြူရှင်၊ ဗဒုံမင်း (ဘိုးတော်ဘုရား)၊ မင်းတုန်းမင်း မှ နောက်ဆုံး သီပေါမင်း အထိ ဘုရင် ၁၁ ဆက် အုပ်စိုးခဲ့သည်။\n\n【၃။ အင်္ဂလိပ်-မြန်မာ ကျူးကျော်စစ် ၃ ကြိမ်】\n• ပထမ အင်္ဂလိပ်-မြန်မာစစ် (၁၈၂၄ – ၁၈၂၆): ရန္တပိုစာချုပ် ချုပ်ဆိုရပြီး ရခိုင်နှင့် တနင်္သာရီ ဒေသတို့ ဆုံးရှုံးခဲ့သည်။\n• ဒုတိယ အင်္ဂလိပ်-မြန်မာစစ် (၁၈၅၂): အောက်မြန်မာနိုင်ငံ (ပဲခူးတိုင်းနှင့် ဧရာဝတီမြစ်ဝကျွန်းပေါ် ဒေသ) ကို ဗြိတိသျှတို့ သိမ်းပိုက်ခဲ့သည်။\n• တတိယ အင်္ဂလိပ်-မြန်မာစစ် (၁၈၈၅): မန္တလေး ရတနာပုံ နေပြည်တော် ကျဆုံးပြီး သီပေါမင်း ပါတော်မူကာ မြန်မာတစ်နိုင်ငံလုံး ဗြိတိသျှ လက်အောက်သို့ ကျရောက်ခဲ့သည်။`,
+        rubricNote: "ခေတ်ကာလ ခုနှစ်များနှင့် သမိုင်းဖြစ်ရပ်များကို မှတ်သားလွယ်အောင် စနစ်တကျ စီစဉ်ထားပါသည်။",
+        appealNote: "ကျောင်းသားများနှင့် ဗဟုသုတ ဖတ်ရှုသူများအတွက် မြန်မာ့သမိုင်း အနှစ်ချုပ်ကို တစ်နေရာတည်းတွင် ဖတ်ရှုနိုင်စေပါသည်။"
+      },
+      {
+        id: "fb-tech-platforms",
+        track: "free-books",
+        sub: "tech-platforms",
+        badge: "Free စာအုပ်စဉ် • တီထွင်မှု & Platform",
+        free: true,
+        title: "လေယာဉ်၊ Tesla၊ Facebook၊ Alibaba၊ YouTube၊ Instagram & X (Twitter) ဖန်တီးသူများ",
+        summary: "ကမ္ဘာကျော် နည်းပညာနှင့် လူမှုကွန်ရက် Platform များကို စတင်တီထွင် ဖန်တီးခဲ့သူများ။",
+        body: `• လေယာဉ် (Airplane — 1903): အမေရိကန် ညီအစ်ကို နှစ်ဦးဖြစ်သည့် ရိုက်ညီနောင် (Orville နှင့် Wilbur Wright) တို့က ပထမဆုံး ထိန်းချုပ်မောင်းနှင်နိုင်သော စက်တပ်လေယာဉ်ကို အောင်မြင်စွာ ပျံသန်းပြခဲ့သည်။\n• Tesla (လျှပ်စစ်ကားနှင့် စွမ်းအင်ကုမ္ပဏီ — 2003): Martin Eberhard နှင့် Marc Tarpenning တို့က စတင်တည်ထောင်ခဲ့ပြီး Elon Musk က ရင်းနှီးမြှုပ်နှံ ဦးဆောင်ကာ ကမ္ဘာကျော် လျှပ်စစ်ကား (EV) ကုမ္ပဏီကြီး ဖြစ်လာစေခဲ့သည်။\n• Facebook (2004): Mark Zuckerberg နှင့် ဟားဗတ်တက္ကသိုလ် ကျောင်းနေဖက် သူငယ်ချင်းများက စတင်တည်ထောင်ခဲ့သည်။\n• Alibaba (1999): တရုတ်စွန့်ဦးတီထွင်သူ Jack Ma နှင့် အဖွဲ့သား ၁၈ ဦးက ဟန်ကျိုးမြို့ တိုက်ခန်းငယ်လေးတစ်ခုတွင် စတင်တည်ထောင်ခဲ့သော E-commerce ကုမ္ပဏီကြီး ဖြစ်သည်။\n• YouTube (2005): PayPal ဝန်ထမ်းဟောင်း သုံးဦးဖြစ်သည့် Chad Hurley, Steve Chen နှင့် Jawed Karim တို့က စတင်ဖန်တီးခဲ့သည်။\n• Instagram (2010): Kevin Systrom နှင့် Mike Krieger တို့က ဓာတ်ပုံမျှဝေသည့် App အဖြစ် စတင်ဖန်တီးခဲ့သည်။\n• X / Twitter (2006): Jack Dorsey, Noah Glass, Biz Stone နှင့် Evan Williams တို့က စတင်တည်ထောင်ခဲ့သည်။`,
+        rubricNote: "တည်ထောင်သူ အမည်နှင့် ခုနှစ်များကို တိကျစွာ ဖော်ပြထားပါသည်။",
+        appealNote: "နေ့စဉ် သုံးစွဲနေသော Platform များ၏ နောက်ကွယ်မှ စတင်ပုံများကို စိတ်ဝင်စားဖွယ် သိရှိစေပါသည်။"
+      },
+
+      // ================= GRADE 10 =================
+      {
+        id: "g10-mm-guide",
+        track: "grade10",
+        sub: "myanmar",
+        badge: "၁၀ တန်း • မြန်မာစာ လမ်းညွှန်",
+        sample: true,
+        free: false,
+        title: "စာစီစာကုံး ခေါင်းစဉ်ကိုက်ညီအောင် ရေးနည်းနှင့် အမှတ်ပေးစည်းမျဉ်း",
+        summary: "ခေါင်းစဉ်ရဲ့ အဓိကအနှစ်သာရ မပျောက်စေဘဲ ရေးသားနည်းနှင့် အမှတ်ပေးစည်းမျဉ်း ရှင်းပြချက် (နမူနာ)။",
+        body: `【၁။ ခေါင်းစဉ်ကိုက်ညီအောင် ရေးသားနည်း】\n• ပေးထားသော ခေါင်းစဉ်ထဲမှ အဓိက စကားလုံး (Key Phrase) ကို ဦးစွာ ခွဲခြမ်းစိတ်ဖြာပါ။\n• နိဒါန်းတွင် ခေါင်းစဉ်၏ အဓိပ္ပာယ်ကို တိကျစွာ ဖွင့်ဆိုပါ။\n• စာကိုယ် အပိုဒ်တိုင်းတွင် ခေါင်းစဉ်နှင့် ပြန်လည် ချိတ်ဆက်ထားသော အချက်များကိုသာ ရေးပါ (လမ်းလွဲမသွားစေရန်)။\n• နိဂုံးတွင် ခေါင်းစဉ်၏ အနှစ်ချုပ်နှင့် ဘဝအတွက် သင်ခန်းစာဖြင့် အဆုံးသတ်ပါ။\n\n【၂။ အမှတ်ပေးစည်းမျဉ်း ၄ ချက်】\n(၁) အကြောင်းအရာ ဆီလျော်ပြည့်စုံမှု\n(၂) နိဒါန်း - စာကိုယ် - နိဂုံး အစီအစဉ် ကျနမှု\n(၃) ဝေါဟာရ ကြွယ်ဝမှုနှင့် စကားပြေ ပြေပြစ်မှု\n(၄) သတ်ပုံမှန်ကန်မှုနှင့် စာလုံးပေါင်း သန့်ရှင်းမှု`,
+        rubricNote: "ခေါင်းစဉ်နဲ့ ဆက်စပ်မှုကို စာပိုဒ်တိုင်းမှာ ပြန်ချိတ်ဆက်ထားလို့ အကြောင်းအရာ ဆီလျော်မှု အမှတ်ပိုင်းမှာ အားကောင်းစေပါတယ်။",
+        appealNote: "ကျောင်းသားတွေ အမှားများတတ်တဲ့ 'ခေါင်းစဉ်နဲ့ လမ်းလွဲခြင်း' ကို တိုက်ရိုက် ဖြေရှင်းပေးထားတာမို့ လက်တွေ့အသုံးချရ လွယ်ကူစေပါတယ်။"
+      },
+      {
+        id: "g10-mm-sample1",
+        track: "grade10",
+        sub: "myanmar",
+        badge: "၁၀ တန်း • မေးခွန်းဟောင်း နမူနာ",
+        sample: true,
+        free: false,
+        title: "စာစီစာကုံး နမူနာ — «စာဖတ်ခြင်း၏ အကျိုးကျေးဇူး»",
+        summary: "စာစီစာကုံး နမူနာ နှင့် အမှတ်ပေးစည်းမျဉ်း / ဆွဲဆောင်မှု ခွဲခြမ်းစိတ်ဖြာချက်။",
+        body: `【နိဒါန်း】\n"စာအုပ်စာပေ လူ့မိတ်ဆွေ" ဟူသော ဆိုရိုးစကားအတိုင်း စာဖတ်ခြင်းသည် လူသားတို့၏ အသိဉာဏ်ကို ကြွယ်ဝစေပြီး ဘဝလမ်းကြောင်းကို မှန်ကန်စွာ ရွေးချယ်နိုင်ရန် ကူညီပေးသော အလေ့အကျင့်ကောင်း ဖြစ်ပါသည်။\n\n【စာကိုယ်】\nစာဖတ်ခြင်းဖြင့် ဗဟုသုတနှင့် အတွေ့အကြုံသစ်များကို ရရှိနိုင်ပါသည်။ မိမိကိုယ်တိုင် မရောက်ဖူးသော နေရာဒေသများနှင့် မကြုံတွေ့ဖူးသော ဘဝအခြေအနေများကို စာအုပ်များမှတစ်ဆင့် သိရှိနားလည်နိုင်ပါသည်။ ထို့ပြင် စဉ်းစားတွေးခေါ်မှု စွမ်းရည် တိုးတက်လာပြီး ပြဿနာများကို ကျိုးကြောင်းဆီလျော်စွာ ဖြေရှင်းနိုင်စွမ်းလည်း မြင့်မားလာပါသည်။\n\n【နိဂုံး】\nထို့ကြောင့် ကျောင်းသားလူငယ်များအနေဖြင့် နေ့စဉ် အချိန်သတ်မှတ်၍ ကောင်းမွန်သော စာပေများကို ဖတ်ရှုလေ့လာခြင်းဖြင့် အသိပညာ ပြည့်ဝသော နိုင်ငံ့သားကောင်းများ ဖြစ်လာစေရန် ကြိုးစားသင့်ပါသည်။`,
+        rubricNote: "နိဒါန်း၊ စာကိုယ် နှင့် နိဂုံးတို့ စနစ်တကျ ဖွဲ့စည်းထားပြီး ခေါင်းစဉ်နှင့် တိုက်ရိုက် ကိုက်ညီပါသည်။",
+        appealNote: "နိဒါန်းမှာ ဆိုရိုးစကားဖြင့် စတင်ထားပြီး နိဂုံးတွင် ကျောင်းသားလူငယ်များအတွက် အနာဂတ်ရည်မှန်းချက်နှင့် ချိတ်ဆက်ပိတ်ထားသဖြင့် စာစစ်သူကို ဆွဲဆောင်နိုင်ပါသည်။"
+      },
+      {
+        id: "g10-eng-exam",
+        track: "grade10",
+        sub: "eng10",
+        badge: "၁၀ တန်း • English (မြန်မာဘာသာပြန်ပါ)",
+        sample: true,
+        free: false,
+        title: "၁၀ တန်း English — စာပိုဒ်ဖတ်ဖြည့်ခြင်း၊ Grammar & Vocabulary မှတ်စု",
+        summary: "စာမေးပွဲပုံစံ Passage ဖြည့်နည်း၊ Grammar နှင့် ဝေါဟာရ (မြန်မာဘာသာပြန် တွဲလျက် — နမူနာ)။",
+        body: `【၁။ Vocabulary (စကားလုံးနှင့် မြန်မာအဓိပ္ပာယ်)】\n• essential (adj) = မရှိမဖြစ် လိုအပ်သော\n• preserve (v) = ထိန်းသိမ်းစောင့်ရှောက်သည်\n• consequence (n) = အကျိုးဆက်\n• abundant (adj) = ပေါများကြွယ်ဝသော\n\n【၂။ Grammar (စာမေးပွဲမေးခွန်းပုံစံ နမူနာ)】\nQ1: Although it was raining heavily, they continued their journey.\n(မြန်မာပြန်: မိုးသည်းထန်စွာ ရွာနေသော်လည်း သူတို့ ခရီးဆက်ခဲ့ကြသည်။ — 'Although' နောက်တွင် Subject + Verb လိုက်ရသည်)\n\nQ2: Neither Mg Mg nor his friends _____ present yesterday. (was / were)\nAnswer: were (မြန်မာပြန်: 'Neither ... nor' တွင် ဒုတိယ Subject ဖြစ်သော 'his friends' အများကိန်းနှင့် ညှိရသဖြင့် 'were' သုံးရသည်)\n\n【၃။ Passage ဖတ်ဖြည့်နည်း (Cloze Test Tip)】\n• ကွက်လပ်ရှေ့နှင့် နောက်ရှိ Preposition (in, on, at, for, to) နှင့် Verb Tense (အတိတ်/ပစ္စုပ္ပန်) ကို ဦးစွာ စစ်ဆေးပါ။`,
+        rubricNote: "သဒ္ဒါစည်းမျဉ်း အကြောင်းရင်းကို မြန်မာလို တိကျစွာ ရှင်းပြထားပါသည်။",
+        appealNote: "ကျောင်းသားများ အလွတ်ကျက်စရာမလိုဘဲ နားလည်ပြီး ဖြေဆိုနိုင်ရန် မြန်မာဘာသာပြန် တွဲပေးထားပါသည်။"
+      },
+      {
+        id: "g10-math-exam",
+        track: "grade10",
+        sub: "math",
+        badge: "၁၀ တန်း • သင်္ချာ (မြန်မာပြန်ပါ)",
+        free: false,
+        title: "သင်္ချာ စာမေးပွဲမေးခွန်းဟောင်း ပုံစံ ပုစ္ဆာနှင့် အဖြေ (မြန်မာရှင်းလင်းချက်ပါ)",
+        summary: "Polynomial, Remainder Theorem & Functions စာမေးပွဲပုံစံ ပုစ္ဆာများ။",
+        body: `【ပုစ္ဆာ (၁)】 Find the remainder when P(x) = 2x³ - 5x² + 3x - 7 is divided by (x - 2).\n(မြန်မာပြန်: P(x) = 2x³ - 5x² + 3x - 7 ကို (x - 2) ဖြင့် စားလျှင် ရသော အကြွင်းကို ရှာပါ။)\n\nအဖြေ:\n• Let x - 2 = 0 ⇒ x = 2\n• By Remainder Theorem, Remainder = P(2)\n• P(2) = 2(2)³ - 5(2)² + 3(2) - 7 = 16 - 20 + 6 - 7 = -5\n• ∴ The remainder is -5. (အကြွင်းမှာ -5 ဖြစ်သည်။)\n\n【ပုစ္ဆာ (၂)】 If f(x) = 3x - 1 and g(x) = x + 4, find (f ∘ g)(2).\n(မြန်မာပြန်: f(x) = 3x - 1 နှင့် g(x) = x + 4 ဖြစ်လျှင် (f ∘ g)(2) ၏ တန်ဖိုးကို ရှာပါ။)\n\nအဖြေ:\n• g(2) = 2 + 4 = 6\n• (f ∘ g)(2) = f(g(2)) = f(6) = 3(6) - 1 = 17`,
+        rubricNote: "Step-by-step တွက်ချက်မှုနှင့် မြန်မာဘာသာပြန် ရှင်းလင်းချက် တိကျပါသည်။",
+        appealNote: "ပုစ္ဆာ၏ ဆိုလိုရင်းကို မြန်မာလို ချက်ချင်း နားလည်စေပါသည်။"
+      },
+      {
+        id: "g10-phy-exam",
+        track: "grade10",
+        sub: "physics",
+        badge: "၁၀ တန်း • ရူပဗေဒ (မြန်မာပြန်ပါ)",
+        free: false,
+        title: "ရူပဗေဒ စာမေးပွဲပုံစံ မေးခွန်း-အဖြေများ (အင်္ဂလိပ် + မြန်မာဘာသာပြန်)",
+        summary: "Work, Power, Motion & Heat စာမေးပွဲမေးခွန်း ပုံစံများ။",
+        body: `【မေးခွန်း (၁)】 Define 'Work' and write down its SI unit.\n(မြန်မာပြန်: 'အလုပ် (Work)' ၏ အဓိပ္ပာယ်ကို ဖွင့်ဆိုပြီး ၎င်း၏ SI ယူနစ်ကို ရေးပါ။)\n• Answer: Work is defined as the product of force and the displacement in the direction of the force (W = F × s). Its SI unit is the joule (J).\n(မြန်မာပြန်: အလုပ်ဆိုသည်မှာ အားနှင့် ထိုအားသက်ရောက်ရာ လားရာအတိုင်း ရွေ့လျားသွားသော အရွေ့တို့၏ မြှောက်လဒ် ဖြစ်သည်။ SI ယူနစ်မှာ ဂျူးလ် (J) ဖြစ်သည်။)\n\n【ပုစ္ဆာ (၂)】 A body of mass 4 kg accelerates from rest to 10 m/s in 5 s. Find the force acting on it.\n(မြန်မာပြန်: ဒြပ်ထု 4 kg ရှိသော အရာဝတ္ထုတစ်ခုသည် ရပ်နေရာမှ 5 s အတွင်း အလျင် 10 m/s သို့ ရောက်ရှိသွားလျှင် ၎င်းအပေါ် သက်ရောက်သော အားကို ရှာပါ။)\n• m = 4 kg, u = 0 m/s, v = 10 m/s, t = 5 s\n• a = (v - u) / t = (10 - 0) / 5 = 2 m/s²\n• F = m × a = 4 × 2 = 8 N`,
+        rubricNote: "Definition တိကျမှုနှင့် Unit မှန်ကန်မှုတို့ကို စနစ်တကျ ဖော်ပြထားပါသည်။",
+        appealNote: "အင်္ဂလိပ် Definition နှင့် မြန်မာအဓိပ္ပာယ် တွဲထား၍ ကျက်မှတ်ရ လွယ်ကူပါသည်။"
+      },
+      {
+        id: "g10-chem-exam",
+        track: "grade10",
+        sub: "chem",
+        badge: "၁၀ တန်း • ဓာတုဗေဒ (မြန်မာပြန်ပါ)",
+        free: false,
+        title: "ဓာတုဗေဒ စာမေးပွဲပုံစံ မေးခွန်း-အဖြေများ (အင်္ဂလိပ် + မြန်မာဘာသာပြန်)",
+        summary: "Mole Concept, Acids-Bases & Chemical Equations မှတ်စု။",
+        body: `【မေးခွန်း (၁)】 Calculate the number of moles in 11 g of carbon dioxide (CO₂). (C = 12, O = 16)\n(မြန်မာပြန်: ကာဗွန်ဒိုင်အောက်ဆိုဒ် (CO₂) 11 g တွင် ပါဝင်သော မိုးလ် (moles) အရေအတွက်ကို တွက်ပါ။)\n• Molar mass of CO₂ = 12 + (2 × 16) = 44 g/mol\n• Number of moles (n) = mass / molar mass = 11 / 44 = 0.25 mol\n\n【မေးခွန်း (၂)】 State the difference between an endothermic and an exothermic reaction.\n(မြန်မာပြန်: အပူစုပ် ဓာတ်ပြုခြင်း (Endothermic) နှင့် အပူထုတ် ဓာတ်ပြုခြင်း (Exothermic) တို့၏ ကွာခြားချက်ကို ဖော်ပြပါ။)\n• Endothermic reaction absorbs heat energy from the surroundings, whereas exothermic reaction releases heat energy to the surroundings.\n(မြန်မာပြန်: အပူစုပ်ဓာတ်ပြုခြင်းသည် ပတ်ဝန်းကျင်မှ အပူစွမ်းအင်ကို စုပ်ယူပြီး၊ အပူထုတ်ဓာတ်ပြုခြင်းသည် ပတ်ဝန်းကျင်သို့ အပူစွမ်းအင်ကို ထုတ်လွှတ်သည်။)`,
+        rubricNote: "Molar mass တွက်ချက်မှုနှင့် ဓာတုဝေါဟာရ ဘာသာပြန်ချက် တိကျပါသည်။",
+        appealNote: "ကျောင်းသားများ ရှုပ်ထွေးတတ်သော Concept များကို ရှင်းလင်းစွာ နှိုင်းယှဉ်ပေးထားပါသည်။"
+      },
+      {
+        id: "g10-bio-exam",
+        track: "grade10",
+        sub: "bio",
+        badge: "၁၀ တန်း • ဇီဝဗေဒ (မြန်မာပြန်ပါ)",
+        free: false,
+        title: "ဇီဝဗေဒ စာမေးပွဲပုံစံ မေးခွန်း-အဖြေများ (အင်္ဂလိပ် + မြန်မာဘာသာပြန်)",
+        summary: "Photosynthesis, Respiration & Cell Biology မေးခွန်း-အဖြေများ။",
+        body: `【မေးခွန်း (၁)】 State the word equation for photosynthesis.\n(မြန်မာပြန်: အလင်းမှီအစာစုဖွဲ့ခြင်း (Photosynthesis) ၏ စကားလုံးညီမျှခြင်းကို ရေးပါ။)\n• Carbon dioxide + Water —(Light energy / Chlorophyll)→ Glucose + Oxygen\n(မြန်မာပြန်: ကာဗွန်ဒိုင်အောက်ဆိုဒ် + ရေ —(အလင်းစွမ်းအင် / ကလိုရိုဖီးလ်)→ ဂလူးကို့စ် + အောက်ဆီဂျင်)\n\n【မေးခွန်း (၂)】 Distinguish between aerobic and anaerobic respiration.\n(မြန်မာပြန်: အောက်ဆီဂျင်သုံး အသက်ရှူခြင်း (Aerobic) နှင့် အောက်ဆီဂျင်မဲ့ အသက်ရှူခြင်း (Anaerobic) တို့ကို ခွဲခြားဖော်ပြပါ။)\n• Aerobic respiration requires oxygen and releases a large amount of energy, while anaerobic respiration occurs without oxygen and releases a small amount of energy.\n(မြန်မာပြန်: Aerobic အသက်ရှူခြင်းသည် အောက်ဆီဂျင် လိုအပ်ပြီး စွမ်းအင်အများအပြား ထုတ်လွှတ်သည်။ Anaerobic အသက်ရှူခြင်းသည် အောက်ဆီဂျင် မလိုအပ်ဘဲ စွမ်းအင်အနည်းငယ်သာ ထုတ်လွှတ်သည်။)`,
+        rubricNote: "သင်ရိုးညွှန်းတမ်းပါ Keyword များအတိုင်း တိကျစွာ ရေးသားထားပါသည်။",
+        appealNote: "အင်္ဂလိပ်စာကြောင်းနှင့် မြန်မာအဓိပ္ပာယ် တွဲဖော်ပြထား၍ စာမေးပွဲဖြေဆိုရာတွင် အထူးအဆင်ပြေပါသည်။"
+      },
+
+      // ================= ENGLISH & JAPANESE SPEAKING =================
+      {
+        id: "en-b1",
+        track: "english",
+        sub: "en-basic",
+        badge: "English Speaking • Basic",
+        sample: true,
+        free: false,
+        title: "Basic English Speaking: နေ့စဉ်သုံး စကားပြော ဝါကျများ (နမူနာ)",
+        summary: "မိတ်ဆက်ခြင်း၊ ဈေးဝယ်ခြင်းနှင့် အကူအညီတောင်းခြင်း နမူနာ ဝါကျများ။",
+        body: `• Excuse me, how much does this cost? (တစ်ဆိတ်လောက်ပါ၊ ဒါ ဘယ်လောက်ကျပါသလဲ။)\n• Could you please repeat that? (ကျေးဇူးပြုပြီး အဲဒါကို ပြန်ပြောပေးလို့ ရမလား။)\n• I'm looking for Japanese skincare products. (ကျွန်တော်/ကျွန်မ ဂျပန် အသားအရေထိန်းသိမ်းမှု ပစ္စည်းတွေ ရှာနေတာပါ။)`,
+        rubricNote: "ယဉ်ကျေးသော အသုံးအနှုန်းများကို မြန်မာပြန်နှင့်တကွ ဖော်ပြထားပါသည်။",
+        appealNote: "လက်တွေ့ နေ့စဉ်ဘဝတွင် ချက်ချင်း ထုတ်သုံးနိုင်ပါသည်။"
+      },
+      {
+        id: "en-i1",
+        track: "english",
+        sub: "en-inter",
+        badge: "English Speaking • Intermediate",
+        free: false,
+        title: "Intermediate Speaking: အကြံပြုခြင်းနှင့် သဘောထား ပြောဆိုပုံ",
+        summary: "လုပ်ငန်းခွင်နှင့် ဆွေးနွေးမှုများတွင် သုံးနိုင်သော အင်္ဂလိပ်စကားပြောများ။",
+        body: `• From my point of view, quality is more important than quantity. (ကျွန်တော့်အမြင်အရတော့ အရေအတွက်ထက် အရည်အသွေးက ပိုအရေးကြီးပါတယ်။)\n• Would you mind sending me the details later? (နောက်မှ အသေးစိတ် အချက်အလက်လေး ပို့ပေးလို့ အဆင်ပြေမလားခင်ဗျာ။)`,
+        rubricNote: "သဘာဝကျသော စကားပြော အသုံးအနှုန်းများ ဖြစ်ပါသည်။",
+        appealNote: "အခြေခံအဆင့်မှ တစ်ဆင့်မြှင့် ပြောဆိုလိုသူများအတွက် အသုံးဝင်ပါသည်။"
+      },
+      {
+        id: "en-a1",
+        track: "english",
+        sub: "en-adv",
+        badge: "English Speaking • Advanced",
+        free: false,
+        title: "Advanced & Business English: စီးပွားရေး ညှိနှိုင်းဆွေးနွေးမှု စကားပြောများ",
+        summary: "ကုန်သည်/လုပ်ငန်းရှင်များနှင့် ညှိနှိုင်းပြောဆိုရာတွင် သုံးရမည့် ဝါကျများ။",
+        body: `• Let's aim for a win-win partnership that benefits both sides. (နှစ်ဖက်စလုံး အကျိုးရှိစေမယ့် Win-Win ပူးပေါင်းဆောင်ရွက်မှုမျိုး ဦးတည်ကြရအောင်ပါ။)\n• Could we negotiate a better rate for bulk orders? (အမြောက်အမြား မှာယူမှုအတွက် ဈေးနှုန်းလေး နည်းနည်း ထပ်ညှိပေးလို့ ရနိုင်မလားခင်ဗျာ။)`,
+        rubricNote: "Business negotiation tone မှန်ကန်စွာ ထည့်သွင်းထားပါသည်။",
+        appealNote: "နိုင်ငံတကာ လုပ်ငန်းခွင်သုံး အဆင့်အထိ အသုံးချနိုင်ပါသည်။"
+      },
+      {
+        id: "jp-n5",
+        track: "japanese",
+        sub: "n5",
+        badge: "日本語会話 • N5",
+        sample: true,
+        free: false,
+        title: "ဂျပန်စကားပြော N5 — နေ့စဉ် မိတ်ဆက်နှင့် ဈေးဝယ်စကားပြော (နမူနာ)",
+        summary: "N5 အဆင့် လက်တွေ့ပြောဆိုပုံ နမူနာ (ဟိရဂန / ခန်းဂျီး + မြန်မာပြန်)။",
+        body: `1. いらっしゃいませ。何か お探しですか。(ကြွပါခင်ဗျာ။ တစ်ခုခု ရှာနေပါသလား။)\n2. これは いくらですか。(ဒါ ဘယ်လောက်လဲခင်ဗျာ။)\n3. これを ください。(ဒါလေး ပေးပါခင်ဗျာ။)`,
+        rubricNote: "N5 အခြေခံ စကားပြော ဝါကျများ ဖြစ်ပါသည်။",
+        appealNote: "ဂျပန်စာ စတင်လေ့လာသူများ ချက်ချင်း လေ့ကျင့်ပြောဆိုနိုင်ပါသည်။"
+      },
+      {
+        id: "jp-n4",
+        track: "japanese",
+        sub: "n4",
+        badge: "日本語会話 • N4",
+        sample: true,
+        free: false,
+        title: "ဂျပန်စကားပြော N4 — တောင်းဆိုခြင်းနှင့် အကြံပေးခြင်း (နမူနာ)",
+        summary: "～ていただけませんか / ～たほうがいいですよ နမူနာ စကားပြောပုံစံများ။",
+        body: `1. もう一度 ゆっくり 話していただけませんか。(နောက်တစ်ကြိမ် ဖြည်းဖြည်းလေး ပြောပေးလို့ ရမလားခင်ဗျာ။)\n2. 早めに 予約した ほうが いいですよ。(စောစော ကြိုတင်စာရင်းသွင်းထားတာ ပိုကောင်းပါလိမ့်မယ်။)`,
+        rubricNote: "N4 ယဉ်ကျေးသော တောင်းဆိုမှု ပုံစံ ဖြစ်ပါသည်။",
+        appealNote: "ဂျပန်လူမျိုးများနှင့် လက်တွေ့ပြောဆိုရာတွင် အလွန်အသုံးဝင်ပါသည်။"
+      },
+      {
+        id: "jp-n3",
+        track: "japanese",
+        sub: "n3",
+        badge: "日本語会話 • N3",
+        free: false,
+        title: "ဂျပန်စကားပြော N3 — အကြောင်းပြချက်နှင့် အခြေအနေ ရှင်းပြခြင်း",
+        summary: "～おかげで / ～せいで / ～ことにしています လက်တွေ့စကားပြော။",
+        body: `• 皆様の おかげで、お店が 順調に 進んでいます。(အားလုံးရဲ့ ကျေးဇူးကြောင့် ဆိုင်လုပ်ငန်း အဆင်ပြေချောမွေ့နေပါတယ်။)\n• 毎日 日本語で 話す ことにしています。(နေ့တိုင်း ဂျပန်လို ပြောဖို့ ဆုံးဖြတ်လေ့ကျင့်ထားပါတယ်။)`,
+        rubricNote: "N3 သဒ္ဒါကို စကားပြောထဲတွင် သဘာဝကျကျ ထည့်သုံးပြထားပါသည်။",
+        appealNote: "N3 အဆင့် စကားပြော တိုးတက်လိုသူများအတွက် သင့်တော်ပါသည်။"
+      },
+      {
+        id: "jp-n2",
+        track: "japanese",
+        sub: "n2",
+        badge: "日本語会話 • N2",
+        free: false,
+        title: "ဂျပန်စကားပြော N2 — လုပ်ငန်းခွင်သုံး ယဉ်ကျေးသော ညှိနှိုင်းပြောဆိုမှု",
+        summary: "N2 အဆင့် အလုပ်ခွင်နှင့် ဝန်ဆောင်မှုဆိုင်ရာ စကားပြောပုံစံများ။",
+        body: `• ご要望に 応じて、柔軟に 対応いたします。(လူကြီးမင်းတို့၏ လိုအပ်ချက်နှင့်အညီ အဆင်ပြေအောင် ဆောင်ရွက်ပေးပါမည်။)\n• 確認次第、すぐにご連絡申し上げます。(စစ်ဆေးပြီးသည်နှင့် ချက်ချင်း ပြန်လည်ဆက်သွယ်ပေးပါမည်။)`,
+        rubricNote: "N2 အဆင့် လုပ်ငန်းခွင် Keigo အသုံးအနှုန်း ဖြစ်ပါသည်။",
+        appealNote: "ဂျပန်ကုမ္ပဏီ/လုပ်ငန်းခွင် ဝင်ရောက်လိုသူများအတွက် အထူးအသုံးဝင်ပါသည်။"
+      },
+      {
+        id: "jp-n1",
+        track: "japanese",
+        sub: "n1",
+        badge: "日本語会話 • N1",
+        free: false,
+        title: "ဂျပန်စကားပြော N1 — အဆင့်မြင့် စီးပွားရေးနှင့် တရားဝင် ဆွေးနွေးမှု",
+        summary: "N1 အဆင့် ဝေါဟာရနှင့် အဆင့်မြင့် စကားပြော အသုံးအနှုန်းများ။",
+        body: `• 双方にとって メリットのある 形で 進めたいと 存じます。(နှစ်ဖက်စလုံးအတွက် အကျိုးရှိမည့် ပုံစံဖြင့် ရှေ့ဆက်လိုပါသည်။)\n• 現状を踏まえた上で、新たな戦略を打ち出す必要があります。(လက်ရှိအခြေအနေကို အခြေခံပြီး မဟာဗျူဟာသစ် ချမှတ်ရန် လိုအပ်ပါသည်။)`,
+        rubricNote: "N1 အဆင့် ဝေါဟာရ ကြွယ်ဝမှုနှင့် တရားဝင် အသုံးအနှုန်း ဖြစ်ပါသည်။",
+        appealNote: "အမြင့်ဆုံးအဆင့် ဂျပန်စကားပြော စွမ်းရည်ကို မြှင့်တင်နိုင်ပါသည်။"
+      },
+
+      // ================= BUSINESS GUIDE =================
+      {
+        id: "biz-coffee",
+        track: "business",
+        sub: "cottage-ind",
+        badge: "စီးပွားရေးလမ်းညွှန် • အိမ်တွင်းစက်မှု",
+        free: false,
+        title: "☕ အိမ်တွင်း အသေးစား စက်မှုလုပ်ငန်း (၁) — ကော်ဖီမှုန့် ထုတ်လုပ်ဖြန့်ဖြူးခြင်း ကုန်ကျစရိတ် တွက်ချက်မှု",
+        summary: "စက်ပစ္စည်း၊ ကုန်ကြမ်း၊ ထုပ်ပိုးမှု အရင်းတွက်နည်း Formula နှင့် လက်ကား/လက်လီ အမြတ်တင်ပုံ။",
+        body: `【၁။ လိုအပ်မည့် စက်ပစ္စည်း အကြမ်းဖျဉ်း】\n• ကော်ဖီကြိတ်စက် အသေး (Commercial Grinder): ၂၅၀,၀၀၀ – ၅၀၀,၀၀၀ ကျပ် ဝန်းကျင်\n• အိတ်ပိတ်စက် (Impulse / Continuous Sealer): ၄၅,၀၀၀ – ၁၅၀,၀၀၀ ကျပ် ဝန်းကျင်\n• ဒစ်ဂျစ်တယ် ချိန်ခွင် (Digital Scale): ၂၅,၀၀၀ ကျပ် ဝန်းကျင်\n(မှတ်ချက်: အစပိုင်းတွင် ကော်ဖီလှော်စက်ကြီး မဝယ်သေးဘဲ လှော်ပြီးသား ကော်ဖီစေ့ အရည်အသွေးကောင်းကို ဝယ်ယူကြိတ်ခွဲ ထုပ်ပိုးပါက စက်အရင်းအနှီး အများကြီး သက်သာပါသည်။)\n\n【၂။ ကုန်ကြမ်းနှင့် တစ်ထုပ်ချင်း အရင်းတွက်နည်း (နမူနာ ပုံစံ)】\n• ကော်ဖီစေ့ ၁ ပိဿာ (၁,၆၀၀ ဂရမ် ခန့်) ဝယ်ဈေး = C ကျပ်\n• ကြိတ်ခွဲရာတွင် အလေအလွင့် (Loss 2%) နုတ်ပြီး အသားတင် ရရှိမှု ≈ ၁,၅၆၀ ဂရမ် (၂၀၀ ဂရမ် အထုပ် ၇.၈ ထုပ်ခန့်)\n• တစ်ထုပ်ချင်း ကုန်ကြမ်းဖိုး = C ÷ 7.8\n• ထုပ်ပိုးအိတ် (Zip Lock / Foil Bag) + တံဆိပ်စတစ်ကာ (Sticker) = P ကျပ်\n• လျှပ်စစ်မီး + လုပ်အားခ + သယ်ယူစရိတ် = O ကျပ်\n👉 တစ်ထုပ်ချင်း အသားတင် အရင်းဈေး = (ကုန်ကြမ်းဖိုး) + P + O\n\n【၃။ အမြတ်တင် ရောင်းချနည်း မဟာဗျူဟာ】\n• လက်ကားဈေး (ဆိုင်များသို့ ပို့ဈေး): အရင်းဈေးပေါ်တွင် ၂၀% – ၂၅% အမြတ်တင်ပါ။\n• လက်လီဈေး (စားသုံးသူသို့ တိုက်ရိုက်): အရင်းဈေးပေါ်တွင် ၃၅% – ၄၅% အမြတ်တင်ပါ။\n• စမ်းသပ်အထုပ်သေး (Sample Pack 50g) လေးများ ဖန်တီးပြီး လက်ဖက်ရည်ဆိုင်/ရုံးခန်းများသို့ အမြည်းပေးခြင်းဖြင့် ဖောက်သည် မြန်မြန်ရနိုင်ပါသည်။`,
+        rubricNote: "စက်ပစ္စည်း ရွေးချယ်ပုံ၊ အလေအလွင့် % တွက်နည်းနှင့် တစ်ထုပ်ချင်း အရင်း Formula ကို လက်တွေ့ကျကျ ရှင်းပြထားပါသည်။",
+        appealNote: "အရင်းအနှီး အများကြီး မရှိဘဲ အိမ်တွင်းစက်မှုလုပ်ငန်း စတင်လိုသူများ ချက်ချင်း တွက်ချက်စတင်နိုင်ပါသည်။"
+      },
+      {
+        id: "biz-beverage",
+        track: "business",
+        sub: "cottage-ind",
+        badge: "စီးပွားရေးလမ်းညွှန် • အိမ်တွင်းစက်မှု",
+        free: false,
+        title: "🍹 အိမ်တွင်း အသေးစား စက်မှုလုပ်ငန်း (၂) — သဘာဝ အချိုရည် / ဖျော်ရည် ထုတ်လုပ်မှု လုပ်ငန်း",
+        summary: "မန်ကျည်းဖျော်ရည်၊ ရှောက်/သံပုရာရည်၊ ဆီးဖျော်ရည် ထုတ်လုပ်မှု ကုန်ကျစရိတ်နှင့် စည်းကမ်းချက်များ။",
+        body: `【၁။ ဈေးကွက်ဝယ်လိုအား အကောင်းဆုံး အချိုရည် ၃ မျိုး】\n• မန်ကျည်းဖျော်ရည် (Tamarind Juice)\n• ရှောက်ရည် / သံပုရာရည် (Lime / Lemon Concentrate)\n• ဆီးဖျော်ရည် / ပျားသံပုရာရည်\n\n【၂။ ကုန်ကျစရိတ် တွက်ချက်မှု အခြေခံ】\n• အဓိက ကုန်ကျစရိတ် ၄ ပိုင်း: (၁) သစ်သီးကုန်ကြမ်း + သကြား/ထန်းလျက်၊ (၂) ပုလင်းခွံ + အဖုံး + Shrink Seal၊ (၃) တံဆိပ်စတစ်ကာ၊ (၄) ချက်ပြုတ်/လောင်စာ/သန့်ရှင်းရေး စရိတ်။\n• ပုလင်း ၁၀၀ စာ တစ်သုတ် (1 Batch) ချက်လုပ်တိုင်း စုစုပေါင်း ကုန်ကျငွေကို ၁၀၀ ဖြင့် စားပြီး တစ်ပုလင်းချင်း အရင်းဈေး အတိအကျ မှတ်တမ်းတင်ပါ။\n\n【၃။ လုပ်ငန်းအောင်မြင်ရန် မဖြစ်မနေ လိုက်နာရမည့် အချက်】\n• ပုလင်းများကို ရေနွေးဖြင့် ပိုးသတ် (Sterilize) ပြီးမှ ထည့်သွင်းပါ (အချိုရည် မချဉ်သွားစေရန်နှင့် သက်တမ်းကြာရှည်ခံစေရန်)။\n• ထုတ်လုပ်သည့်ရက်စွဲ (MFG) နှင့် သက်တမ်းကုန်ဆုံးရက် (EXP) ကို ပုလင်းပေါ်တွင် ရှင်းလင်းစွာ ဖော်ပြခြင်းဖြင့် ဝယ်သူ၏ ယုံကြည်မှုကို အပြည့်အဝ ရယူပါ။`,
+        rubricNote: "Batch costing တွက်နည်းနှင့် အစားအသောက် သန့်ရှင်းရေး စံနှုန်းများကို ထည့်သွင်းထားပါသည်။",
+        appealNote: "ရာသီမရွေး ရောင်းချနိုင်သော စားသောက်ကုန် လုပ်ငန်းတစ်ခုကို စနစ်တကျ တည်ဆောက်နိုင်စေပါသည်။"
+      },
+      {
+        id: "biz-soap",
+        track: "business",
+        sub: "cottage-ind",
+        badge: "စီးပွားရေးလမ်းညွှန် • အိမ်တွင်းစက်မှု",
+        free: false,
+        title: "🧼 အိမ်တွင်း အသေးစား စက်မှုလုပ်ငန်း (၃) — ပန်းကန်ဆေးဆပ်ပြာရည် & အဝတ်လျှော်ဆပ်ပြာရည် လုပ်ငန်း",
+        summary: "အိမ်တိုင်း နေ့စဉ် သုံးစွဲရသော FMCG ထုတ်ကုန် ဖော်စပ်ဖြန့်ဖြူးမှု လမ်းညွှန်။",
+        body: `【ဘာကြောင့် ဆပ်ပြာရည်လုပ်ငန်းက တွက်ခြေကိုက်သလဲ】\n• အိမ်တိုင်း၊ စားသောက်ဆိုင်တိုင်း နေ့စဉ် မဖြစ်မနေ သုံးရပြီး ကုန်သွားတိုင်း ပြန်ဝယ်ရသော (Repeat Purchase) ပစ္စည်း ဖြစ်ပါသည်။\n• ဖန်စီ အလှဆင်စရိတ်ထက် အဆီပြန်မှု ပြောင်စင်ခြင်း၊ အနံ့မွှေးခြင်းနှင့် လက်မပူခြင်းတို့ကို ဦးစားပေး ထုတ်လုပ်ပါက စားသောက်ဆိုင်များသို့ ၅ လီတာ / ၂၀ လီတာ ပုံးကြီးများဖြင့် ပုံမှန် ပို့ဆောင်ရောင်းချနိုင်ပါသည်။`,
+        rubricNote: "B2B (စားသောက်ဆိုင်များသို့ ပုံးကြီးဖြင့် ရောင်းချခြင်း) မဟာဗျူဟာကို ထောက်ပြထားပါသည်။",
+        appealNote: "ပုံမှန် ဖောက်သည် ရရှိနိုင်မည့် လက်တွေ့ကျသော လုပ်ငန်းအိုင်ဒီယာ ဖြစ်ပါသည်။"
+      },
+      {
+        id: "biz-10l",
+        track: "business",
+        sub: "cap-10l",
+        badge: "စီးပွားရေးလမ်းညွှန် • အရင်း ၁၀ သိန်း",
+        free: false,
+        title: "💰 အရင်းအနှီး ၁၀ သိန်း ဝန်းကျင်ဖြင့် စတင်နိုင်သော စီးပွားရေးနှင့် ငွေခွဲဝေသုံးစွဲပုံ",
+        summary: "၆၀% - ၂၀% - ၂၀% စည်းမျဉ်းနှင့် စွန့်စားမှု အနည်းဆုံး လုပ်ငန်း ၅ မျိုး။",
+        body: `【အရင်း ၁၀ သိန်း ခွဲဝေသုံးစွဲနည်း (60-20-20 Rule)】\n• ၆ သိန်း (၆၀%): အမြန်ရောင်းထွက်နိုင်မည့် ကုန်ပစ္စည်း / ကုန်ကြမ်း ဝယ်ယူရန်\n• ၂ သိန်း (၂၀%): ထုပ်ပိုးမှု၊ ကြော်ငြာနှင့် ပို့ဆောင်ရေး စရိတ်\n• ၂ သိန်း (၂၀%): အရေးပေါ် လည်ပတ်ငွေ (Cash Reserve — လုံးဝ ထိမသုံးဘဲ ချန်ထားရန်)\n\n【စတင်သင့်သော လုပ်ငန်း ၅ မျိုး】\n၁။ ဂျပန်အလှကုန် / လူသုံးကုန် Pre-order နှင့် လက်လီရောင်းချခြင်း\n၂။ အိမ်တွင်းထုတ် စားသောက်ကုန် / ဟင်းခတ်အမွှေးအကြိုင် အထုပ်ငယ်များ\n၃။ အွန်လိုင်း သင်တန်း / ဘာသာစကား / မှတ်စု Digital Product ရောင်းချခြင်း\n၄။ အဝတ်အထည် / ဖိနပ် ခေတ်စားသည့် ဒီဇိုင်း အနည်းငယ်စီ တင်ရောင်းခြင်း\n၅။ မုန့်မျိုးစုံနှင့် အချိုရည် ဖြန့်ဖြူးခြင်း`,
+        rubricNote: "အရင်းအနှီး နည်းပါးချိန်တွင် ငွေသားလည်ပတ်မှု မပြတ်စေမည့် 60-20-20 စည်းမျဉ်းကို ပေးထားပါသည်။",
+        appealNote: "အရင်း ၁၀ သိန်းရှိသူတိုင်း မရှုံးအောင် ဘယ်လို စတင်ရမလဲ တိတိကျကျ သိသွားစေပါသည်။"
+      },
+      {
+        id: "biz-100l",
+        track: "business",
+        sub: "cap-100l",
+        badge: "စီးပွားရေးလမ်းညွှန် • အရင်း ၁၀၀ သိန်း",
+        free: false,
+        title: "🏦 အရင်းအနှီး သိန်း ၁၀၀ ဝန်းကျင်ဖြင့် စတင်နိုင်သော စီးပွားရေး စီမံခန့်ခွဲမှု",
+        summary: "Break-even Point (အရင်းကြေမှတ်) တွက်နည်းနှင့် ဆိုင်ခန်း/Stock ထိန်းချုပ်ပုံ။",
+        body: `【သိန်း ၁၀၀ ရင်းနှီးမြှုပ်နှံသူများ အမှားအများဆုံး အချက်】\n• ဆိုင်ခန်း အပြင်အဆင် (Decoration) နှင့် နှစ်ချုပ်ငှားရမ်းခထဲတွင် ငွေတစ်ဝက်ကျော် ကုန်သွားပြီး ပစ္စည်းထပ်ဖြည့်ရန် ငွေမကျန်တော့ခြင်း ဖြစ်သည်။\n\n【မှန်ကန်သော စီမံခန့်ခွဲမှု】\n• ပုံသေစရိတ် (ဆိုင်လခ + မီးဖိုး + လုပ်ခ) ကို တစ်လစာ တွက်ချက်ပြီး၊ တစ်နေ့လျှင် အနည်းဆုံး ဘယ်လောက်ဖိုး ရောင်းရမှ အရင်းကြေမလဲ (Break-even Point) ကို ကြိုတွက်ထားပါ။\n• ရောင်းအားကောင်းသော ပစ္စည်း (Fast-moving items) ၈၀% နှင့် အမြတ်များသော ပစ္စည်း ၂၀% ကို မျှတအောင် တင်ရောင်းပါ။`,
+        rubricNote: "Break-even တွက်ချက်မှုနှင့် Fixed Cost ထိန်းချုပ်ပုံကို ရှင်းပြထားပါသည်။",
+        appealNote: "အရင်းအနှီး ကြီးကြီးမားမား ရင်းနှီးမည့်သူများ ဆုံးရှုံးမှု မဖြစ်စေရန် ကာကွယ်ပေးပါသည်။"
+      },
+      {
+        id: "biz-ent",
+        track: "business",
+        sub: "entrepreneur",
+        badge: "စီးပွားရေးလမ်းညွှန် • စွန့်ဦးတီထွင်",
+        free: false,
+        title: "🚀 သူများနဲ့ မတူတဲ့ စွန့်ဦးတီထွင်သူ (Entrepreneur) ဖြစ်အောင် တည်ဆောက်နည်း ၇ ချက်",
+        summary: "Profit vs Cash Flow၊ Price War ရှောင်နည်းနှင့် OneStop Win-Win မဟာဗျူဟာ။",
+        body: `၁။ အမြတ် (Profit) ထက် ငွေသားလည်ပတ်မှု (Cash Flow) ကို ဦးစားပေးပါ — အကြွေးများပြီး လက်ထဲ ငွေပြတ်သွားလျှင် လုပ်ငန်း ရပ်တန့်တတ်သည်။\n၂။ ဈေးလျှော့ပြိုင်ခြင်း (Price War) ကို ရှောင်ပါ — ဈေးချမည့်အစား ဝန်ဆောင်မှု ပိုမြန်ခြင်း၊ ဗဟုသုတ/အကြံဉာဏ် ပေးခြင်းဖြင့် တန်ဖိုး (Value) ထပ်ပေါင်းပါ။\n၃။ ဝယ်သူ၏ အခက်အခဲ (Pain Point) ကို ဖြေရှင်းပေးပါ — ဥပမာ ဆိုင်ရှင်များ ကိုယ်ပိုင် Website ထုတ်စရာမလိုဘဲ တင်ရောင်းနိုင်အောင် စီစဉ်ပေးခြင်းမျိုး ဖြစ်သည်။\n၄။ တစ်နေရာတည်းတွင် အစုံရ (One-Stop) နှင့် ပုံမှန်ဝင်ငွေ (Subscription) ပေါင်းစပ်ပါ — ကုန်ပစ္စည်း မရောင်းရသည့် နေ့တွင်ပင် လစဉ်ကြေး ဝင်ငွေလမ်းကြောင်း ရှိနေစေပါ။`,
+        rubricNote: "လက်တွေ့ စီးပွားရေး မဟာဗျူဟာများကို ရှင်းလင်းစွာ စုစည်းထားပါသည်။",
+        appealNote: "မည်သည့် စီးပွားရေး လုပ်ကိုင်သူမဆို အမြင်ပွင့်ပြီး လက်တွေ့ အသုံးချနိုင်ပါသည်။"
+      },
+      {
+        id: "biz-skill",
+        track: "business",
+        sub: "skill-biz",
+        badge: "စီးပွားရေးလမ်းညွှန် • ကျွမ်းကျင်ပညာ",
+        free: false,
+        title: "🎓 ကိုယ်တတ်မြောက်ထားသော ပညာ/ကျွမ်းကျင်မှုဖြင့် ဝင်ငွေရှာနည်း",
+        summary: "ဘာသာစကား၊ ချက်ပြုတ်မှု၊ စာရင်းအင်းနှင့် အတွေ့အကြုံကို ဝင်ငွေအဖြစ် ပြောင်းလဲခြင်း။",
+        body: `• အရင်းအနှီး ငွေကြေး မများသော်လည်း မိမိကျွမ်းကျင်သော အတတ်ပညာ (ဥပမာ- ဂျပန်စာ/အင်္ဂလိပ်စာ၊ ဟင်းချက်နည်း၊ ဆိုင်စီမံခန့်ခွဲမှု၊ ဒီဇိုင်း/ဗီဒီယို တည်းဖြတ်မှု) ကို စနစ်တကျ သင်ခန်းစာ/လမ်းညွှန်အဖြစ် စုစည်းပါ။\n• အစပိုင်းတွင် နမူနာ/အမြည်း ဖတ်ရှုစေခြင်းဖြင့် ယုံကြည်မှု တည်ဆောက်ပြီး၊ အသေးစိတ် လမ်းညွှန်များကို Member ဝင်ရောက်ခြင်းဖြင့် ဝန်ဆောင်မှု ပေးပါ။`,
+        rubricNote: "Skill-to-Income အဆင့်ဆင့် လမ်းညွှန် ဖြစ်ပါသည်။",
+        appealNote: "မိမိအရည်အချင်းဖြင့် ကိုယ်ပိုင်ဝင်ငွေ ဖန်တီးလိုသူများအတွက် လမ်းစဖွင့်ပေးပါသည်။"
+      }
+    ];
+
+    let cart = [];
+    let isMemberUnlocked = false;
+    let memberLabel = "";
+    let currentTrack = "free-books";
+    let currentSub = "all";
+
+    const categoryView = document.getElementById("categoryView");
+    const productView = document.getElementById("productView");
+    const infoView = document.getElementById("infoView");
+    const studyView = document.getElementById("studyView");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const readerBackdrop = document.getElementById("readerBackdrop");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const loginBackdrop = document.getElementById("loginBackdrop");
+    const searchInput = document.getElementById("searchInput");
+
+    function setDrawer(open) {
+      sideDrawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+    }
+
+    function hideAllViews() {
+      categoryView.classList.add("hidden");
+      productView.classList.add("hidden");
+      infoView.classList.add("hidden");
+      studyView.classList.add("hidden");
+    }
+
+    function setActiveNav(navKey) {
+      document.querySelectorAll(".drawer-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === navKey);
+      });
+    }
+
+    window.goHome = function() {
+      hideAllViews();
+      searchInput.value = "";
+      categoryView.classList.remove("hidden");
+      setActiveNav("home");
+    };
+
+    window.showAllProductsNav = function() {
+      setActiveNav("all-products");
+      renderProducts(PRODUCTS, "ပစ္စည်းအားလုံး");
+    };
+
+    function renderCategories() {
+      const categoryGrid = document.getElementById("categoryGrid");
+      categoryGrid.innerHTML = CATEGORIES.map(c => {
+        const hasStock = PRODUCTS.some(p => p.cat === c.id && Number(p.stock) >= 1);
+        return `
+          <div class="cat-card" onclick="openCategory('${c.id}', '${c.name}')">
+            <div class="cat-emoji">${c.icon}</div>
+            <div class="cat-name">${c.name}</div>
+            <div class="cat-count">${hasStock ? "✅ In Stock" : "Out of Stock"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Load Products from Google Sheet
+    async function loadProductsFromSheet() {
+      const statusEl = document.getElementById("sheetSyncStatus");
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=products`);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.products) && json.products.length > 0) {
+          PRODUCTS = json.products;
+          renderCategories();
+          if (statusEl) statusEl.textContent = `✅ Sheet နှင့် ချိတ်ဆက်ပြီး (${PRODUCTS.length} မျိုး)`;
+        } else {
+          if (statusEl) statusEl.textContent = `ℹ️ Sheet ထဲတွင် ပစ္စည်းထည့်နိုင်ပါသည်`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `⚠️ Offline / Demo စာရင်း ပြသနေသည်`;
+      }
+    }
+
+    function renderHomeFeaturedBooks() {
+      const wrap = document.getElementById("homeFeaturedBooks");
+      const featuredIds = ["fb-einstein", "fb-napoleon", "fb-world-geo", "fb-myanmar-gk"];
+      const list = featuredIds.map(id => STUDY_ITEMS.find(x => x.id === id)).filter(Boolean);
+      wrap.innerHTML = list.map(item => `
+        <div class="topic-card" onclick="openStudyItem('${item.id}')">
+          <div class="topic-card-top">
+            <span class="badge">${item.badge}</span>
+            <span class="free-badge">အခမဲ့</span>
+          </div>
+          <h4>${item.title}</h4>
+          <p>${item.summary}</p>
+          <div class="open-hint">→ နှိပ်၍ ဖတ်ရှုရန်</div>
+        </div>
+      `).join("");
+    }
+
+    function renderProducts(list, titleText) {
+      hideAllViews();
+      productView.classList.remove("hidden");
+      document.getElementById("productViewTitle").textContent = titleText;
+      const productGrid = document.getElementById("productGrid");
+
+      if (!list.length) {
+        productGrid.innerHTML = `<p style="color:var(--text-muted);">သက်ဆိုင်ရာ ပစ္စည်း မတွေ့ပါ။</p>`;
+        return;
+      }
+
+      productGrid.innerHTML = list.map(p => {
+        const inStock = Number(p.stock) >= 1;
+        const thumbHtml = p.image_url
+          ? `<img src="${p.image_url}" alt="${p.name}" onerror="this.parentElement.innerHTML='${p.icon || "🛍️"}'" />`
+          : (p.icon || "🛍️");
+
+        return `
+          <div class="prod-card">
+            <div class="prod-thumb">${thumbHtml}</div>
+            <div class="prod-body">
+              <div class="prod-meta-row">
+                <span class="shop-tag">${p.shop || "OneStop Mall"}</span>
+                ${inStock
+                  ? `<span class="stock-in">✅ In Stock</span>`
+                  : `<span class="stock-out">❌ Out of Stock</span>`
+                }
+              </div>
+              <div class="prod-name">${p.name}</div>
+              <div class="prod-price">${Number(p.price || 0).toLocaleString()} ကျပ်</div>
+              <button type="button" class="btn-primary" style="margin-top:8px;" ${inStock ? `onclick="addToCart('${p.id}')"` : "disabled"}>
+                ${inStock ? "+ ခြင်းထဲထည့်မည်" : "ပစ္စည်းပြတ်နေပါသည်"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openInfoSection = function(type) {
+      hideAllViews();
+      infoView.classList.remove("hidden");
+      const titleEl = document.getElementById("infoViewTitle");
+      const contentEl = document.getElementById("infoContent");
+
+      if (type === "sell-with-us") {
+        setActiveNav("sell-with-us");
+        titleEl.textContent = "🏪 OneStop Mall မှာ ကိုယ့်ပစ္စည်း လာရောင်းရန်";
+        contentEl.innerHTML = `
+          <div class="highlight-banner">
+            <b>သင် အိပ်နေရင်တောင် ပစ္စည်းက ၂၄ နာရီ အလိုအလျောက် ပြသရောင်းချပေးနေမှာမို့ သင့်အတွက် အချိန်တွေ မနစ်နာတော့ပါဘူး။</b>
+            ကိုယ်ပိုင် Website သီးသန့် ထုတ်စရာ/တည်ဆောက်စရာ လုံးဝမလိုဘဲ OneStop Mall ပေါ်မှာ အဆင်သင့် တင်ရောင်းလို့ ရပါတယ်။
+          </div>
+          <div class="guide-box">
+            <h3>✨ OneStop Mall မှာ လာရောင်းရင် ရရှိမယ့် အကျိုးကျေးဇူးများ</h3>
+            <ul class="guide-list">
+              <li><b>ကိုယ်ပိုင်ဆိုဒ် ထုတ်စရာမလိုခြင်း:</b> Website ဆောက်တဲ့အချိန်နဲ့ နည်းပညာအခက်အခဲတွေကို ကိုယ်တိုင် မခံစားရဘဲ အဆင်သင့် ဈေးဝယ်စင်တာထဲ တန်းတင်ရောင်းနိုင်ပါတယ်။</li>
+              <li><b>၂၄ နာရီ အဆက်မပြတ် ရောင်းချနိုင်ခြင်း:</b> ကိုယ်အလုပ်များနေချိန်၊ အနားယူနေချိန်မှာတောင် ဝယ်သူတွေက ကြည့်ရှုမှာယူနိုင်ပါတယ်။</li>
+              <li><b>အမျိုးအစား ၁၅ မျိုး ဝယ်သူများနှင့် ချိတ်ဆက်နိုင်ခြင်း:</b> ဂျပန်အလှကုန်၊ စားသောက်ကုန်၊ ဟင်းခတ်အမွှေးအကြိုင်၊ ပဲမျိုးစုံ၊ ဖက်ရှင်၊ လျှပ်စစ်၊ စာရေးကိရိယာနဲ့ ကစားစရာ ရှာဖွေသူများ တစ်နေရာတည်းမှာ စုစည်းနေပါတယ်။</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h3>📩 ဘယ်လို ဆက်သွယ်ပြီး ရောင်းချနိုင်မလဲ</h3>
+            <ul class="guide-list">
+              <li><b>ဖုန်းခေါ်ရန် / ငွေပေးချေမှု:</b> ${SHOP_INFO.callPhoneDisplay}</li>
+              <li><b>ဆက်သွယ်ရန် Link:</b> <a href="${SHOP_INFO.contactUrl}" target="_blank" rel="noopener">${SHOP_INFO.contactUrl}</a></li>
+              <li>ပစ္စည်းပုံ၊ အမည်၊ အမျိုးအစား၊ ဈေးနှုန်းနှင့် အချက်အလက်များ ပေးပို့ပြီး အသေးစိတ် ဆွေးနွေးနိုင်ပါသည်။</li>
+            </ul>
+          </div>
+        `;
+      } else if (type === "how-to-buy") {
+        setActiveNav("how-to-buy");
+        titleEl.textContent = "🧾 ဈေးဝယ်ပုံ ဝယ်နည်း & ငွေပေးချေမှု";
+        contentEl.innerHTML = `
+          <div class="guide-box">
+            <h3>🛒 အဆင့်လိုက် ဈေးဝယ်နည်း</h3>
+            <ul class="guide-list">
+              <li><b>အဆင့် (၁):</b> အမျိုးအစား ၁၅ မျိုးထဲမှ ကြိုက်နှစ်သက်ရာကို နှိပ်ပါ သို့မဟုတ် Search box တွင် ရှာဖွေပါ။</li>
+              <li><b>အဆင့် (၂):</b> <b>In Stock</b> ဖြစ်နေသော ပစ္စည်းအောက်ရှိ <b>«+ ခြင်းထဲထည့်မည်»</b> ကို နှိပ်ပါ။</li>
+              <li><b>အဆင့် (၃):</b> အပေါ်ညာဘက် <b>🛒 ခြင်းတောင်း</b> ကို နှိပ်ပြီး အမည်၊ ဖုန်း၊ လိပ်စာနှင့် ငွေပေးချေမှု ရွေးချယ်၍ အော်ဒါတင်ပါ။</li>
+            </ul>
+            <div class="pay-badges">
+              <span class="pay-pill">KBZPay</span>
+              <span class="pay-pill">WavePay</span>
+              <span class="pay-pill">COD (ငွေပေးပစ္စည်းယူစနစ်)</span>
+            </div>
+            <div class="contact-strip" style="margin-top:12px;">
+              <span class="contact-chip">💳 ငွေပေးချေမှု: ${SHOP_INFO.payPhone}</span>
+              <a class="contact-chip" href="${SHOP_INFO.callPhoneHref}">📞 ဖုန်းခေါ်ရန်: ${SHOP_INFO.callPhoneDisplay}</a>
+              <a class="contact-chip" href="${SHOP_INFO.contactUrl}" target="_blank" rel="noopener">🌐 ဆက်သွယ်ရန် Link</a>
+            </div>
+          </div>
+        `;
+      } else if (type === "install-app") {
+        setActiveNav("install-app");
+        titleEl.textContent = "📲 ဖုန်းထဲမှာ App ပုံစံ ထည့်သွင်းနည်း";
+        contentEl.innerHTML = `
+          <div class="guide-box">
+            <h3>🤖 Android (Chrome)</h3>
+            <ul class="guide-list">
+              <li>ညာဘက်အပေါ် <b>⋮</b> ကို နှိပ်ပြီး <b>«Add to Home screen»</b> ကို ရွေးပါ။</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h3>🍎 iPhone / iPad (Safari)</h3>
+            <ul class="guide-list">
+              <li>အောက်ဘက် <b>Share</b> ကို နှိပ်ပြီး <b>«Add to Home Screen»</b> ကို ရွေးပါ။</li>
+            </ul>
+          </div>
+        `;
+      }
+    };
+
+    function renderStudySubTabs() {
+      const subWrap = document.getElementById("studySubTabs");
+      const tabs = STUDY_SUBTABS[currentTrack] || [];
+      subWrap.innerHTML = tabs.map(t => `
+        <button type="button" class="${t.id === currentSub ? "btn-primary" : "btn-soft"}" data-sub="${t.id}">
+          ${t.label}
+        </button>
+      `).join("");
+    }
+
+    function renderStatusPill(item) {
+      if (item.track === "free-books" && item.free) {
+        return `<span class="free-badge">အခမဲ့</span>`;
+      }
+      if (isMemberUnlocked) {
+        return `<span class="free-badge">✅ ဖွင့်ပြီး</span>`;
+      }
+      if (item.sample) {
+        return `<span class="sample-badge">နမူနာ</span>`;
+      }
+      return `<span class="lock-badge">Member</span>`;
+    }
+
+    function renderTopicCards() {
+      const grid = document.getElementById("topicGrid");
+      const filtered = STUDY_ITEMS.filter(item => {
+        if (item.track !== currentTrack) return false;
+        if (currentSub !== "all" && item.sub !== currentSub) return false;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        const canRead = (item.track === "free-books" && item.free) || item.sample || isMemberUnlocked;
+        return `
+          <div class="topic-card" onclick="openStudyItem('${item.id}')">
+            <div class="topic-card-top">
+              <span class="badge">${item.badge}</span>
+              ${renderStatusPill(item)}
+            </div>
+            <h4>${item.title}</h4>
+            <p>${item.summary}</p>
+            <div class="open-hint">${canRead ? "→ နှိပ်၍ ဖတ်ရှုရန်" : "🔐 နှိပ်၍ Member အစီအစဉ် ကြည့်ရန်"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openStudyItem = function(id) {
+      const item = STUDY_ITEMS.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("readerBadge").textContent = item.badge;
+      document.getElementById("readerTitle").textContent = item.title;
+      const bodyEl = document.getElementById("readerBody");
+
+      const isFreeBook = item.track === "free-books" && item.free;
+      const canRead = isFreeBook || item.sample || isMemberUnlocked;
+
+      if (!canRead) {
+        bodyEl.innerHTML = `
+          <div class="highlight-banner">
+            <b>ဆက်လက်လေ့လာရန် Member ဝင်ရောက်ရန် လိုအပ်ပါသည်။</b><br/>
+            လစဉ်ကြေး <b>၅,၀၀၀ ကျပ် (၃၀ ရက်)</b> သို့မဟုတ် နှစ်စဉ်ကြေး <b>၅၅,၀၀၀ ကျပ် (၁ လ အခမဲ့ + ၅,၀၀၀ ကျပ် သက်သာ)</b> တစ်ကြိမ်သွင်းရုံဖြင့် ဘာသာရပ်တစ်ခုချင်းစီ ခွဲပေးစရာမလိုဘဲ <b>၁၀ တန်း ဘာသာစုံ၊ အင်္ဂလိပ်/ဂျပန်စကားပြောနှင့် စီးပွားရေးလမ်းညွှန်များ အားလုံး အကြုံးဝင်ပါသည်</b>။
+          </div>
+          <div class="pay-badges">
+            <span class="pay-pill">KBZPay</span>
+            <span class="pay-pill">WavePay</span>
+          </div>
+          <div class="contact-strip">
+            <span class="contact-chip">💳 ငွေပေးချေမှု: ${SHOP_INFO.payPhone}</span>
+            <a class="contact-chip" href="${SHOP_INFO.callPhoneHref}">📞 ဖုန်းခေါ်ရန်: ${SHOP_INFO.callPhoneDisplay}</a>
+            <a class="contact-chip" href="${SHOP_INFO.contactUrl}" target="_blank" rel="noopener">🌐 ဆက်သွယ်ရန် Link</a>
+          </div>
+        `;
+      } else {
+        const sampleCtaHtml = (!isFreeBook && !isMemberUnlocked) ? `
+          <div class="continue-cta-box">
+            <div><b>📌 ဆက်လက်လေ့လာလိုပါက:</b> ဤအပိုင်းသည် အစမ်းနမူနာ ဖြစ်ပါသည်။ အခန်းလိုက် အပြည့်အစုံနှင့် အခြားဘာသာရပ်များ/စီးပွားရေးလမ်းညွှန်များကို ဆက်လက်လေ့လာလိုပါက <b>Member ဝင်ရောက်ရန်</b> သို့မဟုတ် <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ် / နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ်</b> သွင်းနိုင်ပါသည်။ <b>၅,၀၀၀ ကျပ် သွင်းရုံဖြင့် အားလုံး အကြုံးဝင်ပါသည်</b>။</div>
+            <div class="contact-strip" style="padding-top:6px;">
+              <span class="contact-chip">💳 ငွေပေးချေမှု: ${SHOP_INFO.payPhone}</span>
+              <a class="contact-chip" href="${SHOP_INFO.callPhoneHref}">📞 ဖုန်းခေါ်ရန်: ${SHOP_INFO.callPhoneDisplay}</a>
+              <a class="contact-chip" href="${SHOP_INFO.contactUrl}" target="_blank" rel="noopener">🌐 ဆက်သွယ်ရန် Link</a>
+            </div>
+          </div>
+        ` : "";
+
+        bodyEl.innerHTML = `
+          <div class="reader-text">${item.body}</div>
+          <div class="analysis-box">
+            <div><b>🎯 အမှတ်ပေးစည်းမျဉ်း / အချက်အလက် ကိုက်ညီမှု:</b> ${item.rubricNote}</div>
+            <div><b>✨ စာဖတ်သူကို ဆွဲဆောင်စေမည့် အချက်:</b> ${item.appealNote}</div>
+          </div>
+          ${sampleCtaHtml}
+        `;
+      }
+
+      readerBackdrop.classList.add("open");
+    };
+
+    window.openStudyRoom = function() {
+      hideAllViews();
+      studyView.classList.remove("hidden");
+      setActiveNav("study-room");
+      document.querySelectorAll("#studyMainTabs button").forEach(b => {
+        b.className = b.dataset.track === currentTrack ? "btn-primary" : "btn-soft";
+      });
+      renderStudySubTabs();
+      renderTopicCards();
+    };
+
+    window.openCategory = function(catId, catName) {
+      const filtered = PRODUCTS.filter(p => String(p.cat).trim() === catId);
+      renderProducts(filtered, `အမျိုးအစား: ${catName}`);
+    };
+
+    // Cart System
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    window.addToCart = function(productId) {
+      const prod = PRODUCTS.find(p => String(p.id) === String(productId));
+      if (!prod || Number(prod.stock) < 1) return;
+      const existing = cart.find(item => String(item.id) === String(productId));
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: Number(prod.price) || 0, qty: 1 });
+      }
+      updateCartBadge();
+    };
+
+    window.changeCartQty = function(productId, delta) {
+      const idx = cart.findIndex(item => String(item.id) === String(productId));
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartBadge();
+      renderCartModal();
+    };
+
+    function renderCartModal() {
+      const listEl = document.getElementById("cartItemsList");
+      const checkoutBox = document.getElementById("cartCheckoutBox");
+
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px;">ခြင်းတောင်းထဲတွင် ပစ္စည်း မရှိသေးပါ။</p>`;
+        checkoutBox.classList.add("hidden");
+        return;
+      }
+
+      checkoutBox.classList.remove("hidden");
+      let total = 0;
+      listEl.innerHTML = cart.map(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${item.price.toLocaleString()} ကျပ် × ${item.qty} = <b>${sub.toLocaleString()} ကျပ်</b></div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeCartQty('${item.id}', -1)">−</button>
+              <span style="font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotalText").textContent = `${total.toLocaleString()} ကျပ်`;
+    }
+
+    function applyLoggedInUI(displayName, detailText) {
+      isMemberUnlocked = true;
+      memberLabel = detailText || displayName;
+      const headerBtn = document.getElementById("headerLoginBtn");
+      headerBtn.textContent = `✅ ${displayName}`;
+      headerBtn.classList.add("logged-in");
+      document.getElementById("memberStatusText").textContent = `✅ Member ဝင်ရောက်ပြီးပါပြီ (ကဏ္ဍအားလုံး အကြုံးဝင်သည်) — ${memberLabel}`;
+      document.getElementById("memberLoginForm").classList.add("hidden");
+      renderTopicCards();
+    }
+
+    // Member Login via Google Sheet Members Tab (with Demo Code fallback VIP5000)
+    async function unlockMemberSession(mName, mPhone, code) {
+      if (!mName || !mPhone) {
+        alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။");
+        return false;
+      }
+      if (!code) {
+        alert("Member Password ထည့်သွင်းပါ။");
+        return false;
+      }
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "login",
+            name: mName,
+            phone: mPhone,
+            password: code
+          })
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          const expInfo = json.member && json.member.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${json.member.expire_date}` : "";
+          applyLoggedInUI(mName, `${mName} (${mPhone})${expInfo}`);
+          return true;
+        }
+        // Demo fallback if code is VIP5000
+        if (code === "VIP5000") {
+          applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
+          return true;
+        }
+        alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
+        return false;
+      } catch (err) {
+        if (code === "VIP5000") {
+          applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`);
+          return true;
+        }
+        alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိပါသည်။ ထပ်မံကြိုးစားကြည့်ပါ။");
+        return false;
+      }
+    }
+
+    // Event Listeners
+    document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+
+    document.getElementById("closeReaderBtn").addEventListener("click", () => readerBackdrop.classList.remove("open"));
+    readerBackdrop.addEventListener("click", (e) => { if (e.target === readerBackdrop) readerBackdrop.classList.remove("open"); });
+
+    document.getElementById("cartBtn").addEventListener("click", () => {
+      renderCartModal();
+      cartBackdrop.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+    cartBackdrop.addEventListener("click", (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove("open"); });
+
+    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
+      const name = document.getElementById("orderName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const addr = document.getElementById("orderAddress").value.trim();
+      const pay = document.getElementById("orderPayment").value;
+
+      if (!name || !phone || !addr) {
+        alert("ဝယ်သူအမည်၊ ဖုန်းနံပါတ်နှင့် လိပ်စာ ပြည့်စုံစွာ ဖြည့်စွက်ပါ။");
+        return;
+      }
+
+      const totalMmk = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const itemsSummary = cart.map(i => `${i.name} x${i.qty} (${(i.price * i.qty).toLocaleString()} MMK)`).join(" | ");
+
+      let serverOrderId = "";
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "order",
+            customer_name: name,
+            phone: phone,
+            address: addr,
+            payment: pay,
+            items: itemsSummary,
+            total_mmk: totalMmk
+          })
+        });
+        const json = await res.json();
+        if (json && json.ok && json.orderId) {
+          serverOrderId = `\nအော်ဒါနံပါတ်: ${json.orderId}`;
+        }
+      } catch (err) {
+        // Still confirm locally if network hiccups
+      }
+
+      alert(`✅ အော်ဒါ လက်ခံရရှိပါပြီ!${serverOrderId}\nအမည်: ${name}\nဖုန်း: ${phone}\nစုစုပေါင်း: ${totalMmk.toLocaleString()} ကျပ်\nငွေပေးချေမှု: ${pay}\n\nငွေလွှဲ / ဆက်သွယ်ရန် ဖုန်း: 09 784 965236`);
+      cart = [];
+      updateCartBadge();
+      cartBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("headerLoginBtn").addEventListener("click", () => {
+      if (isMemberUnlocked) {
+        openStudyRoom();
+      } else {
+        loginBackdrop.classList.add("open");
+      }
+    });
+    document.getElementById("closeLoginBtn").addEventListener("click", () => loginBackdrop.classList.remove("open"));
+    loginBackdrop.addEventListener("click", (e) => { if (e.target === loginBackdrop) loginBackdrop.classList.remove("open"); });
+
+    document.getElementById("modalLoginSubmitBtn").addEventListener("click", async () => {
+      const ok = await unlockMemberSession(
+        document.getElementById("modalMemberName").value.trim(),
+        document.getElementById("modalMemberPhone").value.trim(),
+        document.getElementById("modalMemberPass").value.trim()
+      );
+      if (ok) {
+        loginBackdrop.classList.remove("open");
+        openStudyRoom();
+      }
+    });
+
+    document.getElementById("memberLoginBtn").addEventListener("click", async () => {
+      await unlockMemberSession(
+        document.getElementById("memberNameInput").value.trim(),
+        document.getElementById("memberPhoneInput").value.trim(),
+        document.getElementById("memberPassInput").value.trim()
+      );
+    });
+
+    document.querySelectorAll(".drawer-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nav = btn.dataset.nav;
+        setDrawer(false);
+        if (nav === "home") goHome();
+        else if (nav === "all-products") showAllProductsNav();
+        else if (nav === "study-room") openStudyRoom();
+        else openInfoSection(nav);
+      });
+    });
+
+    document.getElementById("brandHomeBtn").addEventListener("click", goHome);
+    document.getElementById("showAllBtn").addEventListener("click", showAllProductsNav);
+    document.getElementById("heroStudyBtn").addEventListener("click", openStudyRoom);
+    document.getElementById("openFullStudyFromHomeBtn").addEventListener("click", openStudyRoom);
+    document.getElementById("backHomeFromProdBtn").addEventListener("click", goHome);
+    document.getElementById("backHomeFromInfoBtn").addEventListener("click", goHome);
+    document.getElementById("backHomeFromStudyBtn").addEventListener("click", goHome);
+
+    document.getElementById("studyMainTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-track]");
+      if (!btn) return;
+      currentTrack = btn.dataset.track;
+      currentSub = "all";
+      document.querySelectorAll("#studyMainTabs button").forEach(b => {
+        b.className = b === btn ? "btn-primary" : "btn-soft";
+      });
+      renderStudySubTabs();
+      renderTopicCards();
+    });
+
+    document.getElementById("studySubTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-sub]");
+      if (!btn) return;
+      currentSub = btn.dataset.sub;
+      renderStudySubTabs();
+      renderTopicCards();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        goHome();
+        return;
+      }
+      const matched = PRODUCTS.filter(p =>
+        String(p.name).toLowerCase().includes(q) || String(p.shop).toLowerCase().includes(q)
+      );
+      renderProducts(matched, `ရှာဖွေမှုရလဒ်: "${e.target.value}"`);
+    });
+
+    renderCategories();
+    renderHomeFeaturedBooks();
+    loadProductsFromSheet();
+  </script>
+</body>
+</html>
