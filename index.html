@@ -1524,7 +1524,58 @@
         if (statusEl) statusEl.textContent = `⚠️ Offline / Demo စာရင်း ပြသနေသည်`;
       }
     }
+async function loadArticlesFromSheet() {
+  try {
+    const res = await fetch(`${WEB_APP_URL}?action=articles`);
+    const json = await res.json();
+    if (json && json.ok && Array.isArray(json.articles) && json.articles.length > 0) {
+      const sheetArticles = json.articles.map((a, idx) => {
+        const cat = String(a.category || "").trim();
+        let track = "general";
+        let badge = cat || "ဆောင်းပါး";
 
+        if (cat.includes("၁၀") || cat.includes("10") || cat.includes("တန်း")) {
+          track = "grade10";
+          badge = "၁၀ တန်းဘာသာစုံ";
+        } else if (cat.includes("ဘာသာစကား") || cat.includes("ဂျပန်") || cat.includes("အင်္ဂလိပ်")) {
+          track = "language";
+          badge = "ဘာသာစကား";
+        } else if (cat.includes("စီးပွားရေး")) {
+          track = "business";
+          badge = "စီးပွားရေးလမ်းညွှန်";
+        }
+
+        return {
+          id: String(a.id || `sheet-art-${idx + 1}`),
+          track: track,
+          badge: badge,
+          title: String(a.title || "").trim(),
+          summary: String(a.summary || "").trim(),
+          content: String(a.content || "").trim(),
+          icon: String(a.icon || "📘").trim(),
+          date: String(a.date || "").trim()
+        };
+      });
+
+      if (typeof STUDY_ITEMS !== "undefined" && Array.isArray(STUDY_ITEMS)) {
+        const existingIds = new Set(STUDY_ITEMS.map(item => String(item.id)));
+        sheetArticles.forEach(item => {
+          if (!existingIds.has(item.id)) {
+            STUDY_ITEMS.push(item);
+          }
+        });
+      }
+
+      if (typeof renderHomeFeaturedBooks === "function") {
+        renderHomeFeaturedBooks();
+      }
+    }
+  } catch (err) {
+    console.error("Articles load error:", err);
+  }
+}
+
+loadArticlesFromSheet();
     function renderHomeFeaturedBooks() {
       const wrap = document.getElementById("homeFeaturedBooks");
       const list = STUDY_ITEMS.filter(x => x.track === "free-books");
