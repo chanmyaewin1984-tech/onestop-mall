@@ -877,6 +877,41 @@
       margin: 0 auto;
       border-radius: 10px;
     }
+    .modal-backdrop img,
+    .modal-card img {
+      flex-shrink: 0;
+      max-width: 100%;
+      max-height: 42vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+
+    /* Lightbox အနီးကပ်ကြည့်ပုံ အပြည့်ပေါ်စေရန် */
+    #lbMediaWrap {
+      flex-shrink: 0 !important;
+      height: auto !important;
+      min-height: 240px;
+      max-height: 48vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: visible !important;
+    }
+
+    #lbMediaWrap img {
+      max-width: 100%;
+      max-height: 44vh;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain !important;
+      border-radius: 10px;
+      display: block;
+    }
 
     .reader-text {
       background: #fffafb;
