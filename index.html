@@ -1624,7 +1624,7 @@
         body: `1. いらっしゃいませ。何か お探しですか。(ကြွပါခင်ဗျာ။ တစ်ခုခု ရှာနေပါသလား။)\n2. これは いくらですか。(ဒါ ဘယ်လောက်လဲခင်ဗျာ။)\n3. これを ください。(ဒါလေး ပေးပါခင်ဗျာ။)`,
         rubricNote: "N5 အခြေခံ စကားပြော ဝါကျများ ဖြစ်ပါသည်။",
         appealNote: "ဂျပန်စာ စတင်လေ့လာသူများ ချက်ချင်း လေ့ကျင့်ပြောဆိုနိုင်ပါသည်။"
-      }
+       },
     {
         id: "mem-computer-basics",
         track: "free-books",
@@ -1823,9 +1823,9 @@
       }
     }
 
-    function renderHomeFeaturedBooks() {
+  function renderHomeFeaturedBooks() {
       const wrap = document.getElementById("homeFeaturedBooks");
-      const list = STUDY_ITEMS.filter(x => x.track === "free-books");
+      const list = STUDY_ITEMS.filter(x => x.track === "free-books" && x.free);
       wrap.innerHTML = list.map(item => `
         <div class="topic-card" onclick="openStudyItem('${item.id}')">
           <div class="topic-card-top">
