@@ -35,10 +35,10 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 250, 251, 0.96);
+      background: rgba(255, 250, 251, 0.98);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--sakura-border);
-      padding: 11px 16px;
+      padding: 10px 14px;
     }
 
     .header-inner {
@@ -65,13 +65,13 @@
     }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
       border: 1px solid var(--sakura-border);
       background: var(--sakura-soft);
       color: var(--sakura-primary-dark);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       display: grid;
       place-items: center;
@@ -82,14 +82,14 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
       cursor: pointer;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 11px;
       background: linear-gradient(135deg, #f8b4c8, var(--sakura-primary));
       display: grid;
@@ -101,7 +101,7 @@
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--sakura-primary-dark);
       line-height: 1.2;
@@ -119,10 +119,10 @@
       background: var(--sakura-soft);
       color: var(--sakura-primary-dark);
       border: 1px solid var(--sakura-border);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -237,7 +237,7 @@
       max-width: 1140px;
       width: 100%;
       margin: 0 auto;
-      padding: 18px 16px 36px;
+      padding: 16px 14px 36px;
       flex: 1;
     }
 
@@ -246,7 +246,7 @@
       background: linear-gradient(120deg, #ffeef4 0%, #fff7fa 60%, #fde2ec 100%);
       border: 1px solid var(--sakura-border);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
@@ -256,7 +256,7 @@
     }
 
     .hero h1 {
-      font-size: 19px;
+      font-size: 18.5px;
       color: var(--sakura-primary-dark);
       margin-bottom: 4px;
     }
@@ -276,7 +276,7 @@
       background: var(--sakura-primary);
       color: #fff;
       border: none;
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 13px;
@@ -310,13 +310,13 @@
     /* Search */
     .search-box {
       width: 100%;
-      padding: 12px 15px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--sakura-border);
       background: #fff;
       font-size: 14px;
       color: var(--text-main);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       outline: none;
     }
 
@@ -335,7 +335,7 @@
     }
 
     .section-title {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -350,7 +350,7 @@
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
+      gap: 11px;
       margin-bottom: 26px;
     }
 
@@ -358,7 +358,7 @@
       background: var(--sakura-card);
       border: 1px solid var(--sakura-border);
       border-radius: 15px;
-      padding: 14px 10px;
+      padding: 13px 10px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
@@ -370,32 +370,32 @@
     }
 
     .cat-emoji {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       margin: 0 auto 8px;
       border-radius: 13px;
       background: var(--sakura-soft);
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 23px;
     }
 
     .cat-name {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       margin-bottom: 2px;
     }
 
     .cat-count {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #166534;
       font-weight: 700;
     }
 
-    /* Product Grid */
+    /* Product Grid (Desktop & Tablet) */
     .prod-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 14px;
     }
 
@@ -406,35 +406,37 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
-.prod-thumb {
-  height: 290px;
-  background: #fff3f7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-  border-bottom: 1px solid var(--sakura-border);
-  overflow: hidden;
-  cursor: zoom-in;
-  position: relative;
-  padding: 4px;
-  transition: background 0.15s ease;
-}
+    .prod-thumb {
+      height: 220px;
+      background: #fff3f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      border-bottom: 1px solid var(--sakura-border);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      padding: 6px;
+      transition: background 0.15s ease;
+    }
 
     .prod-thumb:hover {
       background: #ffe9f1;
     }
-.prod-thumb img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 8px;
-  transition: transform 0.2s ease;
-}
+
+    .prod-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+    }
 
     .prod-thumb:hover img {
       transform: scale(1.04);
@@ -442,11 +444,11 @@
 
     .zoom-hint {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
+      right: 6px;
+      bottom: 6px;
       background: rgba(58, 38, 44, 0.72);
       color: #fff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -454,10 +456,10 @@
     }
 
     .prod-body {
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
@@ -465,44 +467,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .shop-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       background: var(--sakura-soft);
       color: var(--sakura-primary-dark);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
     .stock-in {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       background: #dcfce7;
       color: #166534;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
     .stock-out {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       background: #fee2e2;
       color: #991b1b;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
     .prod-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
+      line-height: 1.35;
     }
 
     .prod-desc-short {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -511,10 +514,69 @@
     }
 
     .prod-price {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--sakura-primary-dark);
       margin-top: auto;
+    }
+
+    /* Mobile Responsive Fixes (ဖုန်းမျက်နှာပြင်အတွက် အထူးညှိနှိုင်းချက်) */
+    @media (max-width: 640px) {
+      /* ၁။ Top Bar ခလုတ်များ ခေါင်းစီးကို မဖုံးစေရန် အပေါ်/အောက် ၂ တန်းခွဲခြင်း */
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .header-left {
+        width: 100%;
+      }
+
+      .brand-sub {
+        max-width: 72vw;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed var(--sakura-border);
+      }
+
+      .pill-btn {
+        flex: 1;
+        text-align: center;
+        font-size: 11.5px;
+        padding: 6px 6px;
+      }
+
+      /* ၂။ ဖုန်းတွင် ပစ္စည်းများကို ၂ ခုစီတွဲ ဘေးချင်းယှဉ်ပြခြင်း */
+      .prod-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .prod-thumb {
+        height: 155px;
+      }
+
+      .prod-body {
+        padding: 8px;
+      }
+
+      .prod-name {
+        font-size: 12.5px;
+      }
+
+      .prod-price {
+        font-size: 13px;
+      }
+
+      .prod-body .btn-primary {
+        font-size: 11.5px;
+        padding: 7px 6px;
+      }
     }
 
     /* Lightbox Zoom Modal */
@@ -865,55 +927,34 @@
       border-bottom: 1px solid var(--sakura-border);
       padding-bottom: 10px;
     }
-  .modal-backdrop.open #lbMediaWrap,
-#lbMediaWrap {
-  flex: none !important;
-  flex-shrink: 0 !important;
-  flex-grow: 0 !important;
-  height: auto !important;
-  min-height: 220px !important;
-  max-height: none !important;
-  overflow: visible !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 0;
-}
 
-.modal-backdrop.open #lbMediaWrap img,
-#lbMediaWrap img {
-  flex: none !important;
-  flex-shrink: 0 !important;
-  width: auto !important;
-  height: auto !important;
-  max-width: 100% !important;
-  max-height: 360px !important;
-  object-fit: contain !important;
-  display: block !important;
-  margin: 0 auto !important;
-  border-radius: 10px;
-}
-    /* Lightbox အနီးကပ်ကြည့်ပုံ အပြည့်ပေါ်စေရန် */
+    .modal-backdrop.open #lbMediaWrap,
     #lbMediaWrap {
+      flex: none !important;
       flex-shrink: 0 !important;
+      flex-grow: 0 !important;
       height: auto !important;
-      min-height: 240px;
+      min-height: 220px !important;
       max-height: 48vh;
+      overflow: visible !important;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 10px;
-      overflow: visible !important;
     }
 
+    .modal-backdrop.open #lbMediaWrap img,
     #lbMediaWrap img {
-      max-width: 100%;
-      max-height: 44vh;
+      flex: none !important;
+      flex-shrink: 0 !important;
       width: auto !important;
       height: auto !important;
+      max-width: 100% !important;
+      max-height: 360px !important;
       object-fit: contain !important;
+      display: block !important;
+      margin: 0 auto !important;
       border-radius: 10px;
-      display: block;
     }
 
     .reader-text {
@@ -1393,7 +1434,7 @@
         { id: "history-leaders", label: "သမိုင်း & နပိုလီယံ" },
         { id: "world-geo", label: "ကမ္ဘာ့ပထဝီ & ဗဟုသုတ" },
         { id: "myanmar-gk", label: "မြန်မာ့သမိုင်း & ပထဝီ" },
-        { id: "tech-platforms", label: "တီထွင်မှု & Platform များ" }
+        { id: "tech-platforms", label: "တီထွင်မှု & ကွန်ပျူတာ" }
       ],
       grade10: [
         { id: "all", label: "အားလုံး" },
@@ -1420,6 +1461,7 @@
       ],
       business: [
         { id: "all", label: "အားလုံး" },
+        { id: "excel-sheets", label: "💻 ကွန်ပျူတာ & Excel Formula" },
         { id: "cottage-ind", label: "အိမ်တွင်းစက်မှုလုပ်ငန်း (ကော်ဖီ/အချိုရည်)" },
         { id: "cap-10l", label: "အရင်း ၁၀ သိန်း စီးပွားရေး" },
         { id: "cap-100l", label: "အရင်း ၁၀၀ သိန်း စီးပွားရေး" },
@@ -1597,8 +1639,6 @@
         rubricNote: "တည်ထောင်သူ အမည်နှင့် ခုနှစ်များကို တိကျစွာ ဖော်ပြထားပါသည်။",
         appealNote: "နေ့စဉ် သုံးစွဲနေသော Platform များ၏ နောက်ကွယ်မှ စတင်ပုံများကို စိတ်ဝင်စားဖွယ် သိရှိစေပါသည်။"
       },
-
-
       {
         id: "g10-mm-sample1",
         track: "grade10",
@@ -1624,8 +1664,8 @@
         body: `1. いらっしゃいませ。何か お探しですか。(ကြွပါခင်ဗျာ။ တစ်ခုခု ရှာနေပါသလား။)\n2. これは いくらですか。(ဒါ ဘယ်လောက်လဲခင်ဗျာ။)\n3. これを ください。(ဒါလေး ပေးပါခင်ဗျာ။)`,
         rubricNote: "N5 အခြေခံ စကားပြော ဝါကျများ ဖြစ်ပါသည်။",
         appealNote: "ဂျပန်စာ စတင်လေ့လာသူများ ချက်ချင်း လေ့ကျင့်ပြောဆိုနိုင်ပါသည်။"
-       },
-    {
+      },
+      {
         id: "mem-computer-basics",
         track: "free-books",
         sub: "tech-platforms",
@@ -1641,7 +1681,7 @@
       {
         id: "mem-sheet-formulas",
         track: "business",
-        sub: "skill-biz",
+        sub: "excel-sheets",
         badge: "Member သီးသန့် • Excel & Google Sheets",
         sample: false,
         free: false,
@@ -1737,7 +1777,7 @@
       }
     }
 
-  async function loadArticlesFromSheet() {
+    async function loadArticlesFromSheet() {
       try {
         const res = await fetch(`${WEB_APP_URL}?action=articles`);
         const json = await res.json();
@@ -1764,9 +1804,10 @@
               track = "japanese";
               badge = cat || "ဂျပန်စကားပြော";
             } else {
-              // ကိုယ်ပိုင်စီးပွားရေး လမ်းညွှန် အောက်က ခေါင်းစဉ်ခွဲများ ခွဲခြားခြင်း
               track = "business";
-              if (cat.includes("အိမ်တွင်း") || cat.includes("ကော်ဖီ") || cat.includes("အချိုရည်")) {
+              if (catLower.includes("excel") || catLower.includes("sheet") || cat.includes("ဖော်မြူလာ") || cat.includes("ကွန်ပျူတာ")) {
+                sub = "excel-sheets";
+              } else if (cat.includes("အိမ်တွင်း") || cat.includes("ကော်ဖီ") || cat.includes("အချိုရည်")) {
                 sub = "cottage-ind";
               } else if (cat.includes("၁၀၀") || cat.includes("100")) {
                 sub = "cap-100l";
@@ -1823,7 +1864,7 @@
       }
     }
 
-  function renderHomeFeaturedBooks() {
+    function renderHomeFeaturedBooks() {
       const wrap = document.getElementById("homeFeaturedBooks");
       const list = STUDY_ITEMS.filter(x => x.track === "free-books" && x.free);
       wrap.innerHTML = list.map(item => `
@@ -1839,7 +1880,6 @@
       `).join("");
     }
 
-    // ပုံကို နှိပ်လိုက်ရင် အရှေ့ထွက်ပြီး အနီးကပ်ကြည့် + အညွှန်းပြသည့် Lightbox
     window.openProductLightbox = function(productId) {
       const prod = PRODUCTS.find(p => String(p.id) === String(productId));
       if (!prod) return;
@@ -1916,7 +1956,7 @@
               <div class="prod-name">${p.name}</div>
               ${shortDescHtml}
               <div class="prod-price">${Number(p.price || 0).toLocaleString()} ကျပ်</div>
-              <button type="button" class="btn-primary" style="margin-top:8px;" ${inStock ? `onclick="addToCart('${p.id}')"` : "disabled"}>
+              <button type="button" class="btn-primary" style="margin-top:6px;" ${inStock ? `onclick="addToCart('${p.id}')"` : "disabled"}>
                 ${inStock ? "+ ခြင်းထဲထည့်မည်" : "ပစ္စည်းပြတ်နေပါသည်"}
               </button>
             </div>
