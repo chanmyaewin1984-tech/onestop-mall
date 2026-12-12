@@ -1965,7 +1965,7 @@
       }).join("");
     }
 
-    window.openInfoSection = function(type) {
+ window.openInfoSection = function(type) {
       hideAllViews();
       infoView.classList.remove("hidden");
       const titleEl = document.getElementById("infoViewTitle");
@@ -1976,15 +1976,26 @@
         titleEl.textContent = "🏪 OneStop Mall မှာ ကိုယ့်ပစ္စည်း လာရောင်းရန်";
         contentEl.innerHTML = `
           <div class="highlight-banner">
-            <b>သင် အိပ်နေရင်တောင် ပစ္စည်းက ၂၄ နာရီ အလိုအလျောက် ပြသရောင်းချပေးနေမှာမို့ သင့်အတွက် အချိန်တွေ မနစ်နာတော့ပါဘူး။</b>
-            ကိုယ်ပိုင် Website သီးသန့် ထုတ်စရာ/တည်ဆောက်စရာ လုံးဝမလိုဘဲ OneStop Mall ပေါ်မှာ အဆင်သင့် တင်ရောင်းလို့ ရပါတယ်။
+            <b>သင် အိပ်နေရင်တောင် ပစ္စည်းက ၂၄ နာရီ အလိုအလျောက် ပြသရောင်းချပေးနေမှာမို့ သင့်အတွက် အချိန်တွေ မနစ်နာတော့ပါဘူး။</b><br/>
+            ကိုယ်ပိုင် Website သီးသန့် တည်ဆောက်စရာ၊ Server/Hosting ဝယ်စရာ မလိုဘဲ OneStop Mall ပေါ်မှာ ပစ္စည်းပုံ၊ ဈေးနှုန်းနဲ့ အညွှန်းတင်ထားရုံဖြင့် ဝယ်သူများ နေ့ရောညပါ ကြည့်ရှုမှာယူနိုင်ပါသည်။
           </div>
           <div class="guide-box">
-            <h3>📩 ဘယ်လို ဆက်သွယ်ပြီး ရောင်းချနိုင်မလဲ</h3>
+            <h3>🛍️ ရောင်းချနိုင်သော ပစ္စည်းအမျိုးအစားများ</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">
+              ဂျပန်အလှကုန်၊ စားသောက်ကုန်၊ လူသုံးကုန်၊ အဝတ်အထည်၊ လျှပ်စစ်ပစ္စည်း၊ မီးဖိုချောင်သုံးပစ္စည်း စသည့် <b>အမျိုးအစား ၁၅ မျိုး</b> ထဲမှ သင့်လျော်ရာ ကဏ္ဍများတွင် တင်ရောင်းနိုင်ပါသည်။
+            </p>
+          </div>
+          <div class="guide-box">
+            <h3>📩 ဘယ်လို ဆက်သွယ်ပြီး ရောင်းချနိုင်မလဲ (အဆင့် ၃ ဆင့်)</h3>
             <ul class="guide-list">
-              <li><b>ဖုန်းခေါ်ရန် / ငွေပေးချေမှု:</b> ${SHOP_INFO.callPhoneDisplay}</li>
-              <li><b>ဆက်သွယ်ရန် Link:</b> <a href="${SHOP_INFO.contactUrl}" target="_blank" rel="noopener">${SHOP_INFO.contactUrl}</a></li>
+              <li><b>အဆင့် (၁):</b> ရောင်းချလိုသော ပစ္စည်းစာရင်း (ပစ္စည်းအမည်၊ ဈေးနှုန်း၊ လက်ကျန်ရှိ/မရှိ၊ အညွှန်း၊ ကြည်လင်သော ပုံများ) ကို ပြင်ဆင်ပါ။</li>
+              <li><b>အဆင့် (၂):</b> ဖုန်း သို့မဟုတ် Facebook Page မှတစ်ဆင့် ဆက်သွယ်ပြီး ဆိုင်အချက်အလက်နှင့် တင်ရောင်းမည့် အစီအစဉ်ကို ဆွေးနွေးပါ။</li>
+              <li><b>အဆင့် (၃):</b> အတည်ပြုပြီးသည်နှင့် Website / စာရင်းထဲတွင် ပစ္စည်းများ စတင်တင်ပေးပြီး အော်ဒါများကို စနစ်တကျ ချိတ်ဆက်ပေးပါမည်။</li>
             </ul>
+            <div style="margin-top:10px; font-size:13.5px;">
+              <div><b>📞 ဖုန်းခေါ်ရန် / ငွေပေးချေမှု:</b> ${SHOP_INFO.callPhoneDisplay}</div>
+              <div><b>🌐 ဆက်သွယ်ရန် Link:</b> <a href="${SHOP_INFO.contactUrl}" target="_blank" rel="noopener">${SHOP_INFO.contactUrl}</a></div>
+            </div>
           </div>
         `;
       } else if (type === "how-to-buy") {
@@ -2005,6 +2016,32 @@
             </div>
           </div>
         `;
+      } else if (type === "install-app") {
+        setActiveNav("install-app");
+        titleEl.textContent = "📲 ဖုန်းထဲမှာ App ပုံစံ ထည့်သွင်းနည်း";
+        contentEl.innerHTML = `
+          <div class="highlight-banner">
+            <b>App Icon အဖြစ် ဖုန်း Home Screen ပေါ် တင်ထားခြင်းဖြင့်:</b> Browser ထဲ ဝင်ပြီး Link ပြန်ရှာစရာ မလိုဘဲ တစ်ချက်နှိပ်ရုံဖြင့် ဈေးဝယ်ခြင်းနှင့် စာဖတ်ခြင်းကို အမြန်ဆုံး ဖွင့်ကြည့်နိုင်ပါသည်။
+          </div>
+          <div class="guide-box">
+            <h3>🤖 Android (Google Chrome) တွင် ထည့်နည်း</h3>
+            <ul class="guide-list">
+              <li><b>အဆင့် (၁):</b> Chrome Browser ဖြင့် OneStop Mall Website ကို ဖွင့်ပါ။</li>
+              <li><b>အဆင့် (၂):</b> ညာဘက်အပေါ်ထောင့် (သို့မဟုတ် အောက်ဘက်) ရှိ <b>အစက်သုံးစက် (⋮)</b> ကို နှိပ်ပါ။</li>
+              <li><b>အဆင့် (၃):</b> <b>«Add to Home screen»</b> (သို့မဟုတ် <b>«Install app»</b>) ကို ရွေးပြီး <b>«Add»</b> / <b>«Install»</b> ကို နှိပ်ပါ။</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h3>🍎 iPhone / iPad (Safari) တွင် ထည့်နည်း</h3>
+            <ul class="guide-list">
+              <li><b>အဆင့် (၁):</b> Safari Browser ဖြင့် OneStop Mall Website ကို ဖွင့်ပါ (အခြား Browser များထက် Safari ဖြင့် ဖွင့်လျှင် ပိုအဆင်ပြေပါသည်)။</li>
+              <li><b>အဆင့် (၂):</b> အောက်ဘက် (သို့မဟုတ် အပေါ်ဘက်) ရှိ <b>Share ခလုတ် (အပေါ်သို့ မြှားထိုးနေသောပုံ ⎋)</b> ကို နှိပ်ပါ။</li>
+              <li><b>အဆင့် (၃):</b> အောက်သို့ အနည်းငယ်ဆွဲ၍ <b>«Add to Home Screen»</b> ကို ရွေးပြီး ညာဘက်အပေါ်ထောင့်ရှိ <b>«Add»</b> ကို နှိပ်ပါ။</li>
+            </ul>
+          </div>
+        `;
+      }
+    };
       } else if (type === "install-app") {
         setActiveNav("install-app");
         titleEl.textContent = "📲 ဖုန်းထဲမှာ App ပုံစံ ထည့်သွင်းနည်း";
