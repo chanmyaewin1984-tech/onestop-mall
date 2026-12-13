@@ -608,9 +608,9 @@ textarea,
             ငွေလွှဲပြီးပါက Screenshot ရွေးထည့်ပေးပါ (Google Sheet ထဲသို့ အော်ဒါနှင့်အတူ တိုက်ရိုက်ရောက်ရှိပါမည်)။
           </div>
         </div>
-
-        <button type="button" class="btn-primary" id="submitOrderBtn">✅ အော်ဒါ အတည်ပြုမှာယူမည်</button>
+<button type="button" class="btn-primary" id="submitOrderBtn">✅ အော်ဒါ အတည်ပြုမှာယူမည်</button>
       </div>
+      <div id="orderConfirmationBox" class="no-copy" style="display:none; margin-top:12px; padding:12px; border-radius:10px; border:1px solid #d1fae5; background:#ecfdf5; color:#065f46; font-size:14px;"></div>
     </div>
   </div>
 
@@ -1604,22 +1604,23 @@ textarea,
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById("cartCount").textContent = totalQty;
     }
-
-    window.addToCart = function(productId, triggerBtn) {
+window.addToCart = function(productId, triggerBtn) {
       const prod = PRODUCTS.find(p => String(p.id) === String(productId));
       if (!prod || Number(prod.stock) < 1) return;
       const existing = cart.find(item => String(item.id) === String(productId));
       if (existing) existing.qty += 1;
       else cart.push({ id: prod.id, name: prod.name, price: Number(prod.price) || 0, qty: 1 });
+      saveCartToStorage(cart);
       updateCartBadge();
       triggerFlyToCartAnimation(prod, triggerBtn);
     };
 
-    window.changeCartQty = function(productId, delta) {
+  window.changeCartQty = function(productId, delta) {
       const idx = cart.findIndex(item => String(item.id) === String(productId));
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartToStorage(cart);
       updateCartBadge();
       renderCartModal();
     };
@@ -1742,7 +1743,31 @@ textarea,
     function clearMemberSessionData() {
       try { localStorage.removeItem(MEMBER_SESSION_KEY); } catch (e) {}
     }
+const CART_STORAGE_KEY = "onestop_mall_cart_v1";
 
+function saveCartToStorage(cartData) {
+  try {
+    const list = Array.isArray(cartData) ? cartData : (typeof cart !== "undefined" && Array.isArray(cart) ? cart : []);
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function loadCartFromStorage() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function clearCartStorage() {
+  try {
+    localStorage.removeItem(CART_STORAGE_KEY);
+  } catch (e) {}
+}
     function resetMemberLoggedOutUI(reasonMsg) {
       clearMemberSessionData();
       isMemberUnlocked = false;
@@ -1831,12 +1856,85 @@ textarea,
       }
     });
 
-    document.getElementById("closeReaderBtn").addEventListener("click", () => readerBackdrop.classList.remove("open"));
-    readerBackdrop.addEventListener("click", (e) => { if (e.target === readerBackdrop) readerBackdrop.classList.remove("open"); });
-
-    document.getElementById("cartBtn").addEventListener("click", () => { renderCartModal(); cartBackdrop.classList.add("open"); });
+  document.getElementById("cartBtn").addEventListener("click", () => { renderCartModal(); cartBackdrop.classList.add("open"); });
     document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
     cartBackdrop.addEventListener("click", (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove("open"); });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function handleOrderSubmitWithGuard(sendOrderRequestFn) {
+      const btn = document.getElementById("submitOrderBtn");
+      const summaryBox = document.getElementById("orderConfirmationBox");
+      const originalBtnText = btn ? btn.textContent : "✅ အော်ဒါ အတည်ပြုမှာယူမည်";
+
+      if (summaryBox) {
+        summaryBox.style.display = "none";
+        summaryBox.innerHTML = "";
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ အော်ဒါ ပေးပို့နေသည်...";
+      }
+
+      const TIMEOUT_MS = 15000;
+
+      try {
+        const result = await Promise.race([
+          Promise.resolve().then(() => sendOrderRequestFn()),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("REQUEST_TIMEOUT")), TIMEOUT_MS)
+          ),
+        ]);
+
+        const orderId = (result && (result.orderId || result.id)) || ("ORD-" + Date.now().toString().slice(-6));
+        const slipAttached = Boolean(result && result.hasSlip);
+        const totalAmountText = (result && result.totalText) || "";
+
+        if (summaryBox) {
+          summaryBox.style.display = "block";
+          summaryBox.style.borderColor = "#a7f3d0";
+          summaryBox.style.background = "#ecfdf5";
+          summaryBox.style.color = "#065f46";
+          summaryBox.innerHTML = `
+            <strong>✅ အော်ဒါ လက်ခံရရှိပါပြီ!</strong><br/>
+            • အော်ဒါနံပါတ်: <strong>${escapeHtml(String(orderId))}</strong><br/>
+            ${totalAmountText ? `• စုစုပေါင်းငွေ: <strong>${escapeHtml(String(totalAmountText))}</strong><br/>` : ""}
+            • ငွေလွှဲ Slip အခြေအနေ: <strong>${slipAttached ? "Slip ပူးတွဲတင်ပြီးပါပြီ (စစ်ဆေးနေဆဲ)" : "Slip မပါသေးပါ / သီးခြားပို့ရန်"}</strong><br/>
+            • လက်ရှိအခြေအနေ: အော်ဒါစာရင်းထဲ ထည့်သွင်းပြီးပါပြီ။ (ဆက်သွယ်ရန်: 09 784 965236)
+          `;
+        }
+
+        cart = [];
+        if (typeof clearCartStorage === "function") clearCartStorage();
+        if (typeof updateCartBadge === "function") updateCartBadge();
+        if (typeof renderCartModal === "function") renderCartModal();
+      } catch (err) {
+        const isTimeout = err && err.message === "REQUEST_TIMEOUT";
+        const userMsg = isTimeout
+          ? "ချိတ်ဆက်မှု အချိန်ကြာသွားပါသည် (Timeout)။ အင်တာနက်လိုင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားကြည့်ပါ။ (အော်ဒါ နှစ်ခါမတင်မိစေရန် စာရင်းထဲ ဝင်မဝင် အရင်စစ်ပါ)"
+          : "အော်ဒါတင်ရာတွင် ခေတ္တအဆင်မပြေ ဖြစ်သွားပါသည်။ ခဏစောင့်ပြီး ပြန်ကြိုးစားကြည့်ပါ။";
+
+        if (summaryBox) {
+          summaryBox.style.display = "block";
+          summaryBox.style.borderColor = "#fecaca";
+          summaryBox.style.background = "#fef2f2";
+          summaryBox.style.color = "#991b1b";
+          summaryBox.innerHTML = `<strong>⚠️ တင်သွင်းမှု မပြီးပြတ်သေးပါ</strong><br/>${escapeHtml(userMsg)}`;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalBtnText;
+        }
+      }
+    }
 
     document.getElementById("submitOrderBtn").addEventListener("click", async () => {
       const name = document.getElementById("orderName").value.trim();
@@ -1849,15 +1947,17 @@ textarea,
         return;
       }
 
-      const submitBtn = document.getElementById("submitOrderBtn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "⏳ အော်ဒါ ပေးပို့နေသည်...";
+      if (!cart.length) {
+        alert("ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ။");
+        return;
+      }
 
       const totalMmk = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       const itemsSummary = cart.map(i => `${i.name} x${i.qty} (${(i.price * i.qty).toLocaleString()} MMK)`).join(" | ");
+      const hadSlip = Boolean(orderSlipBase64);
 
-      let serverOrderId = "";
-      try {
+      await handleOrderSubmitWithGuard(async () => {
+        let serverOrderId = "";
         const res = await fetch(WEB_APP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1874,23 +1974,23 @@ textarea,
           })
         });
         const json = await res.json();
-        if (json && json.ok && json.orderId) serverOrderId = `\nအော်ဒါနံပါတ်: ${json.orderId}`;
-      } catch (err) {}
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) || "ORDER_FAILED");
+        }
+        if (json.orderId) serverOrderId = String(json.orderId);
 
-      const slipNote = orderSlipBase64 ? "\n📸 ငွေလွှဲ Screenshot ပူးတွဲပေးပို့ပြီးပါပြီ။" : "";
-      alert(`✅ အော်ဒါ လက်ခံရရှိပါပြီ!${serverOrderId}\nအမည်: ${name}\nဖုန်း: ${phone}\nစုစုပေါင်း: ${totalMmk.toLocaleString()} ကျပ်\nငွေပေးချေမှု: ${pay}${slipNote}\n\nငွေလွှဲ / ဆက်သွယ်ရန် ဖုန်း: 09 784 965236`);
+        orderSlipBase64 = "";
+        orderSlipFilename = "";
+        document.getElementById("orderSlipFile").value = "";
+        document.getElementById("orderSlipPreview").classList.add("hidden");
+        document.getElementById("orderSlipStatus").textContent = "ငွေလွှဲပြီးပါက Screenshot ရွေးထည့်ပေးပါ (Google Sheet ထဲသို့ အော်ဒါနှင့်အတူ တိုက်ရိုက်ရောက်ရှိပါမည်)။";
 
-      cart = [];
-      orderSlipBase64 = "";
-      orderSlipFilename = "";
-      document.getElementById("orderSlipFile").value = "";
-      document.getElementById("orderSlipPreview").classList.add("hidden");
-      document.getElementById("orderSlipStatus").textContent = "ငွေလွှဲပြီးပါက Screenshot ရွေးထည့်ပေးပါ (Google Sheet ထဲသို့ အော်ဒါနှင့်အတူ တိုက်ရိုက်ရောက်ရှိပါမည်)။";
-
-      updateCartBadge();
-      submitBtn.disabled = false;
-      submitBtn.textContent = "✅ အော်ဒါ အတည်ပြုမှာယူမည်";
-      cartBackdrop.classList.remove("open");
+        return {
+          orderId: serverOrderId,
+          totalText: `${totalMmk.toLocaleString()} ကျပ်`,
+          hasSlip: hadSlip
+        };
+      });
     });
 
     document.getElementById("headerLoginBtn").addEventListener("click", () => {
@@ -1955,15 +2055,32 @@ textarea,
       renderStudySubTabs();
       renderTopicCards();
     });
+    function matchesProductSearch(product, queryText) {
+      const q = String(queryText || "").trim().toLowerCase();
+      if (!q) return true;
+
+      const name = String(product.name || product.title || "").toLowerCase();
+      const shop = String(product.shop || product.shopName || product.vendor || "").toLowerCase();
+      const desc = String(product.description || product.desc || "").toLowerCase();
+      const rawCat = String(product.category || product.cat || "").toLowerCase();
+      const matchedCatObj = typeof CATEGORIES !== "undefined"
+        ? CATEGORIES.find(c => String(c.id || "").toLowerCase() === rawCat)
+        : null;
+      const catLabel = matchedCatObj ? String(matchedCatObj.name || "").toLowerCase() : "";
+
+      return (
+        name.includes(q) ||
+        shop.includes(q) ||
+        desc.includes(q) ||
+        rawCat.includes(q) ||
+        catLabel.includes(q)
+      );
+    }
 
     searchInput.addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
       if (!q) { goHome(); return; }
-      const matched = PRODUCTS.filter(p =>
-        String(p.name).toLowerCase().includes(q) ||
-        String(p.shop).toLowerCase().includes(q) ||
-        String(p.description || "").toLowerCase().includes(q)
-      );
+      const matched = PRODUCTS.filter(p => matchesProductSearch(p, q));
       renderProducts(matched, `ရှာဖွေမှုရလဒ်: "${e.target.value}"`, true);
     });
 
@@ -1979,7 +2096,8 @@ textarea,
       refreshSheetBtn.textContent = oldText;
       refreshSheetBtn.disabled = false;
     });
-
+cart = loadCartFromStorage();
+    updateCartBadge();
     renderCategories();
     renderHomeFeaturedBooks();
     loadProductsFromSheet();
