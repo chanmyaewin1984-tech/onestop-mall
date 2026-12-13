@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OneStop Mall — လူသုံးကုန် • စားသောက်ကုန် • ဂျပန်အလှကုန် • စာဖတ်ခန်း</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="OneStop Mall" />
+  <meta name="theme-color" content="#c9516f" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23c9516f'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-size='320' font-weight='900' fill='%23ffffff'%3E1%3C/text%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <style>
     .modal-content,
 .article-body,
@@ -1997,6 +2002,30 @@ document.addEventListener("cut", function (e) {
     e.preventDefault();
   }
 });
+    // App Icon (နောက်ခံပေါ်တွင် အဖြူရောင် 1 ပုံစံ) အလိုအလျောက် ဖန်တီးခြင်း
+    (function generateAppIcon() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+
+        // နောက်ခံအရောင် (ဆိုင်အရောင် #c9516f — အနက်ရောင်လိုချင်ပါက #18181b ပြောင်းနိုင်သည်)
+        ctx.fillStyle = "#c9516f";
+        ctx.fillRect(0, 0, 512, 512);
+
+        // အလယ်တွင် အဖြူရောင် ဂဏန်း 1 ရေးဆွဲခြင်း
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 320px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("1", 256, 276);
+
+        const pngUrl = canvas.toDataURL("image/png");
+        const appleLink = document.getElementById("appleTouchIcon");
+        if (appleLink) appleLink.href = pngUrl;
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
