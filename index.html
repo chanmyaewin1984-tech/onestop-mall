@@ -1467,19 +1467,18 @@ textarea,
       return `<span class="lock-badge">Member</span>`;
     }
 
-    function renderTopicCards() {
-      const grid = document.getElementById("topicGrid");
-      const filtered = STUDY_ITEMS.filter(item => {
-        if (item.track !== currentTrack) return false;
-        if (currentSub !== "all" && item.sub && item.sub !== "all" && item.sub !== currentSub) return false;
-        return true;
-      });
+   function renderTopicCards() {
+  const grid = document.getElementById("topicGrid");
+  const filtered = STUDY_ITEMS.filter(item => {
+    if (item.track !== currentTrack) return false;
+    if (currentSub !== "all" && item.sub !== currentSub) return false;
+    return true;
+  });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px;">ဤကဏ္ဍအတွက် လေ့လာစာများ မကြာမီ ထပ်မံထည့်သွင်းပါမည်။</p>`;
-        return;
-      }
-
+  if (!filtered.length) {
+    grid.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px;">ဤအဆင့် (${currentSub.toUpperCase()}) အတွက် သင်ခန်းစာ မထည့်ရသေးပါ။</p>`;
+    return;
+  }
       grid.innerHTML = filtered.map(item => {
         const canRead = (item.track === "free-books" && item.free) || item.sample || isMemberUnlocked;
         return `
