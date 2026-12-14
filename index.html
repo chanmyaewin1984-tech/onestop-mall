@@ -1192,7 +1192,7 @@ textarea,
               track = "free-books";
               badge = cat || "Free စာအုပ်စဉ်";
               isFree = true;
-            } else if (cat.includes("၁၀") && cat.includes("တန်း")) {
+           } else if (cat.includes("၁၀") && cat.includes("တန်း")) {
               track = "grade10";
               badge = cat || "၁၀ တန်းဘာသာစုံ";
             } else if (cat.includes("အင်္ဂလိပ်") || catLower.includes("english")) {
@@ -1200,6 +1200,11 @@ textarea,
               badge = cat || "အင်္ဂလိပ်စကားပြော";
             } else if (cat.includes("ဂျပန်") || catLower.includes("japanese") || /N[1-5]/i.test(cat)) {
               track = "japanese";
+              if (/N5/i.test(cat)) sub = "n5";
+              else if (/N4/i.test(cat)) sub = "n4";
+              else if (/N3/i.test(cat)) sub = "n3";
+              else if (/N2/i.test(cat)) sub = "n2";
+              else if (/N1/i.test(cat)) sub = "n1";
               badge = cat || "ဂျပန်စကားပြော";
             } else {
               track = "business";
