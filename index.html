@@ -1855,7 +1855,8 @@ function clearCartStorage() {
         if (readerBackdrop.classList.contains("open")) readerBackdrop.classList.remove("open");
       }
     });
-
+document.getElementById("closeReaderBtn").addEventListener("click", () => readerBackdrop.classList.remove("open"));
+    readerBackdrop.addEventListener("click", (e) => { if (e.target === readerBackdrop) readerBackdrop.classList.remove("open"); });
   document.getElementById("cartBtn").addEventListener("click", () => { renderCartModal(); cartBackdrop.classList.add("open"); });
     document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
     cartBackdrop.addEventListener("click", (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove("open"); });
@@ -2090,9 +2091,10 @@ function clearCartStorage() {
       refreshSheetBtn.textContent = "⏳...";
       refreshSheetBtn.disabled = true;
       await Promise.all([loadProductsFromSheet(), loadArticlesFromSheet()]);
-      if (!productView.classList.contains("hidden")) {
-        renderProducts(PRODUCTS, currentProductTitle || "ပစ္စည်းအားလုံး", false);
-      }
+     if (!productView.classList.contains("hidden")) {
+  const activeList = currentProductList.length ? currentProductList : PRODUCTS;
+  renderProducts(activeList, currentProductTitle || "ပစ္စည်းအားလုံး", false);
+}
       refreshSheetBtn.textContent = oldText;
       refreshSheetBtn.disabled = false;
     });
