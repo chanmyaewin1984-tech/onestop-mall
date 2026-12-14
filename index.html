@@ -878,8 +878,9 @@ textarea,
         { id: "n2", label: "N2" },
         { id: "n1", label: "N1" }
       ],
-      business: [
+     business: [
         { id: "all", label: "အားလုံး" },
+        { id: "biz-guide", label: "💼 စီးပွားရေးလမ်းညွှန်" },
         { id: "excel-sheets", label: "💻 ကွန်ပျူတာ & Excel Formula" },
         { id: "cottage-ind", label: "အိမ်တွင်းစက်မှုလုပ်ငန်း (ကော်ဖီ/အချိုရည်)" },
         { id: "cap-10l", label: "အရင်း ၁၀ သိန်း စီးပွားရေး" },
@@ -1206,7 +1207,7 @@ textarea,
               else if (/N2/i.test(cat)) sub = "n2";
               else if (/N1/i.test(cat)) sub = "n1";
               badge = cat || "ဂျပန်စကားပြော";
-          } else {
+              } else {
               track = "business";
               if (catLower.includes("excel") || catLower.includes("sheet") || cat.includes("ဖော်မြူလာ") || cat.includes("ကွန်ပျူတာ")) sub = "excel-sheets";
               else if (cat.includes("အိမ်တွင်း") || cat.includes("ကော်ဖီ") || cat.includes("အချိုရည်")) sub = "cottage-ind";
@@ -1214,6 +1215,7 @@ textarea,
               else if (cat.includes("၁၀ သိန်း") || cat.includes("10 သိန်း")) sub = "cap-10l";
               else if (cat.includes("စွန့်ဦး") || cat.includes("မဟာဗျူဟာ")) sub = "entrepreneur";
               else if (cat.includes("ကျွမ်းကျင်") || cat.includes("ဝင်ငွေ")) sub = "skill-biz";
+              else if (cat.includes("စီးပွားရေးလမ်းညွှန်") || cat === "") sub = "biz-guide";
               badge = cat || "စီးပွားရေးလမ်းညွှန်";
             }
             const rawTitle = String(a.title || "").trim();
