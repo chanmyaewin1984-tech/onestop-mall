@@ -1206,17 +1206,16 @@ textarea,
               else if (/N2/i.test(cat)) sub = "n2";
               else if (/N1/i.test(cat)) sub = "n1";
               badge = cat || "ဂျပန်စကားပြော";
-            } else {
+          } else {
               track = "business";
               if (catLower.includes("excel") || catLower.includes("sheet") || cat.includes("ဖော်မြူလာ") || cat.includes("ကွန်ပျူတာ")) sub = "excel-sheets";
               else if (cat.includes("အိမ်တွင်း") || cat.includes("ကော်ဖီ") || cat.includes("အချိုရည်")) sub = "cottage-ind";
               else if (cat.includes("၁၀၀") || cat.includes("100")) sub = "cap-100l";
-              else if (cat.includes("၁၀") || cat.includes("10")) sub = "cap-10l";
+              else if (cat.includes("၁၀ သိန်း") || cat.includes("10 သိန်း")) sub = "cap-10l";
               else if (cat.includes("စွန့်ဦး") || cat.includes("မဟာဗျူဟာ")) sub = "entrepreneur";
               else if (cat.includes("ကျွမ်းကျင်") || cat.includes("ဝင်ငွေ")) sub = "skill-biz";
               badge = cat || "စီးပွားရေးလမ်းညွှန်";
             }
-
             const rawTitle = String(a.title || "").trim();
             const rawIcon = String(a.icon || "").trim();
             const displayTitle = rawIcon && !rawTitle.startsWith(rawIcon) ? `${rawIcon} ${rawTitle}` : rawTitle;
