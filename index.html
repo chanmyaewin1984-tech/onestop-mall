@@ -267,6 +267,26 @@ textarea,
       text-decoration: none;
       display: inline-block;
     }
+    .home-back-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: 1px solid #1e40af;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.home-back-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
+}
 
     .search-box {
       width: 100%;
@@ -537,7 +557,7 @@ textarea,
       <button type="button" class="drawer-item" data-nav="install-app">📲 ဖုန်းထဲ App ပုံစံ ထည့်နည်း</button>
 
       <div class="drawer-group-label">စာဖတ်ခန်း & စီးပွားရေးလမ်းညွှန်</div>
-      <button type="button" class="drawer-item" data-nav="study-room">📚 စာဖတ်ခန်း (၁၀ တန်း / EN / JP / စာအုပ်စဉ် / စီးပွားရေး)</button>
+      <button type="button" class="drawer-item" data-nav="study-room">📚 စာဖတ်ခန်း (EN / JP / စာအုပ်စဉ် / စီးပွားရေး)</button>
     </div>
   </aside>
 
@@ -623,7 +643,7 @@ textarea,
       </div>
       <p style="font-size:13px; color:var(--text-muted);">
         မျှဝေသုံးစွဲမှုကို ထိန်းချုပ်ထားသဖြင့် <b>အမည် + ဖုန်းနံပါတ် + Member Password</b> ၃ မျိုးလုံး ထည့်သွင်းဝင်ရောက်ပါ။ (Demo Code: <b>VIP5000</b>)<br/>
-        <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ်</b> (သို့) <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ်</b> တစ်ကြိမ်သွင်းရုံဖြင့် ၁၀ တန်း ဘာသာစုံ၊ ဘာသာစကားများနှင့် စီးပွားရေးလမ်းညွှန် <b>အားလုံး အကြုံးဝင်ပါသည်</b>။
+        <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ်</b> (သို့) <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ်</b> တစ်ကြိမ်သွင်းရုံဖြင့် ဘာသာစကားများနှင့် စီးပွားရေးလမ်းညွှန် <b>အားလုံး အကြုံးဝင်ပါသည်</b>။
       </p>
       <input type="text" id="modalMemberName" class="form-field" placeholder="အမည် ရိုက်ပါ" />
       <input type="tel" id="modalMemberPhone" class="form-field" placeholder="ဖုန်းနံပါတ် ရိုက်ပါ" />
@@ -661,7 +681,7 @@ textarea,
     <section class="hero">
       <div>
         <h1>🌸 OneStop Mall — တစ်နေရာတည်းမှာ အစုံရ</h1>
-        <p>လူသုံးကုန်၊ စားသောက်ကုန်၊ ဂျပန်အလှကုန်နှင့် အထွေထွေပစ္စည်းများ ဈေးဝယ်နိုင်သလို <b>Free စာအုပ်စဉ်</b> နှင့် <b>စာဖတ်ခန်း</b> တွင် ဗဟုသုတ၊ ဘာသာစကား၊ ၁၀ တန်းနှင့် စီးပွားရေးလမ်းညွှန်များ ဖတ်ရှုနိုင်ပါသည်။</p>
+        <p>လူသုံးကုန်၊ စားသောက်ကုန်၊ ဂျပန်အလှကုန်နှင့် အထွေထွေပစ္စည်းများ ဈေးဝယ်နိုင်သလို <b>Free စာအုပ်စဉ်</b> နှင့် <b>စာဖတ်ခန်း</b> တွင် ဗဟုသုတ၊ ဘာသာစကားနှင့် စီးပွားရေးလမ်းညွှန်များ ဖတ်ရှုနိုင်ပါသည်။</p>
       </div>
       <div class="hero-btns">
         <button type="button" class="btn-primary" id="showAllBtn">🛍️ ပစ္စည်းအားလုံး</button>
@@ -690,7 +710,7 @@ textarea,
     <div id="productView" class="hidden">
       <div class="section-head">
         <div class="section-title" id="productViewTitle">ပစ္စည်းများ</div>
-        <button type="button" class="btn-soft" id="backHomeFromProdBtn">← ကဏ္ဍများသို့ ပြန်သွားရန်</button>
+       <button type="button" class="home-back-btn" id="backHomeFromProdBtn">🏠 ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
       </div>
       <div class="prod-grid" id="productGrid"></div>
       <div id="loadMoreWrap" class="load-more-wrap hidden">
@@ -702,7 +722,7 @@ textarea,
     <div id="infoView" class="hidden">
       <div class="section-head">
         <div class="section-title" id="infoViewTitle">လမ်းညွှန်</div>
-        <button type="button" class="btn-soft" id="backHomeFromInfoBtn">← ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
+       <button type="button" class="home-back-btn" id="backHomeFromInfoBtn">🏠 ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
       </div>
       <div class="info-panel" id="infoContent"></div>
     </div>
@@ -711,12 +731,12 @@ textarea,
     <div id="studyView" class="hidden">
       <div class="section-head">
         <div class="section-title">📚 စာဖတ်ခန်း • Free စာအုပ်စဉ် • စီးပွားရေးလမ်းညွှန်</div>
-        <button type="button" class="btn-soft" id="backHomeFromStudyBtn">← ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
+        <button type="button" class="home-back-btn" id="backHomeFromStudyBtn">🏠 ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</button>
       </div>
 
       <div class="info-panel">
         <div class="all-in-banner">
-          <b>✨ တစ်ကြိမ်ဝင်ရုံဖြင့် အားလုံး အကြုံးဝင်သည်:</b> ဘာသာရပ်တစ်ခုချင်းစီကို ခွဲပေးရန် မလိုပါ။ <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ် (၃၀ ရက်)</b> သို့မဟုတ် <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ် (၁ လ အခမဲ့ + ၅,၀၀၀ ကျပ် သက်သာ)</b> သွင်းရုံဖြင့် <b>၁၀ တန်း ဘာသာစုံ (မြန်မာ/English/သင်္ချာ/ရူပ/ဓာတု/ဇီဝ)</b>၊ <b>အင်္ဂလိပ်စကားပြော</b>၊ <b>ဂျပန်စကားပြော (N5–N1)</b> နှင့် <b>ကိုယ်ပိုင်စီးပွားရေး လမ်းညွှန်များ အားလုံးကို တစ်နေရာတည်းတွင် အပြည့်အစုံ ဖတ်ရှုလေ့လာနိုင်ပါသည်</b>။
+          <b>✨ တစ်ကြိမ်ဝင်ရုံဖြင့် အားလုံး အကြုံးဝင်သည်:</b> ဘာသာရပ်တစ်ခုချင်းစီကို ခွဲပေးရန် မလိုပါ။ <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ် (၃၀ ရက်)</b> သို့မဟုတ် <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ် (၁ လ အခမဲ့ + ၅,၀၀၀ ကျပ် သက်သာ)</b> သွင်းရုံဖြင့် <b>အင်္ဂလိပ်စကားပြော</b>၊ <b>ဂျပန်စကားပြော (N5–N1)</b> နှင့် <b>ကိုယ်ပိုင်စီးပွားရေး လမ်းညွှန်များ အားလုံးကို တစ်နေရာတည်းတွင် အပြည့်အစုံ ဖတ်ရှုလေ့လာနိုင်ပါသည်</b>။
         </div>
 
         <div class="member-bar">
@@ -725,7 +745,7 @@ textarea,
               <span class="badge">🗓️ လစဉ်ကြေး Plan (၃၀ ရက်)</span>
               <div class="price-tag">၅,၀၀၀ ကျပ် / လ</div>
               <p style="font-size:12.5px; color:var(--text-muted);">
-                တစ်လစာ <b>၅,၀၀၀ ကျပ်</b> သွင်းရုံဖြင့် ဘာသာစကားများ၊ စီးပွားရေးလမ်းညွှန်နှင့် ၁၀ တန်း ဘာသာစုံ <b>အားလုံး အကြုံးဝင်ပါသည်</b>။ သက်တမ်း ၃၀ ရက် ပြည့်လျှင် အလိုလျောက် ပိတ်သွားမည်ဖြစ်ပြီး ဆက်လက်လေ့လာလိုပါက ထပ်မံတိုးနိုင်ပါသည်။
+                တစ်လစာ <b>၅,၀၀၀ ကျပ်</b> သွင်းရုံဖြင့် ဘာသာစကားများနှင့် စီးပွားရေးလမ်းညွှန် <b>အားလုံး အကြုံးဝင်ပါသည်</b>။ သက်တမ်း ၃၀ ရက် ပြည့်လျှင် အလိုလျောက် ပိတ်သွားမည်ဖြစ်ပြီး ဆက်လက်လေ့လာလိုပါက ထပ်မံတိုးနိုင်ပါသည်။
               </p>
             </div>
             <div class="price-card featured">
@@ -759,7 +779,6 @@ textarea,
 
         <div class="study-tabs" id="studyMainTabs">
           <button type="button" class="btn-primary" data-track="free-books">📖 Free စာအုပ်စဉ် (ပညာရှင် & ဗဟုသုတ)</button>
-          <button type="button" class="btn-soft" data-track="grade10">🎓 ၁၀ တန်း (၆ ဘာသာ)</button>
           <button type="button" class="btn-soft" data-track="english">🇬🇧 အင်္ဂလိပ်စကားပြော</button>
           <button type="button" class="btn-soft" data-track="japanese">🇯🇵 ဂျပန်စကားပြော (N5–N1)</button>
           <button type="button" class="btn-soft" data-track="business">💼 ကိုယ်ပိုင်စီးပွားရေး လမ်းညွှန်</button>
@@ -855,15 +874,7 @@ textarea,
         { id: "myanmar-gk", label: "မြန်မာ့သမိုင်း & ပထဝီ" },
         { id: "tech-platforms", label: "တီထွင်မှု & ကွန်ပျူတာ" }
       ],
-      grade10: [
-        { id: "all", label: "အားလုံး" },
-        { id: "myanmar", label: "မြန်မာစာ (စာစီစာကုံး)" },
-        { id: "eng10", label: "အင်္ဂလိပ် (စာပိုဒ်/Grammar/Vocab)" },
-        { id: "math", label: "သင်္ချာ" },
-        { id: "physics", label: "ရူပဗေဒ" },
-        { id: "chem", label: "ဓာတုဗေဒ" },
-        { id: "bio", label: "ဇီဝဗေဒ" }
-      ],
+    
       english: [
         { id: "all", label: "အားလုံး" },
         { id: "en-basic", label: "Basic Speaking" },
@@ -1059,15 +1070,6 @@ textarea,
         rubricNote: "တည်ထောင်သူ အမည်နှင့် ခုနှစ်များကို တိကျစွာ ဖော်ပြထားပါသည်။",
         appealNote: "နေ့စဉ် သုံးစွဲနေသော Platform များ၏ နောက်ကွယ်မှ စတင်ပုံများကို စိတ်ဝင်စားဖွယ် သိရှိစေပါသည်။"
       },
-
-      {
-        id: "g10-mm-sample1", track: "grade10", sub: "myanmar", badge: "၁၀ တန်း • မေးခွန်းဟောင်း နမူနာ", sample: true, free: false,
-        title: "စာစီစာကုံး နမူနာ — «စာဖတ်ခြင်း၏ အကျိုးကျေးဇူး»",
-        summary: "စာစီစာကုံး နမူနာ နှင့် အမှတ်ပေးစည်းမျဉ်း / ဆွဲဆောင်မှု ခွဲခြမ်းစိတ်ဖြာချက်။",
-        body: `【နိဒါန်း】\n"စာအုပ်စာပေ လူ့မိတ်ဆွေ" ဟူသော ဆိုရိုးစကားအတိုင်း စာဖတ်ခြင်းသည် လူသားတို့၏ အသိဉာဏ်ကို ကြွယ်ဝစေပြီး ဘဝလမ်းကြောင်းကို မှန်ကန်စွာ ရွေးချယ်နိုင်ရန် ကူညီပေးသော အလေ့အကျင့်ကောင်း ဖြစ်ပါသည်။\n\n【စာကိုယ်】\nစာဖတ်ခြင်းဖြင့် ဗဟုသုတနှင့် အတွေ့အကြုံသစ်များကို ရရှိနိုင်ပါသည်။\n\n【နိဂုံး】\nထို့ကြောင့် ကျောင်းသားလူငယ်များအနေဖြင့် နေ့စဉ် အချိန်သတ်မှတ်၍ ကောင်းမွန်သော စာပေများကို ဖတ်ရှုလေ့လာသင့်ပါသည်။`,
-        rubricNote: "နိဒါန်း၊ စာကိုယ် နှင့် နိဂုံးတို့ စနစ်တကျ ဖွဲ့စည်းထားပါသည်။",
-        appealNote: "နိဒါန်းမှာ ဆိုရိုးစကားဖြင့် စတင်ထားသဖြင့် စာစစ်သူကို ဆွဲဆောင်နိုင်ပါသည်။"
-      },
       {
         id: "jp-n5", track: "japanese", sub: "n5", badge: "日本語会話 • N5", sample: true, free: false,
         title: "ဂျပန်စကားပြော N5 — နေ့စဉ် မိတ်ဆက်နှင့် ဈေးဝယ်စကားပြော (နမူနာ)",
@@ -1193,9 +1195,6 @@ textarea,
               track = "free-books";
               badge = cat || "Free စာအုပ်စဉ်";
               isFree = true;
-           } else if (cat.includes("၁၀") && cat.includes("တန်း")) {
-              track = "grade10";
-              badge = cat || "၁၀ တန်းဘာသာစုံ";
             } else if (cat.includes("အင်္ဂလိပ်") || catLower.includes("english")) {
               track = "english";
               badge = cat || "အင်္ဂလိပ်စကားပြော";
