@@ -642,7 +642,7 @@ textarea,
         <button type="button" class="close-btn" id="closeLoginBtn">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted);">
-        မျှဝေသုံးစွဲမှုကို ထိန်းချုပ်ထားသဖြင့် <b>အမည် + ဖုန်းနံပါတ် + Member Password</b> ၃ မျိုးလုံး ထည့်သွင်းဝင်ရောက်ပါ။ (Demo Code: <b>VIP5000</b>)<br/>
+       မျှဝေသုံးစွဲမှုကို ထိန်းချုပ်ထားသဖြင့် <b>အမည် + ဖုန်းနံပါတ် + Member Password</b> ၃ မျိုးလုံး ထည့်သွင်းဝင်ရောက်ပါ။<br/>
         <b>လစဉ်ကြေး ၅,၀၀၀ ကျပ်</b> (သို့) <b>နှစ်စဉ်ကြေး ၅၅,၀၀၀ ကျပ်</b> တစ်ကြိမ်သွင်းရုံဖြင့် ဘာသာစကားများနှင့် စီးပွားရေးလမ်းညွှန် <b>အားလုံး အကြုံးဝင်ပါသည်</b>။
       </p>
       <input type="text" id="modalMemberName" class="form-field" placeholder="အမည် ရိုက်ပါ" />
@@ -758,9 +758,9 @@ textarea,
           </div>
 
           <div id="memberLoginArea">
-            <div style="font-weight:800; font-size:13.5px; color:var(--sakura-primary-dark); margin-bottom:6px;" id="memberStatusText">
-              🔐 Member ဝင်ရောက်ရန် (အမည် + ဖုန်းနံပါတ် + Password ဖြင့် မျှဝေသုံးစွဲမှုကို ထိန်းချုပ်ထားသည် — Demo Code: <b>VIP5000</b>)
-            </div>
+          <div style="font-weight:800; font-size:13.5px; color:var(--sakura-primary-dark); margin-bottom:6px;" id="memberStatusText">
+  🔐 Member ဝင်ရောက်ရန် (အမည် + ဖုန်းနံပါတ် + Member Password ဖြင့် ဝင်ရောက်ပါ)
+</div>
             <div class="member-login-form" id="memberLoginForm">
               <input type="text" id="memberNameInput" class="member-input" placeholder="အမည် ရိုက်ပါ" />
               <input type="tel" id="memberPhoneInput" class="member-input" placeholder="ဖုန်းနံပါတ် ရိုက်ပါ" />
@@ -1785,35 +1785,52 @@ function clearCartStorage() {
     }
 
     async function unlockMemberSession(mName, mPhone, code) {
-      if (!mName || !mPhone) { alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။"); return false; }
-      if (!code) { alert("Member Password ထည့်သွင်းပါ။"); return false; }
+  if (!mName || !mPhone) {
+    alert("မျှဝေသုံးစွဲမှု ထိန်းချုပ်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်သွင်းပါ။");
+    return false;
+  }
+  if (!code) {
+    alert("Member Password ထည့်သွင်းပါ။");
+    return false;
+  }
 
-      try {
-        const res = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "login", name: mName, phone: mPhone, password: code })
+  try {
+    const res = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "login",
+        name: mName,
+        phone: mPhone,
+        password: code
+      })
+    });
+    const json = await res.json();
+    if (json && json.ok) {
+      const m = json.member || {};
+      const finalName = m.name || mName;
+      const finalPhone = m.phone || mPhone;
+      const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
+      if (m.token) {
+        saveMemberSessionData({
+          name: finalName,
+          phone: finalPhone,
+          plan: m.plan || "",
+          expire_date: m.expire_date || "",
+          token: m.token
         });
-        const json = await res.json();
-        if (json && json.ok) {
-          const m = json.member || {};
-          const finalName = m.name || mName;
-          const finalPhone = m.phone || mPhone;
-          const expInfo = m.expire_date ? ` • သက်တမ်းကုန်ဆုံး: ${m.expire_date}` : "";
-          if (m.token) saveMemberSessionData({ name: finalName, phone: finalPhone, plan: m.plan || "", expire_date: m.expire_date || "", token: m.token });
-          applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
-          return true;
-        }
-        if (code === "VIP5000") { applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`); return true; }
-        alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
-        return false;
-      } catch (err) {
-        if (code === "VIP5000") { applyLoggedInUI(mName, `${mName} (${mPhone}) • Demo VIP5000`); return true; }
-        alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိနေပါသည်။ ခဏအကြာ ပြန်ကြိုးစားပါ။");
-        return false;
       }
+      applyLoggedInUI(finalName, `${finalName} (${finalPhone})${expInfo}`);
+      return true;
     }
 
+    alert((json && json.error) || "အမည်၊ ဖုန်းနံပါတ် သို့မဟုတ် Member Password မမှန်ကန်ပါ။");
+    return false;
+  } catch (err) {
+    alert("ချိတ်ဆက်မှု အခက်အခဲ ရှိနေပါသည်။ ခဏအကြာ ပြန်ကြိုးစားပါ။");
+    return false;
+  }
+}
     async function autoVerifyMemberSession() {
       const saved = getMemberSessionData();
       if (!saved || !saved.phone || !saved.token) return;
